@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/ghbagt/minipi-guide.git",
+  "commit": "2dc469a5f22b55d5a193621ebd8ef74b6e64c1b8",
+  "entry": "examples/basics/motion_values.py",
+  "entry_sha256": "e29cd491a2a3f9bd2e5cda140019b26650d68b1112029e24174706284f4d0dbc"
+}

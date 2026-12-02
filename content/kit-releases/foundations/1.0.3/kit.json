@@ -1,0 +1,211 @@
+{
+  "id": "foundations",
+  "title": "位移函数本机验收工坊",
+  "version": "1.0.3",
+  "summary": "用教师示例理解控制量，再在自己的 .py 源码上跑五个公开边界用例。将验证过的同一文件提交给网站独立评测。",
+  "files": [
+    {
+      "path": "lab.py",
+      "label": "完整教学源码",
+      "description": "命令入口及逐关可运行实现"
+    },
+    {
+      "path": "README.md",
+      "label": "工程入口",
+      "description": "运行环境、目录与参考资料"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "依赖版本",
+      "description": "锁定 Python 主次版本，核心演示无外部库"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "样例预期输出",
+      "description": "与实验样例逐项对照"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "复现与边界测试",
+      "description": "检查所有样例与典型边界"
+    },
+    {
+      "path": "exercises/travel.py",
+      "label": "验收变体起步文件",
+      "description": "独立实现位移函数，再提交这个源码文件"
+    },
+    {
+      "path": "fixtures/rookie-first.json",
+      "label": "运行第一段 Python · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/linux.json",
+      "label": "当前目录、相对路径与读文件 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/python.json",
+      "label": "控制量的单位换算 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/python-function.json",
+      "label": "抽取可测试的位移函数 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/python-function.md",
+      "label": "抽取可测试的位移函数 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/rookie-python-travel.json",
+      "label": "位移函数的零值与方向 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/rookie-python-travel.md",
+      "label": "位移函数的零值与方向 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/git.json",
+      "label": "把修改放进一次可复查的提交 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/docker.json",
+      "label": "复现环境与容器生命周期 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/ai-tools.json",
+      "label": "用基线与回归验证修改建议 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/rookie-decision.json",
+      "label": "状态机与边界输入 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "check_travel.py",
+      "label": "公开自测入口",
+      "description": "调用自己保存的 travel.py，报告逐项输入、结果和查错提示"
+    },
+    {
+      "path": "fixtures/travel-public.json",
+      "label": "五个公开自测用例",
+      "description": "可手算的正向、反向、零速度、零时间和小数精度"
+    },
+    {
+      "path": "test_check_travel.py",
+      "label": "自测工具回归",
+      "description": "验证未完成、缺少返回、失去符号、布尔结果及其他常见错误"
+    },
+    {
+      "path": "figures/travel-check.png",
+      "label": "自测与上传流程",
+      "description": "同一份源码经历本机自测与站内独立验收"
+    }
+  ],
+  "lessons": {
+    "rookie-python-travel": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "在教师示例上读懂输入输出，再对自己保存的文件自测。网站验收独立计算并保存记录。",
+      "commands": [
+        "py -3 -B lab.py rookie-python-travel",
+        "py -3 -B check_travel.py exercises/travel.py",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"segments_m\":[0.02,-0.01,0],\"net_m\":0.01,\"total_path_m\":0.03}",
+      "inputs": [
+        "segments",
+        "待自测的自有 .py 文件与公开输入"
+      ],
+      "outputs": [
+        "segments_m",
+        "net_m",
+        "total_path_m",
+        "通过项数量、逐项实际与预期值、异常或改进提示"
+      ],
+      "parameters": [
+        {
+          "name": "speed",
+          "meaning": "有符号速度。"
+        },
+        {
+          "name": "duration",
+          "meaning": "0 s 对应 0 m。"
+        },
+        {
+          "name": "source",
+          "meaning": "自己保存并核对过的 .py 文件路径。起步文件需要先完成。"
+        }
+      ],
+      "files": [
+        "guide/rookie-python-travel.md",
+        "check_travel.py",
+        "fixtures/travel-public.json",
+        "test_check_travel.py",
+        "figures/travel-check.png",
+        "lab.py",
+        "fixtures/rookie-python-travel.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock",
+        "exercises/travel.py"
+      ]
+    },
+    "python-function": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "在教师示例上读懂输入输出，再对自己保存的文件自测。网站验收独立计算并保存记录。",
+      "commands": [
+        "py -3 -B lab.py python-function",
+        "py -3 -B check_travel.py exercises/travel.py",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"segments_m\":[0.06,-0.02],\"net_m\":0.04,\"total_path_m\":0.08}",
+      "inputs": [
+        "segments",
+        "待自测的自有 .py 文件与公开输入"
+      ],
+      "outputs": [
+        "segments_m",
+        "net_m",
+        "total_path_m",
+        "通过项数量、逐项实际与预期值、异常或改进提示"
+      ],
+      "parameters": [
+        {
+          "name": "segments",
+          "meaning": "按发生顺序的速度和时长列表。"
+        },
+        {
+          "name": "travel",
+          "meaning": "直接返回数值的纯函数。"
+        },
+        {
+          "name": "source",
+          "meaning": "自己保存并核对过的 .py 文件路径。起步文件需要先完成。"
+        }
+      ],
+      "files": [
+        "guide/python-function.md",
+        "check_travel.py",
+        "fixtures/travel-public.json",
+        "test_check_travel.py",
+        "figures/travel-check.png",
+        "lab.py",
+        "fixtures/python-function.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock",
+        "exercises/travel.py"
+      ]
+    }
+  }
+}

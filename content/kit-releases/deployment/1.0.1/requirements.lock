@@ -1,0 +1,2 @@
+# CPython 3.12.x. The metric and input-verification tools use the standard library.
+# For the optional pinned MuJoCo replay, install requirements-amp.lock first.

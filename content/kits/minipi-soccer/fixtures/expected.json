@@ -1,0 +1,4 @@
+{
+  "minipi-soccer-calibration": {"x_m": 0.4, "y_m": -0.1},
+  "minipi-soccer-ball": {"action": "turn_right"}
+}

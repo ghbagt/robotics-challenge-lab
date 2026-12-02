@@ -1,0 +1,347 @@
+{
+  "id": "competition",
+  "version": "1.0.5",
+  "title": "具身智能 · 六足观测、反馈与失败复盘",
+  "summary": "基于 ROSpider 和 SpiderPi 本地赛项资料的九张合成图、四份回放与完整源码，涵盖分段反馈、异常停止与独立练习。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "完整工程说明",
+      "description": "两个机型的课堂入口、依赖、命令与预期"
+    },
+    {
+      "path": "vision.py",
+      "label": "颜色和形状观测源码",
+      "description": "从原始 BGR 帧度量可追踪的大小、坐标和轮廓"
+    },
+    {
+      "path": "replay.py",
+      "label": "带回执的任务回放源码",
+      "description": "关联同一运行内的请求、接收、完成与停止"
+    },
+    {
+      "path": "lab.py",
+      "label": "两关完整运行入口",
+      "description": "核对样图摘要和复现课堂决策"
+    },
+    {
+      "path": "build_fixtures.py",
+      "label": "重建合成样图与时间轴",
+      "description": "重新生成九张 PNG、计算 OpenCV 观测、重放四条事件链"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "案例与边界测试",
+      "description": "检查陈旧帧、迟到回复、复测描述和同色歧义"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "回放依赖",
+      "description": "Python 3.11+ 标准库"
+    },
+    {
+      "path": "requirements-vision.lock",
+      "label": "图像依赖锁",
+      "description": "OpenCV CPU 4.11.0.86 与 NumPy 2.2.6"
+    },
+    {
+      "path": "starter/README.md",
+      "label": "独立练习题",
+      "description": "实现观测新鲜度、歧义及面积门限"
+    },
+    {
+      "path": "starter/qualify.py",
+      "label": "独立练习入口",
+      "description": "编写并提交学员自己的选择规则"
+    },
+    {
+      "path": "starter/check.py",
+      "label": "公开验收用例",
+      "description": "运行八种客观结果检查"
+    },
+    {
+      "path": "guide/embodied-task.md",
+      "label": "感知与回执讲义",
+      "description": "学习坐标、原理、输入输出以及错误定位"
+    },
+    {
+      "path": "guide/embodied-video.md",
+      "label": "录像与失败复盘讲义",
+      "description": "操作分段、准确核对反馈及受控异常"
+    },
+    {
+      "path": "guide/sources.md",
+      "label": "史料与厂商资料",
+      "description": "区分 ROSpider、SpiderPi、赛会规则和课堂实现"
+    },
+    {
+      "path": "figures/perception.svg",
+      "label": "视觉原理图",
+      "description": "BGR 图像、LAB 掩膜、轮廓与阶段资格"
+    },
+    {
+      "path": "figures/replay.svg",
+      "label": "时序原理图",
+      "description": "新观测、请求、接收与完成，以及异常停机"
+    },
+    {
+      "path": "fixtures/provenance.json",
+      "label": "本地源摘要",
+      "description": "关联手册、ROSpider 任务协调及 SpiderPi 工程"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "基线输出",
+      "description": "两关标准输出用于验证"
+    },
+    {
+      "path": "fixtures/exercise.json",
+      "label": "独立任务输入",
+      "description": "从合成样图算出的蓝色目标测量值"
+    },
+    {
+      "path": "fixtures/vision/observations.json",
+      "label": "OpenCV 导出观测",
+      "description": "样图摘要、轮廓几何和检测歧义"
+    },
+    {
+      "path": "fixtures/rospider-success.json",
+      "label": "ROSpider 正常闭环",
+      "description": "四个课堂阶段完成并停止"
+    },
+    {
+      "path": "fixtures/spiderpi-success.json",
+      "label": "SpiderPi 正常闭环",
+      "description": "三个课堂阶段完成并停止"
+    },
+    {
+      "path": "fixtures/rospider-timeout.json",
+      "label": "ROSpider 超时证据",
+      "description": "接收、完成超时以及迟到回执"
+    },
+    {
+      "path": "fixtures/rospider-recovery.json",
+      "label": "ROSpider 受控恢复",
+      "description": "确认停机后以新观测重试成功"
+    },
+    {
+      "path": "hardware/README.md",
+      "label": "两机型监督操作",
+      "description": "只读预检、现场动作、停机复位和证据",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/capture.py",
+      "label": "现场工位证据摘要",
+      "description": "绑定实际 ZIP、工位、时间、原始记录",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/station.example.json",
+      "label": "记录模板",
+      "description": "机型、环境、场地和现场结果",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/trace.template.csv",
+      "label": "实测逐段记录表",
+      "description": "按同一时基记录观测、回执、现场异常",
+      "hardwareOnly": true
+    },
+    {
+      "path": "fixtures/vision/frames/blue.png",
+      "label": "blue.png",
+      "description": "320×180 程序合成图。蓝色四边形，中心位于 [86,106]。"
+    },
+    {
+      "path": "fixtures/vision/frames/blue-recovery.png",
+      "label": "blue-recovery.png",
+      "description": "320×180 程序合成图。受控回放的新蓝色观测。"
+    },
+    {
+      "path": "fixtures/vision/frames/yellow.png",
+      "label": "yellow.png",
+      "description": "320×180 程序合成图。黄色三角形。"
+    },
+    {
+      "path": "fixtures/vision/frames/red-edge.png",
+      "label": "red-edge.png",
+      "description": "320×180 程序合成图。红色四边形。"
+    },
+    {
+      "path": "fixtures/vision/frames/red-shape.png",
+      "label": "red-shape.png",
+      "description": "320×180 程序合成图。红色圆形。"
+    },
+    {
+      "path": "fixtures/vision/frames/paired-red.png",
+      "label": "paired-red.png",
+      "description": "320×180 程序合成图。两块同色区域用于歧义测试。"
+    },
+    {
+      "path": "fixtures/vision/frames/top-only.png",
+      "label": "top-only.png",
+      "description": "320×180 程序合成图。目标在默认 ROI 之外。"
+    },
+    {
+      "path": "fixtures/vision/frames/noise.png",
+      "label": "noise.png",
+      "description": "320×180 程序合成图。轮廓低于面积下界。"
+    },
+    {
+      "path": "fixtures/vision/frames/blank.png",
+      "label": "blank.png",
+      "description": "320×180 程序合成图。空场。"
+    }
+  ],
+  "lessons": {
+    "embodied-task": {
+      "entry": "lab.py",
+      "mode": "simulation",
+      "description": "用可复算的 LAB 样图学习颜色、形状、面积和目标歧义，用带时间戳的任务状态验证独立提交。",
+      "commands": [
+        "py -3 -B lab.py embodied-task",
+        "py -3 -B -m unittest -v",
+        "py -3 -B starter/check.py"
+      ],
+      "expected": "蓝色四边形中心在 [86,106]，面积 968 px²。双红样图记录歧义。SpiderPi 示例完成三个课堂阶段。",
+      "inputs": [
+        "本地图样与目标形状、颜色",
+        "采集时间和请求时间、最小轮廓面积"
+      ],
+      "outputs": [
+        "中心、外接矩形、形状和歧义观测",
+        "接受或拒绝原因、其后请求和完成证据"
+      ],
+      "parameters": [
+        {
+          "name": "roi_top",
+          "meaning": "画面从顶部略过的比例，默认 25%。"
+        },
+        {
+          "name": "MIN_AREA",
+          "meaning": "最小轮廓面积 150 px²。"
+        },
+        {
+          "name": "FRAME_MAX_AGE_MS",
+          "meaning": "课堂请求前观测最长可保留 250 ms。"
+        }
+      ],
+      "files": [
+        "guide/embodied-task.md",
+        "figures/perception.svg",
+        "vision.py",
+        "lab.py",
+        "starter/README.md",
+        "starter/qualify.py",
+        "starter/check.py",
+        "fixtures/exercise.json",
+        "fixtures/vision/observations.json"
+      ],
+      "hardware": {
+        "models": [
+          "ROSpider",
+          "SpiderPi"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按 ROSpider ROS 2 或 SpiderPi 树莓派板载分支登记相机、主控、固件、系统、ROS 和控制器。",
+        "station": "只有已预约且现场指导人员确认运动限制、工作区和停止手段的六足设备工位。",
+        "preflight": [
+          "核对安全课、预约、设备型号、场地和停止入口。",
+          "ROSpider 只读查询 ROS 2 节点和传感器；SpiderPi 核对相机、SDK 和动作组实际版本。",
+          "静止采集空场、正确目标和相似/双同色目标原图。"
+        ],
+        "procedure": [
+          "分别按工位手册由指导人员使用所在机型已批准的控制程序。",
+          "按同一次运行保留观测、发令、回执、动作结果，核对时间同步。"
+        ],
+        "observation": [
+          "保留每阶段进入与结束，登记掉帧、超时和停止。",
+          "记录实际条件、阈值、场地限制、任务卡和录像可辨结果。"
+        ],
+        "shutdown": [
+          "异常进入工位停机流程，确认无运动与控制隔离后由助教复位。",
+          "完成用后检查、设备状态登记和签退，保留失败原因。"
+        ],
+        "evidence": [
+          "保存原始现场 ZIP、连续录像、工位表和逐阶段原始数据。",
+          "通过 capture.py 绑定原件和准确包 SHA‑256，按机型申请教师核验。",
+          "保留现场原图、相机与实际检测阈值，记录一组目标与一组误检对照。"
+        ]
+      }
+    },
+    "embodied-video": {
+      "entry": "lab.py",
+      "mode": "simulation",
+      "description": "用同一次运行 ID 和命令回执查明阶段推进、迟到反馈和受控停止。",
+      "commands": [
+        "py -3 -B lab.py embodied-video",
+        "py -3 -B lab.py embodied-video --input fixtures/rospider-recovery.json"
+      ],
+      "expected": "ROSpider 四段正常完成。超时案例拒绝迟到回执，于 560 和 2225 ms 保留对应故障。恢复条目确认停机后以新观测完成。",
+      "inputs": [
+        "按统一时基排好的一次运行的事件",
+        "预约实训的原始录像和独立动作反馈"
+      ],
+      "outputs": [
+        "完成阶段、被忽略回执和当前处置状态",
+        "超时原因、显式停止和人工复核提示"
+      ],
+      "parameters": [
+        {
+          "name": "ACK_TIMEOUT_MS",
+          "meaning": "课堂接收回执时限 500 ms。"
+        },
+        {
+          "name": "COMPLETION_TIMEOUT_MS",
+          "meaning": "课堂接收至动作完成反馈时限 1500 ms。"
+        },
+        {
+          "name": "command_id",
+          "meaning": "同一次学生回放中请求、接收回执和完成反馈的相关标识。"
+        }
+      ],
+      "files": [
+        "guide/embodied-video.md",
+        "figures/replay.svg",
+        "replay.py",
+        "lab.py",
+        "fixtures/rospider-success.json",
+        "fixtures/rospider-timeout.json",
+        "fixtures/rospider-recovery.json",
+        "test_lab.py"
+      ],
+      "hardware": {
+        "models": [
+          "ROSpider",
+          "SpiderPi"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按 ROSpider ROS 2 或 SpiderPi 树莓派板载分支登记相机、主控、固件、系统、ROS 和控制器。",
+        "station": "只有已预约且现场指导人员确认运动限制、工作区和停止手段的六足设备工位。",
+        "preflight": [
+          "核对安全课、预约、设备型号、场地和停止入口。",
+          "ROSpider 只读查询 ROS 2 节点和传感器；SpiderPi 核对相机、SDK 和动作组实际版本。",
+          "静止采集空场、正确目标和相似/双同色目标原图。"
+        ],
+        "procedure": [
+          "分别按工位手册由指导人员使用所在机型已批准的控制程序。",
+          "按同一次运行保留观测、发令、回执、动作结果，核对时间同步。"
+        ],
+        "observation": [
+          "保留每阶段进入与结束，登记掉帧、超时和停止。",
+          "记录实际条件、阈值、场地限制、任务卡和录像可辨结果。"
+        ],
+        "shutdown": [
+          "异常进入工位停机流程，确认无运动与控制隔离后由助教复位。",
+          "完成用后检查、设备状态登记和签退，保留失败原因。"
+        ],
+        "evidence": [
+          "保存原始现场 ZIP、连续录像、工位表和逐阶段原始数据。",
+          "通过 capture.py 绑定原件和准确包 SHA‑256，按机型申请教师核验。",
+          "按当次比赛范围和教师量表提交完整正常运行及受控故障的原片，标出停止、复位和异常。"
+        ]
+      }
+    }
+  }
+}

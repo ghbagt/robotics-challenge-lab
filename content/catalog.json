@@ -1,0 +1,2119 @@
+{
+  "tracks": [
+    {
+      "id": "foundations",
+      "title": "机器人通用基础",
+      "category": "通用知识",
+      "description": "从机器人硬件、镜像烧录和电池安全开始，再学习终端、Python、ROS、视觉与项目复现。",
+      "hardware": "",
+      "software": "",
+      "models": [],
+      "model": "",
+      "teamEligible": false,
+      "lessons": [
+        "safety",
+        "linux",
+        "ssh",
+        "vpn",
+        "python",
+        "git",
+        "docker",
+        "ros",
+        "vision-hsv",
+        "vision-line",
+        "vision-yolo",
+        "ai-tools",
+        "project-repro",
+        "python-function"
+      ],
+      "requiredLessons": [
+        "safety",
+        "linux",
+        "ssh",
+        "vpn",
+        "python",
+        "git",
+        "docker",
+        "ros",
+        "vision-hsv",
+        "vision-line",
+        "vision-yolo",
+        "ai-tools",
+        "project-repro"
+      ]
+    },
+    {
+      "id": "rosman",
+      "title": "ROSMan 人形机器人",
+      "category": "机型培训",
+      "description": "读取 ROSMan 手册与调试文档，完成镜像核对、动作组与停机检查。",
+      "hardware": "舵机型",
+      "software": "示教与动作组",
+      "models": [
+        "ROSMan"
+      ],
+      "model": "ROSMan",
+      "teamEligible": false,
+      "lessons": [
+        "safety",
+        "linux",
+        "device-motion",
+        "image-setup",
+        "rosman-actions",
+        "hardware-video"
+      ],
+      "requiredLessons": [
+        "safety",
+        "linux",
+        "device-motion",
+        "image-setup",
+        "rosman-actions",
+        "hardware-video"
+      ]
+    },
+    {
+      "id": "tonypi",
+      "title": "TonyPi Pro 人形机器人",
+      "category": "机型培训",
+      "description": "先核对 TonyPi 或 TonyPi Pro 的铭牌、固件和主控，再学习上电、动作组与颜色阈值。",
+      "hardware": "舵机型",
+      "software": "示教与视觉识别",
+      "models": [
+        "TonyPi",
+        "TonyPi Pro"
+      ],
+      "model": "TonyPi / TonyPi Pro",
+      "teamEligible": false,
+      "lessons": [
+        "safety",
+        "device-motion",
+        "image-setup",
+        "vision-hsv",
+        "tonypi-actions",
+        "hardware-video"
+      ],
+      "requiredLessons": [
+        "safety",
+        "device-motion",
+        "image-setup",
+        "vision-hsv",
+        "tonypi-actions",
+        "hardware-video"
+      ]
+    },
+    {
+      "id": "sixleg",
+      "title": "SpiderPi / ROSpider 六足机器人",
+      "category": "机型培训",
+      "description": "区分两种六足设备的软件环境，用短距步态和回退完成首次实机验证。",
+      "hardware": "舵机型",
+      "software": "自主任务",
+      "models": [
+        "SpiderPi",
+        "ROSpider"
+      ],
+      "model": "SpiderPi / ROSpider",
+      "teamEligible": false,
+      "lessons": [
+        "safety",
+        "device-motion",
+        "image-setup",
+        "sixleg-walk",
+        "hardware-video"
+      ],
+      "requiredLessons": [
+        "safety",
+        "device-motion",
+        "image-setup",
+        "sixleg-walk",
+        "hardware-video"
+      ]
+    },
+    {
+      "id": "minipi",
+      "title": "Mini Pi+ 小派人形机器人",
+      "category": "机型培训",
+      "description": "浏览厂家运控、视觉训练与强化学习资料，从本地话题练习进入实机。",
+      "hardware": "电机型",
+      "software": "ROS 运控与自主任务",
+      "models": [
+        "Mini Pi+"
+      ],
+      "model": "Mini Pi+",
+      "teamEligible": false,
+      "lessons": [
+        "safety",
+        "ssh",
+        "python",
+        "ros",
+        "device-motion",
+        "minipi-motion",
+        "hardware-video",
+        "minipi-rl"
+      ],
+      "requiredLessons": [
+        "safety",
+        "ssh",
+        "python",
+        "ros",
+        "device-motion",
+        "minipi-motion",
+        "hardware-video"
+      ]
+    },
+    {
+      "id": "raicom",
+      "title": "睿抗 · 人形场景应用",
+      "category": "竞赛赛道",
+      "description": "用 ROSMan 跑通视觉、动作与回退，完成一个可复现实机任务。",
+      "hardware": "舵机型",
+      "software": "自主任务",
+      "models": [
+        "ROSMan"
+      ],
+      "model": "ROSMan",
+      "teamEligible": true,
+      "lessons": [
+        "safety",
+        "rosman-actions",
+        "vision-hsv",
+        "vision-line",
+        "raicom-scene",
+        "raicom-video"
+      ],
+      "requiredLessons": [
+        "safety",
+        "rosman-actions",
+        "vision-hsv",
+        "vision-line",
+        "raicom-scene",
+        "raicom-video"
+      ]
+    },
+    {
+      "id": "penalty",
+      "title": "人工智能大赛 · 点球",
+      "rulesStatus": "confirmed",
+      "ruleScope": "historical",
+      "rulesUrl": "https://www.caairobot.com/post/competition-rules-craic2026/",
+      "rulesVersion": "CRAIC 第28届 · 仿人点球 · 2026-03-10",
+      "category": "竞赛赛道",
+      "description": "练习找球、对正与动作串联，按工位的准确机型选择课包和实机验收。",
+      "hardware": "舵机型",
+      "software": "示教与视觉识别",
+      "models": [
+        "TonyPi",
+        "TonyPi Pro"
+      ],
+      "model": "TonyPi / TonyPi Pro",
+      "teamEligible": true,
+      "lessons": [
+        "safety",
+        "tonypi-actions",
+        "vision-hsv",
+        "penalty-prepare",
+        "penalty-video"
+      ],
+      "requiredLessons": [
+        "safety",
+        "tonypi-actions",
+        "vision-hsv",
+        "penalty-prepare",
+        "penalty-video"
+      ]
+    },
+    {
+      "id": "slalom",
+      "title": "人工智能大赛 · 绕桩",
+      "rulesStatus": "confirmed",
+      "ruleScope": "historical",
+      "rulesUrl": "https://www.caairobot.com/post/competition-rules-craic2026/",
+      "rulesVersion": "CRAIC 第28届 · 仿人障碍跑 · 2026-03-10",
+      "category": "竞赛赛道",
+      "description": "按小派绕桩归档组织标定、分段通过与连续训练。",
+      "hardware": "电机型",
+      "software": "ROS 运控与自主任务",
+      "models": [
+        "Mini Pi+"
+      ],
+      "model": "Mini Pi+",
+      "teamEligible": true,
+      "lessons": [
+        "safety",
+        "ros",
+        "minipi-motion",
+        "vision-line",
+        "slalom-prepare",
+        "slalom-video"
+      ],
+      "requiredLessons": [
+        "safety",
+        "ros",
+        "minipi-motion",
+        "vision-line",
+        "slalom-prepare",
+        "slalom-video"
+      ]
+    },
+    {
+      "id": "sprint",
+      "title": "人工智能大赛 · 赛跑",
+      "rulesStatus": "confirmed",
+      "ruleScope": "historical",
+      "rulesUrl": "https://www.caairobot.com/post/competition-rules-craic2026/",
+      "rulesVersion": "CRAIC 第28届 · 仿人短跑 · 2026-03-10",
+      "category": "竞赛赛道",
+      "description": "以短距离起步、直行、计时与停车为目标，按视频检查基线。",
+      "hardware": "电机型 / 舵机型",
+      "software": "ROS 运控与示教",
+      "models": [
+        "Mini Pi+",
+        "ROSMan"
+      ],
+      "model": "Mini Pi+ / ROSMan",
+      "teamEligible": true,
+      "lessons": [
+        "safety",
+        "python",
+        "device-motion",
+        "sprint-prepare",
+        "sprint-video"
+      ],
+      "requiredLessons": [
+        "safety",
+        "python",
+        "device-motion",
+        "sprint-prepare",
+        "sprint-video"
+      ]
+    },
+    {
+      "id":"tonypi-dance",
+      "title":"中国机器人大赛 · TonyPi 舞蹈表演",
+      "category":"竞赛赛道",
+      "description":"按音乐拍点编排舵机动作，练习语音与视觉的自主触发。结合机身和当届规则核对现场资格。",
+      "hardware":"舵机型",
+      "software":"动作组 · 音乐节拍 · 多模态识别",
+      "models":["TonyPi","TonyPi Pro"],
+      "rulesStatus":"confirmed",
+      "ruleScope":"historical",
+      "rulesVersion":"2026 中国机器人大赛赛区 · 舞蹈机器人表演赛总决赛修订版",
+      "rulesUrl":"https://rcccaa.drct-caa.org.cn/image/file/20260911/1789105713653066.pdf",
+      "teamEligible":false,
+      "lessons":["safety","python","tonypi-actions","tonypi-dance-beats","tonypi-dance-cues"],
+      "requiredLessons":["safety","python","tonypi-actions","tonypi-dance-beats","tonypi-dance-cues"]
+    },
+    {
+      "id": "minipi-dance",
+      "title": "人工智能大赛 · Mini Pi+ 仿人舞蹈",
+      "category": "竞赛赛道",
+      "description": "面向仿人单人舞备赛。整理参考动作，分析训练奖励，再用同一参考比较策略回放。设备、音乐和计分要求按报名赛区核验。",
+      "hardware": "电机型",
+      "software": "动作重定向与强化学习",
+      "models": ["Mini Pi+"],
+      "teamEligible": false,
+      "lessons": ["safety", "python", "minipi-dance-clip", "minipi-dance-train", "minipi-dance-replay"],
+      "requiredLessons": ["safety", "python", "minipi-dance-clip", "minipi-dance-train", "minipi-dance-replay"]
+    },
+    {
+      "id": "robocup-minipi",
+      "title": "RoboCup · 类人组足球（Mini Pi+）",
+      "rulesStatus": "confirmed",
+      "ruleScope": "historical",
+      "rulesVersion": "RoboCup 机器人世界杯中国赛 · 足球机器人类人组 · 2026",
+      "rulesUrl": "https://rcccaa.drct-caa.org.cn/image/file/20260319/1773889021567373.pdf",
+      "category": "竞赛赛道",
+      "description": "从机载球检、相机标定和身体坐标开始，编写对正与丢球停车的策略。拟报类别、机器尺寸与现场接口按当届规则核验。",
+      "hardware": "电机型",
+      "software": "机载视觉与 ROS 运控",
+      "models": ["Mini Pi+"],
+      "teamEligible": false,
+      "lessons": ["safety", "python", "vision-yolo", "minipi-motion", "minipi-soccer-calibration", "minipi-soccer-ball"],
+      "requiredLessons": ["safety", "python", "vision-yolo", "minipi-motion", "minipi-soccer-calibration", "minipi-soccer-ball"]
+    },
+    {
+      "id": "robocup-ssl",
+      "title": "RoboCup · 小型组足球 SSL",
+      "rulesStatus": "confirmed",
+      "ruleScope": "historical",
+      "rulesVersion": "RoboCup 机器人世界杯中国赛 · 小型组足球机器人 · 2026",
+      "rulesUrl": "https://rcccaa.drct-caa.org.cn/image/file/20260319/1773889021734186.pdf",
+      "category": "竞赛赛道",
+      "description": "用标准小型足球机器人仿真学习场地视觉和裁判状态。先核对球观测的时效，再按裁判包编号、发送时间和指令还原开放比赛条件。",
+      "hardware": "仿真 / 小型足球移动机器人",
+      "software": "共享视觉与多机器人策略",
+      "teamEligible": false,
+      "lessons": ["safety", "python", "ssl-ball-freshness", "ssl-referee-gate"],
+      "requiredLessons": ["safety", "python", "ssl-ball-freshness", "ssl-referee-gate"]
+    },
+    {
+      "id": "embodied",
+      "title": "人工智能大赛 · 具身智能任务",
+      "rulesStatus": "confirmed",
+      "ruleScope": "historical",
+      "rulesUrl": "https://www.caairobot.com/post/competition-rules-craic2026/",
+      "rulesVersion": "CRAIC 第28届 · 具身智能任务赛 · 2026-03-10",
+      "category": "竞赛赛道",
+      "description": "按引导手册复现六足任务，把目标识别、状态切换与失败恢复接成闭环。",
+      "hardware": "舵机型",
+      "software": "自主任务",
+      "models": [
+        "ROSpider",
+        "SpiderPi"
+      ],
+      "model": "ROSpider / SpiderPi",
+      "teamEligible": true,
+      "lessons": [
+        "safety",
+        "ros",
+        "vision-hsv",
+        "sixleg-walk",
+        "project-repro",
+        "embodied-task",
+        "embodied-video"
+      ],
+      "requiredLessons": [
+        "safety",
+        "ros",
+        "vision-hsv",
+        "sixleg-walk",
+        "project-repro",
+        "embodied-task",
+        "embodied-video"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "safety",
+      "title": "认识机器人硬件、镜像烧录与电池安全",
+      "kind": "auto",
+      "minutes": 30,
+      "description": "用原图认识五种机器人、主控板、舵机、电池和上位机，学习用 Rufus 写入对应的树莓派镜像。",
+      "body": [],
+      "prompt": "场景题：联机前发现电池鼓胀，正确的处理是什么？",
+      "criteria": "选择符合实验室检查流程的操作。开始本关即可预约，通关后允许签到。",
+      "resourceIds": [
+        "1d5b8e7abef70b27e21b8b73"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "继续低速试做并观察温度",
+          "停止上电和充电，保持安全距离并报告助教",
+          "连接原配充电器检查电量"
+        ],
+        "correct": "停止上电和充电，保持安全距离并报告助教"
+      }
+    },
+    {
+      "id": "linux",
+      "title": "Linux · 终端、文件与日志",
+      "kind": "auto",
+      "minutes": 45,
+      "description": "从同名文件与带空格的路径开始，写一份 Bash 脚本整理机器人停车日志。",
+      "body": [
+        "确认当前目录和文件权限，再用文本命令提取有意义的记录。网页里可以先演练命令，解包后可在 Bash 里复现。"
+      ],
+      "prompt": "提交 Bash 脚本，后台在一个新工作目录执行 bash 脚本.sh 输入目录 输出目录。用 $1、$2 接收两个相对路径，它们可能含空格。输入目录里有 actions.log。\n\n在指定的输出目录写入三个文件。actions.log 是原日志的逐字节副本，权限为 600。stops.txt 只保留以大写 STOP 后接一个空格开头的原行，按原顺序保留重复记录。没有匹配时创建空文件。summary.txt 只写一行 stop_count=N，把 N 换成匹配条数并以换行结束。\n\n保留输入 actions.log 的内容。输出目录可能已经有上一轮文件，报告应按本轮重新生成。完成后脚本应以状态 0 退出。",
+      "criteria": "平台实跑三组日志，核对输入原件、输出目录、三个文件的内容与日志副本的权限。",
+      "sources": [
+        {
+          "title": "GNU Bash · cd 与 pwd",
+          "url": "https://www.gnu.org/software/bash/manual/bash.html#Bourne-Shell-Builtins"
+        },
+        {
+          "title": "GNU Coreutils · 文件权限位",
+          "url": "https://www.gnu.org/software/coreutils/manual/html_node/Mode-Structure.html"
+        },
+        {
+          "title": "Microsoft WSL · Windows 挂载权限",
+          "url": "https://learn.microsoft.com/en-us/windows/wsl/file-permissions"
+        },
+        {
+          "title": "Git for Windows · Git Bash",
+          "url": "https://gitforwindows.org/"
+        }
+      ],
+      "resourceIds": [
+        "mini-ssh"
+      ],
+      "assessment": {
+        "type": "bash",
+        "exercise": "linux-log",
+        "version": "bash-stop-log-v1"
+      },
+      "deliverable": "一份可运行的 Bash 脚本。可先使用课包的公开自测，再上传 .sh 或粘贴代码。"
+    },
+    {
+      "id": "ssh",
+      "title": "SSH 登录课程练习环境",
+      "kind": "operation",
+      "minutes": 25,
+      "description": "在同一局域网用终端和 VS Code 连接机器人，进入自己的目录并完成文件操作。",
+      "prompt": "提交本次验收码、练习文件的相对路径、读取结果以及你如何核对主机身份。",
+      "criteria": "助教核验验收码、相对路径、读取输出与主机身份核对说明。",
+      "resourceIds": [
+        "mini-ssh",
+        "5d8f88dac372055956ff5d98"
+      ],
+      "sources": [
+        {
+          "title": "Visual Studio Code 官方 Remote - SSH 指南",
+          "url": "https://code.visualstudio.com/docs/remote/ssh"
+        }
+      ]
+    },
+    {
+      "id": "vpn",
+      "title": "学校与课程授权网络",
+      "kind": "operation",
+      "minutes": 20,
+      "description": "在站内模拟终端比较课程页在接入前、接入期间和断开后的响应。",
+      "body": [
+        "在“动手实操”用模拟客户端和模拟页面先观察接入前的访问状态。",
+        "使用页面给出的模拟接入命令，随后请求同一目标。结合 HTTP 状态和页面中的课程标记判断是否到达正确页面。",
+        "断开后再访问同一目标，核对访问状态是否恢复。“提交与验收”从断开状态开始，由平台重放命令并保存三段对照。"
+      ],
+      "prompt": "把本关验收码、本次授权网络接入前后的对照、目标页面状态摘要写入提交。",
+      "criteria": "助教核验操作在课程授权范围内，记录包含验收码和实际接入结果。",
+      "sources": [
+        {
+          "title": "武汉大学信息中心服务说明与官方 VPN 通道",
+          "url": "https://www.whu.edu.cn/info/5231/235484.htm"
+        }
+      ],
+      "resourceIds": []
+    },
+    {
+      "id": "python",
+      "title": "Python · 动作列表与运动量",
+      "kind": "auto",
+      "minutes": 45,
+      "description": "用字典、列表和循环组织分段动作，在隔离的 Python 评测中检查计算和停车判断。",
+      "body": [
+        "每段用 vx、wz 和 seconds 表示前向速度、偏航角速度和时长。把动作放进列表，逐段计算有符号的位移和偏航，再汇总整组数据。"
+      ],
+      "prompt": "提交定义 summarize_plan(steps) 的 Python 文件。steps 是列表，元素为含 vx（m/s）、wz（rad/s）、seconds（s）的字典。输入都是有限数字，时长为非负数。\n\n返回恰含四个字段的字典。displacement_m 是各段 vx × seconds 的代数和，distance_m 是各段绝对位移之和，yaw_rad 是各段 wz × seconds 的代数和。前三项返回数字，汇总过程保留精度。\n\nends_stopped 返回布尔值。仅当列表非空，且最后一段的 vx 和 wz 都是 0 时为 True。空计划的三项运动量均为 0，ends_stopped 为 False。末段时长为 0 时仍按末段的两个速度判断。",
+      "criteria": "后台调用函数，核对七组输入的四个返回字段。数值差的绝对值需小于 0.000001；停车状态使用布尔值。",
+      "resourceIds": [
+        "mini-py",
+        "python-official"
+      ],
+      "assessment": {
+        "type": "python",
+        "exercise": "motion-plan",
+        "version": "python-motion-plan-v1"
+      },
+      "deliverable": "含 summarize_plan(steps) 的 .py 文件。可运行课包的公开用例自测。"
+    },
+    {
+      "id": "python-function",
+      "title": "Python 编程验收 · 位移函数",
+      "kind": "auto",
+      "minutes": 30,
+      "description": "自己实现位移函数，用隔离环境检查正、负和零输入。",
+      "body": [
+        "打开工程中的 exercises/travel.py 起步文件，定义接收两个参数的函数 travel(speed, duration)。speed 单位为 m/s，duration 单位为 s。",
+        "把结果作为数字从函数返回。使用包内公开自测核对符号、零值和小数位。教师示例把同一函数用于分段计算，区分净位移和总路程。",
+        "确认导入文件不会尝试访问硬件、文件或网络。将代码粘贴进验收框，也可通过上传 .py 文件填入。"
+      ],
+      "prompt": "提交含 travel(speed, duration) 的 Python 代码。返回数值即可。",
+      "criteria": "隔离评测使用额外输入检查数值，不需要打印。",
+      "sources": [
+        { "title": "Python 官方教程 · 定义函数", "url": "https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions" },
+        { "title": "Python 官方教程 · 浮点数", "url": "https://docs.python.org/3.12/tutorial/floatingpoint.html" }
+      ],
+      "resourceIds": [
+        "mini-py",
+        "python-official"
+      ],
+      "assessment": {
+        "type": "python"
+      }
+    },
+    {
+      "id": "git",
+      "title": "Git 记录一次可复查修改",
+      "kind": "auto",
+      "minutes": 30,
+      "description": "在自己的真实仓库观察工作区、暂存区和 HEAD，再按提交号验证队友会看到的版本。",
+      "relatedLesson": { "track": "foundations", "lesson": "project-repro" },
+      "body": [
+        "用本地练习仓库先提交传感器频率 20 Hz，再把文件改成 10 Hz 并运行 git add。此时把工作区改为 5 Hz。工作区、暂存区与 HEAD 各有一份可单独读取的内容。",
+        "查看 git status --short 的两列，再用 git diff --cached 和 git diff 对比两段变化。普通的 git commit -m 会记录当前暂存区。用 git show HEAD:README.md 验证所记录的值。",
+        "只暂存这一份 README。练习中的普通笔记用来观察未跟踪状态。真实课程凭据和个人文件放在仓库之外。",
+        "把较晚修改另存为新提交后，在第二个本地仓库检出自己记录的旧提交号。核对 README 和干净状态，再把这个方法带到具身项目复现。"
+      ],
+      "prompt": "修改了 README.md 后，希望下一次提交包含它。请选择操作顺序。",
+      "criteria": "能指出暂存、提交、历史各应出现的状态。",
+      "sources": [
+        { "title": "Git 文档 · add", "url": "https://git-scm.com/docs/git-add" },
+        { "title": "Git 文档 · diff", "url": "https://git-scm.com/docs/git-diff" },
+        { "title": "Git 文档 · commit", "url": "https://git-scm.com/docs/git-commit" }
+      ],
+      "resourceIds": [
+        "git-book"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "先 git log，再 git diff",
+          "先 git commit，再 git add README.md",
+          "先 git add README.md，再 git commit"
+        ],
+        "correct": "先 git add README.md，再 git commit"
+      }
+    },
+    {
+      "id": "docker",
+      "title": "Docker 镜像、容器和可复现环境",
+      "kind": "auto",
+      "minutes": 40,
+      "description": "读两份真实 OCI 镜像归档，再区分镜像内容核对与可选的容器生命周期实验。",
+      "body": [
+        "用普通电脑检查两份课程 OCI 归档。两份都叫 lesson-v1，都面向 Linux/amd64，里面只有普通观察文本。一个字节不同，就能改变内容摘要。镜像标签便于查找，完整摘要用于确认具体内容。",
+        "按索引找到清单，沿清单找到配置和压缩层。描述符的 SHA-256 和字节数对应实际存储内容，配置中的 DiffID 则对应层解压后的字节。先核对平台，再解释哪一步发生了变化。",
+        "可选训练机实操先用 docker version 核对服务端。在指导员安排下记录官方 hello-world 实际摘要和平台，通过 docker run --rm 的输出、退出码和容器列表分别核对运行证据。Docker 选项位于镜像名之前。",
+        "离线读档和引擎运行各有证据。前者可以完成入门知识实操，后者才有实际容器退出记录。共享环境只给练习所需的权限和范围。"
+      ],
+      "prompt": "运行一次 docker run --rm hello-world 后，--rm 管理的是哪类对象？",
+      "criteria": "能区分镜像和容器，知道运行输出可作为复现证据。",
+      "sources": [
+        { "title": "OCI v1.1.1 · 镜像布局", "url": "https://github.com/opencontainers/image-spec/blob/v1.1.1/image-layout.md" },
+        { "title": "OCI v1.1.1 · 压缩层与 DiffID", "url": "https://github.com/opencontainers/image-spec/blob/v1.1.1/config.md#layer-diffid" },
+        { "title": "Docker 官方 · 运行容器", "url": "https://docs.docker.com/reference/cli/docker/container/run/" }
+      ],
+      "resourceIds": [
+        "docker-base"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "退出后的本次运行容器",
+          "hello-world 镜像及所有镜像",
+          "主机上的任意练习目录"
+        ],
+        "correct": "退出后的本次运行容器"
+      }
+    },
+    {
+      "id": "ros",
+      "title": "ROS 1 Noetic · 节点、话题与 Twist",
+      "kind": "auto",
+      "minutes": 45,
+      "description": "跟着 A、B、C 三个终端完成 Noetic 收发、测速和 Python 订阅，再提交 30 Hz Twist 发布节点。",
+      "body": [
+        "依次核对环境、启动 Master、发布直行与右转消息、测量 10 Hz、读取 Python 回调。网页可先演练，Linux 课堂终端可复做。"
+      ],
+      "prompt": "提交一个可在 ROS 1 Noetic 中直接运行的 Python 发布节点（粘贴代码或导入 .py）。使用 rospy 向 /minipi_lab/assessment_twist 持续发布 geometry_msgs/Twist。按 x、y、z 顺序，linear = (0.05，-0.02，0.03) m/s，angular = (0.1，-0.08，0.12) rad/s。目标发布频率 30 Hz。启动后持续运行，等待评测端采完约 3 秒。订阅端逐帧核对字段（容差 0.000001），并检查实测 27–33 Hz、采样覆盖至少 2.7 秒、最大帧间隔不超过 200 ms。",
+      "criteria": "九项检查同时通过即通关。平台在独立回环环境监听，无需自行启动 roscore，也无需连接小派硬件。",
+      "resourceIds": [
+        "mini-ros",
+        "ros2-topics"
+      ],
+      "assessment": {
+        "type": "python",
+        "exercise": "ros1-publish",
+        "version": "ros1-twist-30hz-v1"
+      },
+      "deliverable": "提交一个 Python 发布节点。课堂实操可自行保留 B 接到直行、右转与零值的日志，以及 10 Hz 测速输出。"
+    },
+    {
+      "id": "vision-hsv",
+      "title": "经典视觉 · 红球二值化与质心",
+      "kind": "auto",
+      "minutes": 45,
+      "description": "用合成图和真实归档裁片区分红色掩膜、栅格质心与球形候选。",
+      "body": [
+        "先在合成球图上理解两个色相端点和空掩膜，再看真实摄像面板裁片。两次只改一个条件，依次关闭高色相窗和下调饱和度门槛。",
+        "打开原图、掩膜、质心叠加和报告。像素数增加时查看画面新增了什么。落到背景的质心仍是掩膜平均位置。",
+        "用完整红柱场地照片核对形状候选。画面来自归档手册，曝光、尺度和相机参数未留档。站内验收按题面 RGB 小图和课程量化规则计算。"
+      ],
+      "prompt": "为教材默认球场图提交红球参考质心的 JSON，使用 cx 和 cy 两个数字字段。",
+      "criteria": "样图参考中心值为 (96, 96)。真实拍摄按实际掩膜结果计算。",
+      "sources": [
+        { "title": "OpenCV 4.11 · HSV 色域阈值", "url": "https://docs.opencv.org/4.11.0/da/d97/tutorial_threshold_inRange.html" },
+        { "title": "OpenCV 4.11 · BGR 与 HSV 转换", "url": "https://docs.opencv.org/4.11.0/d8/d01/group__imgproc__color__conversions.html" },
+        { "title": "OpenCV 4.11 · 二值图像矩", "url": "https://docs.opencv.org/4.11.0/d3/dc0/group__imgproc__shape.html" }
+      ],
+      "resourceIds": [
+        "mini-cv",
+        "mini-scene",
+        "opencv-inrange"
+      ],
+      "assessment": {
+        "type": "json",
+        "expected": {
+          "cx": 96,
+          "cy": 96
+        }
+      }
+    },
+    {
+      "id": "vision-line",
+      "title": "经典视觉 · 白线拟合与方向",
+      "kind": "auto",
+      "minutes": 35,
+      "description": "用同一场地照片比较两种选区，学会结合像素方向、支撑行和残差判读结果。",
+      "body": [
+        "先用教学合成图核对分割、扫描行中心和方向向量。在真实照片裁片上固定图像、阈值、算法和横向范围，只扩大纵向选区。",
+        "分别保存两个选区的掩膜、叠加图和记录。扩大范围后参与拟合的点可能增加，却分布得更弯或受其他亮色干扰。要一起看残差和支撑行。",
+        "在图像坐标中用方向向量和经过点表达近竖直线。照片的拍摄条件和尺度未留档，像素方向须经现场校准才能用于设备判断。"
+      ],
+      "prompt": "当拟合对象接近垂直线时，选择更适合记录方向的表示。",
+      "criteria": "能结合遮挡对照说明什么时候先检查白线掩膜，再判断方向。",
+      "sources": [
+        { "title": "OpenCV 4.11 · 直线拟合和方向向量", "url": "https://docs.opencv.org/4.11.0/d3/dc0/group__imgproc__shape.html" },
+        { "title": "OpenCV 4.11 · HSV 阈值掩膜", "url": "https://docs.opencv.org/4.11.0/da/d97/tutorial_threshold_inRange.html" },
+        { "title": "OpenCV 4.11 · 图像缩放", "url": "https://docs.opencv.org/4.11.0/da/d54/group__imgproc__transform.html" }
+      ],
+      "resourceIds": [
+        "mini-cv",
+        "opencv-inrange"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "只记录斜率并无限放大它",
+          "用方向向量和线上的一点",
+          "用红球的最大置信度"
+        ],
+        "correct": "用方向向量和线上的一点"
+      }
+    },
+    {
+      "id": "vision-yolo",
+      "title": "YOLO · 检测框与置信度",
+      "kind": "auto",
+      "minutes": 45,
+      "description": "在 CPU 上运行一张图片的目标检测，对比两档置信度。",
+      "body": [
+        "按教材第 05 章建立虚拟环境，下载教程指定的权重。记录 Python、Ultralytics 与权重版本。",
+        "用 yolo_detect.py 对一张自有图片做推理，保存叠加结果。读取每个框的类别、坐标和置信度。",
+        "固定图像和模型，只改变置信度阈值，比较低分框是否留下。用图中实际目标解释漏检和误检，不将置信度当成准确率。"
+      ],
+      "prompt": "同一张图的原始置信度为 0.42、0.70、0.91。阈值设为 0.50，并假定三框不发生重叠抑制，提交保留框数的 JSON，字段 kept。",
+      "criteria": "应返回两条高于阈值的预测。",
+      "resourceIds": [
+        "mini-yolo",
+        "yolo-predict"
+      ],
+      "assessment": {
+        "type": "json",
+        "expected": {
+          "kept": 2
+        }
+      }
+    },
+    {
+      "id": "ai-tools",
+      "title": "用 AI 辅助读代码与排错",
+      "kind": "auto",
+      "minutes": 25,
+      "description": "用可复现的输入、预期与真实结果定位一处错误。",
+      "body": [
+        "从前面的 Python 或视觉练习挑一个疑问；先记录原始输入、实际输出与期望差异。",
+        "把有授权的最小代码片段交给 AI，请它说明相关函数假设，并提出两个可以证伪的检查。用本地运行、单元测试或原始手册核实，再做一项修改。",
+        "写一份最小排错记录。依次填环境版本、输入、命令、预期、实际输出和最早异常位置。接着列出唯一改动、同输入复测，以及至少一个原本能通过的样本的回归结果。",
+        "提交提示词前删去账号、私钥、私人路径、未公开赛题或训练数据。保留参数和实际输出，方便队友复跑。完成记录后用本关三道情境题核对选择。"
+      ],
+      "prompt": "当 AI 建议修改摄像头处理后，哪个步骤可以验证改动是否解决问题？",
+      "criteria": "能用一个固定输入得到可比的前后结果。",
+      "resourceIds": [
+        "mini-root"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "在同一张样图与同一配置上复跑并核对输出",
+          "直接把建议复制到实机运行",
+          "同时改代码、摄像头和采集光线"
+        ],
+        "correct": "在同一张样图与同一配置上复跑并核对输出"
+      }
+    },
+    {
+      "id": "project-repro",
+      "title": "复现 GitHub 具身智能项目",
+      "kind": "operation",
+      "minutes": 60,
+      "description": "从 README 出发，用固定版本复现一条最小可执行路径。",
+      "body": [
+        "从小派教程的固定提交开始。先读 examples/basics/motion_values.py，确认它只使用 Python 标准库，在普通电脑计算理想位移和转角。完整提交号为 2dc469a5f22b55d5a193621ebd8ef74b6e64c1b8。",
+        "固定提交、入口和左转方向，只改变运行时长。前向速度是 0.05 m/s，左转角速度是 0.15 rad/s。对照两次输出的行顺序、单位和数值，解释停止行为什么都为零。",
+        "在“动手实操”先按参考命令练习，再到“提交与验收”为模拟仓库和记录自取目录名，完成固定提交、两次输出和第二个检出的独立复跑。站内提交保留可回查的命令、输出和入口文件摘要。在本机完成真实检出时，可向教师提供原始记录。"
+      ],
+      "sources": [
+        {
+          "title": "小派运动量示例 · 固定提交",
+          "url": "https://github.com/ghbagt/minipi-guide/blob/2dc469a5f22b55d5a193621ebd8ef74b6e64c1b8/examples/basics/motion_values.py"
+        },
+        {
+          "title": "GitHub 官方 · 固定文件版本链接",
+          "url": "https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files"
+        }
+      ],
+      "prompt": "提交验收码、仓库提交号、最小运行命令、实际输出和一次单变量对照。",
+      "criteria": "助教能按记录复现默认基线，能找到对照条件及结果。",
+      "resourceIds": [
+        "mini-root",
+        "git-book"
+      ]
+    },
+    {
+      "id": "device-motion",
+      "title": "机器人驱动与控制方式",
+      "kind": "auto",
+      "minutes": 30,
+      "description": "把硬件驱动和软件控制分开判断，完成首次单动作检查。",
+      "body": [
+        "找本机手册的结构图。把带控制反馈的舵机模块、独立电机驱动关节模组和控制板标出来。手册中的分类名称有差异时，以设备台账记录为准。",
+        "比较三种控制方式：示教记录动作关键帧，协作模式结合人或控制器进行状态切换，感知与自主模式用视觉等输入选动作。同一设备可能支持多种方式。",
+        "在助教监督下选一个厂商已有、负载小的动作。确认初姿与急停，先不运动地检查命令或动作组名称，再按手册低速复核执行与停止。"
+      ],
+      "prompt": "学生用分镜记录关节姿态，回放后得到预设动作。请选择对应的控制方式。",
+      "criteria": "能说清所用机型的驱动结构、当前控制方式和停止方法。",
+      "resourceIds": [
+        "3fdaac8f6e921a3c9a7a0527",
+        "4eea48437460898bafb3e9ef",
+        "tonypi-pro-manual",
+        "spiderpi-vendor-manual",
+        "rospider-orin-manual",
+        "minipi-product-manual"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "示教或动作组",
+          "纯网络传输",
+          "相机内参标定"
+        ],
+        "correct": "示教或动作组"
+      }
+    },
+    {
+      "id": "image-setup",
+      "title": "官方镜像、版本与首次启机",
+      "kind": "auto",
+      "minutes": 25,
+      "description": "按主控板分支核对镜像文件与启动介质，形成可追溯的首次冷启动记录。",
+      "body": [
+        "先辨认机身型号和主控板。ROSpider 厂商手册中，Raspberry Pi 5 / Jetson Nano 使用 microSD，Jetson Orin Nano / NX 使用 M.2 NVMe SSD。ROSMan、TonyPi Pro 和 SpiderPi 应按到手硬件及对应镜像资料确认。",
+        "先做只读核对。从厂商或指导员取得对应版本与独立可信的 SHA-256，比较下载文件的实际摘要与字节数。Windows 可执行 Get-FileHash -LiteralPath '文件路径' -Algorithm SHA256。容量与扩展名相同的文件仍可能内容不同。",
+        "现场由指导员独立核对目标备件的台账标签和主控，确认目标既不是操作电脑的启动盘、系统盘，也不是原始启动介质。介质、摘要或版本不清楚时停止并核查。保留已知能启动的原件或已验证回退。",
+        "只有在指导员复核并安排后，才按对应板卡的厂商手册写入备件并等待工具验证。在手册规定的安全状态下首次冷启动，保存启动状态、实测系统与 ROS 版本及现场原件。异常时按工位规定恢复原件。"
+      ],
+      "prompt": "准备写镜像时，选择必须再次核对的内容。",
+      "criteria": "能够出示设备版本、镜像版本、备份位置和目标卡编号。",
+      "sources": [
+        { "title": "ROSpider 树莓派分支 · 用户手册", "url": "https://wiki.hiwonder.com/projects/ROSpider/en/raspberry-pi-version/docs/1_ROSpider_User_Manual.html" },
+        { "title": "ROSpider Jetson Orin Nano 分支 · 用户手册", "url": "https://wiki.hiwonder.com/projects/ROSpider/en/jetson-orin-nano-version/docs/1_ROSpider_User_Manual.html" },
+        { "title": "Microsoft PowerShell · Get-FileHash", "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash" }
+      ],
+      "resourceIds": [
+        "c3129e24a926d0bd0fbeef8e",
+        "b830b7467ddd06d1447f9260",
+        "167a9a47bdcdc4c2684000fa",
+        "6eb08db8bd47ea884250a1e2",
+        "rosman-pi5-image-request",
+        "tonypi-pro-pi5-image-request",
+        "spiderpi-pi5-image-request",
+        "rospider-pi5-image-request",
+        "rospider-orin-image-request"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "软件界面配色",
+          "镜像与机型是否匹配、目标卡编号和备份",
+          "机器人昵称"
+        ],
+        "correct": "镜像与机型是否匹配、目标卡编号和备份"
+      }
+    },
+    {
+      "id": "rosman-actions",
+      "devicePracticeVersion": "rosman-gait-v1",
+      "title": "ROSMan · 基础动作组与启停",
+      "kind": "auto",
+      "minutes": 35,
+      "description": "使用正确的设备文档，在安全条件下确认动作组和返回初姿。",
+      "body": [
+        "读取实验教学资料的 ROSMan 调试文档，按实际控制器版本选择设备连接方式。初次确认摄像头与动作控制程序各自是否已启动。",
+        "在动手实操里阅读 set_step 参数并预演有限步、连续步态和结束动作。对照动作编辑说明读取既有示例，记录初始帧、动作时间和结束帧。",
+        "现场按手册运行一次既有短动作，观察回到安全姿态再退出。出现动作抖动或堵转即按原地停机流程处理并登记。"
+      ],
+      "prompt": "预览发现结束帧越出设备允许姿态，应在什么时候调整？",
+      "criteria": "能解释预览检查、短动作和退出的顺序。",
+      "resourceIds": [
+        "rosman-vendor-motion",
+        "4eea48437460898bafb3e9ef",
+        "793e79e86a50713f89944d3c",
+        "182eb680d63d1edda20665cb"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "在实机回放前先修改和复核",
+          "继续回放后改变所有关节零位",
+          "同时降低控制频率与并行运行任务"
+        ],
+        "correct": "在实机回放前先修改和复核"
+      }
+    },
+    {
+      "id": "tonypi-actions",
+      "devicePracticeVersion": "tonypi-frames-v1",
+      "title": "TonyPi Pro · 动作组和阈值调试",
+      "kind": "auto",
+      "minutes": 40,
+      "description": "用两帧或一组既有动作建立可复位的短流程，观察光线变化。",
+      "body": [
+        "确认 TonyPi 或 TonyPi Pro 型号与资料版本。保留当前动作组备份，按对应手册进入动作查看或编辑界面。",
+        "厂商区分基础版 TonyPi 和带开合手的 TonyPi Pro，版本配置工具可选择不同固件。Pro 的部分软件界面及源码目录也写 TonyPi。到工位时，用机身铭牌、开合手、主控板和当前镜像记录一起确认型号，再选择对应的动作文件。",
+        "在站内先按帧编辑时长和舵机刻度，再核对总时长及首末姿态。上机前，由工位指导人员核对动作编号、适用通道和起止姿态。",
+        "固定相机与标准彩色目标，采两张不同光照的图，比较阈值和像素区域变化；保持动作配置其余部分不变。"
+      ],
+      "sources": [
+        { "title": "幻尔 · TonyPi 与 TonyPi Pro 机型配置 §3.3", "url": "https://wiki.hiwonder.com/projects/TonyPi_Pro/en/latest/docs/3_remote_desktop_tool_installation_and_connection.html" },
+        { "title": "幻尔 · TonyPi 基础版设备准备", "url": "https://wiki.hiwonder.com/projects/TonyPi/en/latest/docs/1.getting_ready.html" }
+      ],
+      "prompt": "为了判断漏检是否由亮度改变引起，选择最小的对照实验。",
+      "criteria": "保留两次结果，能指出只改变光照而固定的其它条件。",
+      "resourceIds": [
+        "tonypi-pro-actions-manual",
+        "tonypi-pro-vision-manual",
+        "7a9d27f1435fa0c3455fc43e"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "同时替换相机、工作区与动作表",
+          "固定相机、目标与配置，仅调整光照",
+          "每次只改变动作 ID"
+        ],
+        "correct": "固定相机、目标与配置，仅调整光照"
+      }
+    },
+    {
+      "id": "sixleg-walk",
+      "devicePracticeVersion": "sixleg-support-v1",
+      "title": "SpiderPi / ROSpider · 六足步态",
+      "kind": "auto",
+      "minutes": 35,
+      "description": "在电脑上比较支撑三角形与质心投影，再到工位核对真实支撑相位和停止过程。",
+      "body": [
+        "先看 ROSpider 厂商手册 2.2.1：相位 A 由 2、4、6 支撑，B 六足接触，C 由 1、3、5 支撑，D 再回到六足接触。对着编号原图确认视角，再看实验中的位置标签。",
+        "在桌面样例里，找出接地点围成的多边形，从投影点量到最近的一条边。对照跨两侧支撑、同侧接触、临边和遮挡四种输入，说明哪些情况可以下结论。",
+        "到工位先确认机型、主控、场地和停机入口。由指导人员执行批准的短程示例，记录可见接触、停止时间和异常。缺少姿态、质心或量尺依据时，保留未知项。"
+      ],
+      "sources": [
+        { "title": "Hiwonder ROSpider 运动控制 · 2.2.1 三角步态", "url": "https://wiki.hiwonder.com/projects/ROSpider/en/raspberry-pi-version/docs/2_Motion_Control_Course.html#_2-2-1-tripod-gait-description" },
+        { "title": "Hiwonder SpiderPi 上位机教程", "url": "https://wiki.hiwonder.com/projects/SpiderPi/en/latest/docs/8.upper_computer.html" },
+        { "title": "六足支撑多边形与平面静态距离 · §2.2", "url": "https://www.mdpi.com/1424-8220/19/17/3705" }
+      ],
+      "prompt": "连续控制目标出现明显越界，选择下一步。",
+      "criteria": "提交可复算的三帧支撑观测，区分明确在外、误差带和未能确认；同时通过原有越界与异常判断题。",
+      "resourceIds": [
+        "spiderpi-vendor-actions",
+        "rospider-pi-motion",
+        "rospider-orin-manual",
+        "5e7fc1f9ac10f634526e98ce"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "增大速度以完成整段",
+          "重复发送同一动作直到时间到",
+          "停止并检查初姿、坐标和参数"
+        ],
+        "correct": "停止并检查初姿、坐标和参数"
+      }
+    },
+    {
+      "id": "minipi-motion",
+      "devicePracticeVersion": "minipi-plan-v1",
+      "title": "Mini Pi+ · 第一条 Twist 与停车",
+      "kind": "auto",
+      "minutes": 45,
+      "description": "先在本地监听验证，再在助教监督下做一组短动作。",
+      "body": [
+        "读 Mini Pi+ 第 06 章，在本地 ROS 练习话题测试 examples/motion/first_twist.py。核对发布与接收的字段、频率和坐标单位。",
+        "把短时动作写成启动、持续与停止三段，结束与异常路径都要发停止并核对实际状态。先记录只发布不驱动实机的结果。",
+        "按厂家手册检查控制器、步态、手柄接管与实验区。由助教核对实际机型和运行话题，单次动作从低速、短距离开始。"
+      ],
+      "prompt": "用 JSON 提交一次停止所需的前向线速度和偏航角速度，字段 linear_x、angular_z，使用数字。",
+      "criteria": "本地监听中两个字段都为 0，现场观察设备恢复安全站姿。",
+      "resourceIds": [
+        "minipi-product-manual",
+        "mini-vendor",
+        "mini-motion"
+      ],
+      "assessment": {
+        "type": "json",
+        "expected": {
+          "linear_x": 0,
+          "angular_z": 0
+        }
+      }
+    },
+    {
+      "id": "minipi-rl",
+      "title": "Mini Pi+ · 强化学习仿真复现",
+      "kind": "operation",
+      "assessmentRevision": "manual-operation-minipi-rl-v2",
+      "minutes": 90,
+      "description": "从真实仿真帧复算速度和姿态，或独立重跑 Mini Pi+ 厂商 AMP 策略。",
+      "body": [
+        "先区分前向速度指令和测得速度。课程使用固定的 Mini Pi+ 厂商 AMP 步行策略、平地初始姿势与 MuJoCo 3.3.2，记录了 0、0.25 和 0.5 m/s 指令的逐帧结果。每组有 250 个控制周期和一个起始状态。",
+        "在“动手实操”输入复算命令，比较全程与缩短时间窗的指标。选一个相同的时间窗比较三组，把起始帧当作位置基准，用终点减起点得出位移，再用位移除以时长。再比较最大倾角，解释起步是否影响结果。",
+        "有环境时可按课件在 CPU 上独立运行 MuJoCo。固定厂商提交、模型和检查点，只改变前向速度指令，保存每组原始记录。Isaac Lab 训练新策略属于后续内容。",
+        "在“提交与验收”换一个时间窗，从输出读取位移、倾角并比较实测与指令速度。已下载课包在本机复算或独立重跑的同学，可以在同页提交结果给教师。实际机器人另走设备、工位与教学验证流程。"
+      ],
+      "prompt": "领取并附上验收码，从归档复算和独立 MuJoCo 重跑中选择一项。写明所选路径、厂商提交、你的运行命令、至少两项带单位的对照指标、解释和可复查输出。",
+      "criteria": "归档复算请提交自选时间窗口的报告或可核对摘要，并说明一处与全程不同的现象。独立重跑请提交两组相同条件、不同速度指令的原始记录和对照结果。",
+      "rubric": [
+        "写明实际选择的路径、厂商提交和输入。归档使用原始日志与自选时间窗，独立重跑核对模型、环境和检查点。",
+        "给出至少两项带单位的对照指标，口径须能从实际帧或仿真原件复查。",
+        "结合数据解释速度指令与测得速度、姿态或起步的差别，并注明使用的仿真判据。"
+      ],
+      "sources": [
+        { "title": "HighTorque Mini Pi Plus AMP · 固定厂商版本", "url": "https://github.com/HighTorque-Robotics/Mini-Pi-Plus_AMP/blob/6a71f08177e0488122264250dbd1bfd4af70097f/README.md" },
+        { "title": "MuJoCo 3.3.2 · Python 仿真文档", "url": "https://mujoco.readthedocs.io/en/3.3.2/python.html" }
+      ],
+      "resourceIds": [
+        "mini-rl",
+        "mini-mimic",
+        "mini-docs"
+      ]
+    },
+    {
+      "id": "raicom-scene",
+      "competitionPracticeVersion": "contest-python-v1",
+      "title": "睿抗 · 人形场景任务分解",
+      "kind": "auto",
+      "minutes": 40,
+      "description": "用实验室通用场景把视觉结果、动作与回退连接起来。",
+      "body": [
+        "根据当期发布的赛道规则画状态图：初始化 → 读取目标 → 执行短动作 → 确认到位 → 结束。给没有检测到目标和超时各加一条停止或复位路径。",
+        "在训练区摆放允许的色块、地面标线与低障碍道具。固定光照、相机角度与地面条件，分阶段跑看见目标、移动、停止三个小任务。",
+        "逐步组合状态，记录切换条件与停止触发原因。真实比赛的计分和设备允许限制在当期规则发布时再次核对。"
+      ],
+      "prompt": "视觉结果连续丢失且达到任务超时时间，选择最合适的处理。",
+      "criteria": "提交前能复述任务状态、切换条件与中止原因。",
+      "resourceIds": [
+        "mini-cv",
+        "4eea48437460898bafb3e9ef"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "继续执行上一次的移动命令",
+          "发停止并进入回退或等待人工确认",
+          "把相机和步态同时重启"
+        ],
+        "correct": "发停止并进入回退或等待人工确认"
+      }
+    },
+    {
+      "id": "penalty-prepare",
+      "competitionPracticeVersion": "contest-python-v1",
+      "title": "点球 · 球心、方向与对正",
+      "kind": "auto",
+      "minutes": 45,
+      "description": "先看样图的球心和偏差，再接入限定的三阶段动作。",
+      "body": [
+        "看 Mini Pi+ 视觉示例了解如何用 HSV 找红球，选设备实际相机固定拍摄球和底线。",
+        "用质心和图像中心的差判断左右；把像素偏差转换成一条允许的修正动作。给不可见目标一个停止条件。",
+        "把任务分成找球、对齐、执行许可动作。先单独运行各阶段，再连贯跑一次，保留最后的停止与复位。"
+      ],
+      "prompt": "图像宽 320 像素，目标中心横坐标为 210，画面中心以 160 计。提交 JSON 表示目标相对中心的偏差，字段 offset_px，右侧为正。",
+      "criteria": "像素差符号方向正确。",
+      "resourceIds": [
+        "tonypi-pro-vision-manual",
+        "mini-cv",
+        "mini-scene"
+      ],
+      "assessment": {
+        "type": "json",
+        "expected": {
+          "offset_px": 50
+        }
+      }
+    },
+    {
+      "id": "slalom-prepare",
+      "competitionPracticeVersion": "contest-python-v1",
+      "title": "绕桩 · 标线、障碍与转向",
+      "kind": "auto",
+      "minutes": 45,
+      "description": "分段检查绕桩识别和停止，最后串联动作。",
+      "body": [
+        "从 2026 绕桩归档了解标定、关卡划分与日志组织。先为练习场记录起点、桩位、终点及允许的安全缓冲区。",
+        "固定相机视角采集数张可见目标和遮挡目标的样图。在离线先确定目标判定，制作一段可重复的低速通过路线。",
+        "把找桩、转向、越过桩位置和回到主线分段观察。无法判断下一个状态时进入停车或回到指定状态，避免无界转向。"
+      ],
+      "prompt": "同一位置测五次，发现转向过晚。优先选择哪种排查动作？",
+      "criteria": "用重复测试区分目标检测误差与实际动作延迟。",
+      "resourceIds": [
+        "mini-cv",
+        "mini-motion"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "每次改变全部参数",
+          "同时换场地和摄像机",
+          "固定场地，分别比较检测时间和转向开始时间"
+        ],
+        "correct": "固定场地，分别比较检测时间和转向开始时间"
+      }
+    },
+    {
+      "id": "sprint-prepare",
+      "competitionPracticeVersion": "contest-python-v1",
+      "title": "赛跑 · 起步、直行与停车",
+      "kind": "auto",
+      "minutes": 40,
+      "description": "用起止标记复算恒帧率和不等帧间隔的时间，带到现场检查跑道与停车。",
+      "body": [
+        "标出起点、终点、赛道边界与停车区。从走直线的低速模式开始，记录速度设置、距离与时长。",
+        "先从课堂 APNG 定位同一参考点过起线和终线的位置。文件中有长短不同的显示间隔，按各帧开始时刻作差。只有连续且恒定帧率的片段才使用帧号差除以 fps。网页结构化题提供的是恒帧率。",
+        "在指导员批准的工位，用固定机位保留实训录像原件。按当期规则标明起线、终线和认定部位，再核对原片帧时间和另记的停稳画面。保持赛道与机位固定，只改变一个参数。",
+        "先比较多次低速结果再调整。遇到超边界、跌倒、急停失效或有人进入区域时立即停止训练。"
+      ],
+      "prompt": "录像为 30 帧/秒，经过起终点相差 90 帧。提交持续时间 JSON，字段 elapsed_s。",
+      "criteria": "能够用帧数差除以帧率得到秒数。",
+      "sources": [
+        { "title": "W3C · APNG 动画帧时间定义", "url": "https://www.w3.org/TR/png-3/" },
+        { "title": "FFmpeg · ffprobe 帧信息", "url": "https://ffmpeg.org/ffprobe.html" },
+        { "title": "2026 中国机器人及人工智能大赛 · 规则公告", "url": "https://www.caairobot.com/post/competition-rules-craic2026/" }
+      ],
+      "resourceIds": [
+        "mini-motion",
+        "mini-py"
+      ],
+      "assessment": {
+        "type": "json",
+        "expected": {
+          "elapsed_s": 3
+        }
+      }
+    },
+    {
+      "id":"tonypi-dance-beats",
+      "competitionPracticeVersion":"contest-python-v1",
+      "title":"TonyPi 舞蹈 1 · 拍点、提前量与动作时长",
+      "kind":"auto",
+      "minutes":65,
+      "description":"把音频拍点和动作组帧时长变成可校验的调度窗口，发现越界和重叠。",
+      "body":["一个动作组包含连续舵机帧，Time 列使用毫秒。按帧相加可得到计划运动时长。","节拍时间从音频起点计。第 1 拍对应代码索引 0；一拍窗口的终点是下一拍。","模拟提前发送、动作起点和预计结束，先从日志排查窗口，再按课内流程进行真机确认。"],
+      "assessment":{"type":"multi_choice","version":"tonypi-beat-window-v1","questions":[
+        {"id":"end","prompt":"起始拍为第 2 拍，动作占 2 个完整拍间隔。窗口到第几拍开始时结束？","options":["第 4 拍","第 3 拍","第 2 拍"],"correct":"第 4 拍","feedback":"两个区间分别是第 2 到第 3 拍和第 3 到第 4 拍。第 4 拍是窗口的结束边界。"},
+        {"id":"duration","prompt":"一组动作有三帧，Time 分别为 120、280、100。如何和拍点对照？","options":["先相加得到 500 ms，再比较窗口","认为三帧等于三拍","只取最长一帧的 280 ms"],"correct":"先相加得到 500 ms，再比较窗口","feedback":"Time 是每帧持续的毫秒数，实际动作组计划时长是这些持续时间的和。"},
+        {"id":"stage","prompt":"在正式音乐环节，能否跳过韵律识别直接表演？","options":["先完成韵律识别，再开始表演","只要缓存了拍点就直接表演","起止一致即可省去识别"],"correct":"先完成韵律识别，再开始表演","feedback":"2026 总决赛规则的音乐环节包含识别与表演两个阶段，课堂缓存用于重放和排错。"}
+      ]},
+      "criteria":"能计算毫秒窗口、首拍的提前量和余量，能明确标出超时或无效输入。",
+      "sources":[
+        {"title":"舞蹈机器人表演赛 · 2026 总决赛","url":"https://rcccaa.drct-caa.org.cn/image/file/20260911/1789105713653066.pdf"},
+        {"title":"官方总决赛音乐发布页","url":"https://rcccaa.drct-caa.org.cn/article_info.php?id=150"},
+        {"title":"幻尔 · TonyPi Pro 动作组课程","url":"https://wiki.hiwonder.com/projects/TonyPi_Pro/en/latest/docs/4_pc_software_action_control_courses.html"},
+        {"title":"librosa · 节拍分析接口","url":"https://librosa.org/doc/0.11.0/generated/librosa.beat.beat_track.html"}
+      ]
+    },
+    {
+      "id":"tonypi-dance-cues",
+      "competitionPracticeVersion":"contest-python-v1",
+      "title":"TonyPi 舞蹈 2 · 语音与视觉动作触发",
+      "kind":"auto",
+      "minutes":70,
+      "description":"把识别候选变成一次可核验的动作请求，处理误识别、缓冲旧消息与重复触发。",
+      "body":["语音和视觉分别记录采样事件。当前环节只接受自己的识别源，识别播报和动作执行记录两份证据。","先检查动作占用状态、事件来源与年龄，再检查置信度、重复编号和本环节允许的标签。","在浏览器先复跑课堂轨迹，再把同样的逻辑接到独立验收。本机模拟仅输出请求。"],
+      "assessment":{"type":"multi_choice","version":"tonypi-cue-gate-v1","questions":[
+        {"id":"phase","prompt":"当前是视觉环节，刚收到很可信的语音识别。下一步如何处理？","options":["忽略这个来源，继续等待视觉事件","立即触发语音动作","用语音标签替代手势"],"correct":"忽略这个来源，继续等待视觉事件","feedback":"先核对当前环节与识别源，再看标签和置信度。"},
+        {"id":"repeat","prompt":"相机连续输出同一个已受理事件编号，动作已经回位。该事件怎样处理？","options":["保留最近已受理编号，拒绝重复触发","动作回位后每次都重播","只按标签比较，所有同类动作永久拒绝"],"correct":"保留最近已受理编号，拒绝重复触发","feedback":"重复检测同一次事件不能触发第二次。新的事件有独立编号。"},
+        {"id":"proof","prompt":"识别日志成功，但舵机动作因异常中止，赛后应保留什么？","options":["标明识别成功和动作未完成两种结果","把识别当作动作完成","只保留最后一行视频时间"],"correct":"标明识别成功和动作未完成两种结果","feedback":"规则对识别与动作分别计分，验证时分别查看事件、执行和回位。"}
+      ]},
+      "criteria":"能拒绝占用、错源、过期、低置信、重复和未授权标签，并输出正确请求。",
+      "sources":[
+        {"title":"舞蹈机器人表演赛 · 2026 总决赛","url":"https://rcccaa.drct-caa.org.cn/image/file/20260911/1789105713653066.pdf"},
+        {"title":"幻尔 · TonyPi Pro 动作组课程","url":"https://wiki.hiwonder.com/projects/TonyPi_Pro/en/latest/docs/4_pc_software_action_control_courses.html"}
+      ]
+    },
+    {
+      "id": "minipi-dance-clip",
+      "competitionPracticeVersion": "contest-python-v1",
+      "title": "小派舞蹈 1 · 从人体视频到参考动作",
+      "kind": "auto",
+      "minutes": 65,
+      "description": "核对坐标、关节符号和采样率，裁出一段可复跑的参考片段。",
+      "body": ["人体动作恢复得到逐帧人体姿态。重定向要用小派关节对应、朝向和零位重新表示动作。",
+        "用已采样的单关节角度列演练裁剪。起始帧包括在内，结束位置排除。时间跨度由最后和最先采样之间的帧间隔决定。",
+        "完成独立函数，保留正确的角度、帧数、时间和可诊断的错误结果。"],
+      "assessment": {"type":"multi_choice","version":"minipi-dance-clip-v1","questions":[
+        {"id":"frames","prompt":"第 12 帧到第 42 帧都要保留，右端点排除。应把结束索引填成多少？","options":["43","42","41"],"correct":"43","feedback":"切片结束索引排除。要保留第 42 帧，应把右端设为 43。"},
+        {"id":"direction","prompt":"给参考动作换机器后，右手动作先出现在左手。优先查什么？","options":["左右关节名称的映射和轴向","策略训练的迭代次数","机器人无线网络强度"],"correct":"左右关节名称的映射和轴向","feedback":"先在参考动作上核对关节名称、零位和符号，再进入策略训练。"},
+        {"id":"sample","prompt":"一段含 31 个连续样本，源帧率为 30 fps。两个端点之间相距多久？","options":["1 秒","31 秒","31/30 秒"],"correct":"1 秒","feedback":"31 个采样点之间有 30 个帧间隔，每个间隔为 1/30 秒。"}
+      ]},
+      "criteria":"给出保留帧数、首末角度和端点时间跨度，拒绝不足两帧或错误索引。",
+      "sources":[
+        {"title":"高擎 · Mini Pi Plus BeyondMimic","url":"https://github.com/HighTorque-Robotics/Mini-Pi-Plus_BeyondMimic"},
+        {"title":"GMR · 通用动作重定向","url":"https://github.com/YanjieZe/GMR"},
+        {"title":"GVHMR · 单目人体动作恢复","url":"https://github.com/zju3dv/GVHMR"},
+        {"title":"CRAIC 第 28 届规则公告","url":"https://www.caairobot.com/post/competition-rules-craic2026/"}
+      ]
+    },
+    {
+      "id": "minipi-dance-train",
+      "competitionPracticeVersion": "contest-python-v1",
+      "title": "小派舞蹈 2 · 策略观测、奖励和终止",
+      "kind": "auto",
+      "minutes": 70,
+      "description": "从单关节动作算控制目标，复算跟踪和动作平滑，并解释回合终止。",
+      "body":["策略读取参考和实际状态，输出动作。关节目标由动作缩放与默认关节角共同决定。",
+        "练习拆开单周期跟踪得分、平滑惩罚与回合终止。比较训练和回放时先固定参考动作和机器人配置。",
+        "用实际出现的边界提交一个可复跑函数，检验同一步同时跌倒和到时的处理。"],
+      "assessment":{"type":"multi_choice","version":"minipi-dance-train-v1","questions":[
+        {"id":"control","prompt":"默认角度 0.30 rad、策略动作 −0.20、缩放 0.50 rad。本周期关节目标是多少？","options":["0.20 rad","−0.20 rad","0.50 rad"],"correct":"0.20 rad","feedback":"先乘 −0.20×0.50=−0.10 rad，再加默认关节角 0.30 rad。"},
+        {"id":"signal","prompt":"只加大动作平滑惩罚权重后，怎样判断它对动作的影响？","options":["固定参考和其他配置，比较动作变化与跟踪误差","同时更换参考动作和初始状态","只比较最后一轮平均回报"],"correct":"固定参考和其他配置，比较动作变化与跟踪误差","feedback":"需要区分动作趋稳与过度平滑，比较同一输入下的误差和输出变化。"},
+        {"id":"ending","prompt":"一次回合在完整片段结束前摔倒。日志应怎样记录？","options":["单独标记为跌倒结束","记作成功跟踪到时","按固定时长补齐为成功回合"],"correct":"单独标记为跌倒结束","feedback":"提前失败与任务达到时限是两类结束原因，对回放和训练指标的解释不同。"}
+      ]},
+      "criteria":"从同一组输入算对关节目标和奖励，并区分跌倒、到时及继续。",
+      "sources":[
+        {"title":"高擎 · Mini Pi Plus BeyondMimic","url":"https://github.com/HighTorque-Robotics/Mini-Pi-Plus_BeyondMimic"},
+        {"title":"Isaac Lab 2.2.0 安装文档","url":"https://isaac-sim.github.io/IsaacLab/v2.2.0/source/setup/installation/index.html"}
+      ]
+    },
+    {
+      "id": "minipi-dance-replay",
+      "competitionPracticeVersion": "contest-python-v1",
+      "title": "小派舞蹈 3 · 仿真回放、误差和部署核对",
+      "kind": "auto",
+      "minutes": 70,
+      "description": "用统一参考评价检查点，检查覆盖率、逐帧误差与跌倒，并建立上机前清单。",
+      "body":["在同一参考、采样率和初始设置下比较检查点。分开记录已跑过的帧比例、逐帧跟踪误差与跌倒。",
+        "网页提供三段无身份信息的仿真画面。分别标出相同时段能观察到的现象，用量化日志支持结论。",
+        "完成独立指标验收。真机部署前比对主控、产物格式、自由度、关节顺序与未来帧，按工位复核实际启动入口。"],
+      "assessment":{"type":"multi_choice","version":"minipi-dance-replay-v1","questions":[
+        {"id":"coverage","prompt":"策略前四分之一的帧误差很小，随后跌倒。报告应保留哪组信息？","options":["已有帧误差、覆盖率和跌倒原因","只保留低误差","用零补齐未跑帧后报告通过"],"correct":"已有帧误差、覆盖率和跌倒原因","feedback":"误差只覆盖成功对齐的帧。覆盖率与跌倒状态能揭示未完成的部分。"},
+        {"id":"comparison","prompt":"两个检查点的回放使用了不同参考动作和初始姿态。能否据此判断后期训练退化？","options":["先用同一参考与初始条件重跑","直接选训练次数更大的一次","只按画面时长判断"],"correct":"先用同一参考与初始条件重跑","feedback":"同时改变多个评估条件时，无法把差异归因于检查点。"},
+        {"id":"deploy","prompt":"检查点已经导出，但工位机器的主控和导出格式还没对应。进入实机前先做什么？","options":["核对主控、策略格式、关节顺序和启动配置","任意复制一个策略文件就运行","按训练回报最高者直接启动"],"correct":"核对主控、策略格式、关节顺序和启动配置","feedback":"高擎资料区分主控和策略格式。还要核对参照轨迹和控制配置，确认设备现场许可。"}
+      ]},
+      "criteria":"能计算覆盖率和对齐帧误差，明确拒绝提前结束或跌倒的回放。",
+      "sources":[
+        {"title":"高擎 · Mini Pi Plus BeyondMimic","url":"https://github.com/HighTorque-Robotics/Mini-Pi-Plus_BeyondMimic"},
+        {"title":"MuJoCo 3.3.2 · 物理仿真文档","url":"https://mujoco.readthedocs.io/en/3.3.2/"}
+      ]
+    },
+    {
+      "id": "minipi-soccer-calibration",
+      "competitionPracticeVersion": "contest-python-v1",
+      "title": "小派足球 1 · 相机标定与地面投影",
+      "kind": "auto",
+      "minutes": 60,
+      "description": "用固定相机的课堂数据，把球接地点像素转换为身体坐标，并检查投影失效。",
+      "body": [
+        "内参描述相机如何把射线投到像素，畸变系数描述镜头弯曲。外参把相机几何关系接到机器人身体上，头部姿态变化时也要更新这些关系。",
+        "课程输入是已去畸变的接地点像素和平面映射矩阵。用独立量测点核对预估位置，记录像素重投影误差和米制地面定位误差。",
+        "在站内用课堂矩阵先算基线，再修改像素，最后用新矩阵完成独立投影函数。现场需要自己的相机、姿态和校验点。"
+      ],
+      "assessment": {
+        "type": "multi_choice",
+        "version": "minipi-calibration-scenario-v1",
+        "questions": [
+          {"id":"pose","prompt":"固定俯仰角标定完成后，头部又抬高了。继续定位球前应做什么？",
+           "options":["核对新姿态对应的相机到身体变换","直接沿用原来的地面映射","只把球检测阈值提高"],"correct":"核对新姿态对应的相机到身体变换","feedback":"头部姿态改变会改变像素射线与地面的交点。原地面映射适用的姿态条件已改变。"},
+          {"id":"point","prompt":"评估地面坐标误差时，用哪组数据能检验拟合之外的表现？",
+           "options":["另外量测的一组地面点","原先参加拟合的全部地面点","只查看模型输出的置信度"],"correct":"另外量测的一组地面点","feedback":"留出的控制点用于独立复核。比较预估和实测的米制差值，并检查离相机近和远的点。"},
+          {"id":"horizon","prompt":"去畸变后的投影分母十分接近零，除法会放大坐标。应怎样处理？",
+           "options":["将这个观测标记为不可用","将很大的坐标当成远处的球","把分母强行改为一再继续"],"correct":"将这个观测标记为不可用","feedback":"分母接近零时少量像素误差就可能产生巨大的地面定位误差。先拒绝该观测。"}
+        ]
+      },
+      "criteria": "能区分内参、外参及两种误差，用齐次矩阵得到地面坐标并拒绝退化输入。",
+      "sources": [
+        {"title":"OpenCV · 相机标定与三维重建","url":"https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html"},
+        {"title":"OpenCV · 交互式相机标定","url":"https://docs.opencv.org/4.13.0/d7/d21/tutorial_interactive_calibration.html"},
+        {"title":"WLYU11/robocup · G1 感知和定位工程","url":"https://github.com/WLYU11/robocup"},
+        {"title":"go2_omniverse · Unitree 数字孪生和 ROS 2 相机流","url":"https://github.com/abizovnuralem/go2_omniverse"}
+      ]
+    },
+    {
+      "id": "minipi-soccer-ball",
+      "competitionPracticeVersion": "contest-python-v1",
+      "title": "小派足球 2 · 找球、对正与丢球停车",
+      "kind": "auto",
+      "minutes": 65,
+      "description": "从球的接地点估计前方与侧向距离，再决定停车、转向、接近或进入踢球准备。",
+      "body": [
+        "沿用标定关的身体坐标。输入的球位置是固定姿态下已转换的地面坐标，记录 x 向前、y 向左和米制单位。",
+        "先核对比赛许可与站姿，再检查结果是否存在、置信度、观测年龄和前向位置。有效地面位置才能交给对正策略。",
+        "独立任务输出可复跑的状态。课内的 ready_to_kick 表示策略准备，实际抬脚还要核对支撑、空域和设备许可。"
+      ],
+      "assessment": {
+        "type": "multi_choice",
+        "version": "minipi-soccer-scenario-v1",
+        "questions": [
+          {"id":"axis","prompt":"机器人身体前方为 x 正、左侧为 y 正。结果 x=0.40 m、y=−0.10 m，球在哪一侧？",
+           "options":["在前方偏右","在前方偏左","在背后偏右"],"correct":"在前方偏右","feedback":"x 为正说明球在前方。身体坐标的 y 向左为正，因此负数表示右侧。"},
+          {"id":"contact","prompt":"使用固定相机把地面像素投影为地面位置时，检测框内应优先选择什么参考点？",
+           "options":["球接地点的估计像素","框中心当成地面点","画面中心点"],"correct":"球接地点的估计像素","feedback":"这个映射只定义在地面平面上。球心离地，把球心当成地面点会造成系统偏差。"},
+          {"id":"stale","prompt":"遮挡后只剩上一次高置信度的旧坐标，且观测已超时，应如何更新策略？",
+           "options":["停止本次移动请求并等待新观测","沿上次目标继续转向","按旧坐标直接进入踢球准备"],"correct":"停止本次移动请求并等待新观测","feedback":"高置信度表示当时识别可信。时序核验仍要检查当前时刻与捕获时刻的差。"}
+        ]
+      },
+      "criteria": "能核对接地点、身体坐标和观测年龄，再按公开契约输出策略请求。",
+      "sources": [
+        {"title":"2026 RoboCup 中国赛足球机器人类人组规则","url":"https://rcccaa.drct-caa.org.cn/image/file/20260319/1773889021567373.pdf"},
+        {"title":"OpenCV · 相机标定与三维重建","url":"https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html"},
+        {"title":"WLYU11/robocup · G1 感知和定位工程","url":"https://github.com/WLYU11/robocup"},
+        {"title":"Hamburg Bit-Bots · 人形足球工程","url":"https://github.com/bit-bots/bitbots_main"},
+        {"title":"B-Human · 2026 人形足球系统说明","url":"https://docs.b-human.de/coderelease2026/changelog/2026/"}
+      ]
+    },
+    {
+      "id": "ssl-ball-freshness",
+      "competitionPracticeVersion": "contest-python-v1",
+      "title": "小型组足球 · 裁判消息与视觉时效",
+      "kind": "auto",
+      "minutes": 45,
+      "description": "从俯视视觉的球观测与裁判状态决定是否能发出接近请求。",
+      "body": [
+        "球场俯视相机和共享视觉给出球的位置与捕获时间，比赛控制器独立给出裁判命令。比较本轮处理时间与捕获时间，就能算出这笔球观测的年龄。",
+        "课堂用允许正常比赛的布尔值练习，把进入正常比赛的裁判状态归为 True。真实项目由 Game Controller 数据和状态机解析。若比赛已经停止，优先返回停止，即使球观测有效。",
+        "失去球观测、观测写在未来或过旧，都停止使用该坐标。只有比赛允许且观测在时限内，才允许上层规划接近球。课内毫秒阈值是教学参数，数值由练习输入提供。"
+      ],
+      "prompt": "比赛暂停，刚收到一帧置信度很高的球观测。此时策略应该先做什么？",
+      "assessment": {
+        "type": "multi_choice",
+        "version": "ssl-referee-scenario-v1",
+        "questions": [
+          {"id": "referee", "prompt": "比赛暂停，刚收到一帧置信度很高的球观测。此时策略应该先做什么？",
+           "options": ["停止动作请求，等待比赛允许继续", "直接朝最新坐标加速", "只要置信度高就开始射门"],
+           "correct": "停止动作请求，等待比赛允许继续", "feedback": "裁判允许是动作请求的前置条件，再好的视觉数据也要等待比赛允许。"},
+          {"id": "age", "prompt": "捕获时间为 299 ms，当前为 400 ms，时效上限为 100 ms。怎样处理？",
+           "options": ["球观测过期，停止使用该坐标", "年龄等于上限，可以采用", "从现在重新给旧坐标计时"],
+           "correct": "球观测过期，停止使用该坐标", "feedback": "用当前时间减捕获时间得到 101 ms，比上限多 1 ms，应等待更新的观测。"},
+          {"id": "clock", "prompt": "比赛允许，球观测标注时刻比当前时刻晚 1 ms。应检查哪项？",
+           "options": ["当前时间和采集时间是否来自同一时钟", "把负数取绝对值后直接接近", "把无效时间改成最大容许值"],
+           "correct": "当前时间和采集时间是否来自同一时钟", "feedback": "时间倒序提示时间来源或对齐异常，应检查捕获时间、时钟单位和基准。"}
+        ]
+      },
+      "criteria": "先服从裁判状态，再按球是否可见、时间顺序和观测时效决定是否规划接近。",
+      "sources": [
+        {"title": "2026 RoboCup 中国赛小型组规则", "url": "https://rcccaa.drct-caa.org.cn/image/file/20260319/1773889021734186.pdf"},
+        {"title": "SSL 技术组件总览", "url": "https://ssl.robocup.org/technical-overview-of-the-small-size-league/"},
+        {"title": "共享视觉 SSL-Vision", "url": "https://github.com/RoboCup-SSL/ssl-vision"},
+        {"title": "裁判状态 Game Controller", "url": "https://github.com/RoboCup-SSL/ssl-game-controller"},
+        {"title": "grSim 小型组仿真器", "url": "https://github.com/RoboCup-SSL/grSim"}
+      ]
+    },
+    {
+      "id": "ssl-referee-gate",
+      "competitionPracticeVersion": "contest-python-v1",
+      "title": "小型组足球 · 裁判包乱序与重启决策",
+      "kind": "auto",
+      "minutes": 55,
+      "description": "根据同一场比赛的裁判包编号、发送时间和指令，控制何时开放普通追球策略。",
+      "body": [
+        "上一关用布尔值表示裁判是否放行。本关从合成裁判包还原这道判断。每行依次记录指令编号、包发送毫秒和指令。",
+        "编号表示指令顺序。旧指令晚到时忽略。同号同指令的新发送包可以更新时效，同号且指令冲突则关闭策略，直到收到新编号。",
+        "按同一时钟检查年龄。HALT、STOP、准备开球和 NORMAL_START 仍关闭普通追球。课堂只用 FORCE_START 打开，实际比赛重启还要核对适用规则和状态。"
+      ],
+      "prompt": "什么情况下裁判包可以开放普通追球策略？",
+      "criteria": "能区分编号、发送与接收时刻，验证冲突和边界，并用独立用例确认开放策略。",
+      "sources": [
+        {
+          "title": "SSL Game Controller · 裁判包定义",
+          "url": "https://github.com/RoboCup-SSL/ssl-game-controller/blob/master/proto/state/ssl_gc_referee_message.proto"
+        },
+        {
+          "title": "RoboCup SSL 官方规则",
+          "url": "https://ssl.robocup.org/rules/"
+        }
+      ],
+      "assessment": {
+        "type": "multi_choice",
+        "version": "ssl-referee-gate-v1",
+        "questions": [
+          {
+            "id": "counter",
+            "prompt": "已收到 8 号 FORCE_START，随后 7 号 STOP 晚到。旧包怎样处理？",
+            "options": [
+              "忽略 7 号，保留 8 号",
+              "用最后到达的包覆盖",
+              "将 7 号的发送时间赋给 8 号"
+            ],
+            "correct": "忽略 7 号，保留 8 号",
+            "feedback": "指令编号用于比较指令先后。接收顺序可能与发送顺序不同。"
+          },
+          {
+            "id": "duplicate",
+            "prompt": "10 ms 时限下，编号与发送时刻完全相同的包再次到达。对时效有什么影响？",
+            "options": [
+              "保留上次发送时刻",
+              "改用重复包的接收时刻",
+              "年龄立即归零"
+            ],
+            "correct": "保留上次发送时刻",
+            "feedback": "发送时刻没有更新。重新收到了旧数据，年龄仍按原发送时刻计算。"
+          },
+          {
+            "id": "restart",
+            "prompt": "准备开球后收到 NORMAL_START。此时哪个策略获得许可？",
+            "options": [
+              "按比赛规则进入相应重启流程",
+              "直接开启全队普通追球策略",
+              "按课内判据确认对方已开球"
+            ],
+            "correct": "按比赛规则进入相应重启流程",
+            "feedback": "NORMAL_START 允许准备过的开球或点球开始，重启完成还需比赛状态和实际证据。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "embodied-task",
+      "competitionPracticeVersion": "contest-python-v1",
+      "title": "具身任务 · 感知到动作闭环",
+      "kind": "auto",
+      "minutes": 50,
+      "description": "用 ROSpider 本地引导材料拆解任务，逐个验证输入和失败分支。",
+      "body": [
+        "阅读资料库的《具身智能任务赛实现引导手册》，完成受控远程连接、编译准备和色彩阈值检查。命令与依赖随设备版本核对。",
+        "选择一个练习任务，例如在安全区域辨认几何形状、沿线或避开标记。确认相机观察、状态识别、运动控制与完成报告的接口。",
+        "准备已检测、检测缺失与执行超时三种输入。先在图片或离线话题上回放，验证不同输入应该触发哪条分支，再上机确认停止或复位。"
+      ],
+      "prompt": "仅测试正常输入后，下一项应该验证什么？",
+      "criteria": "能说出感知失败到停止/复位的状态切换与触发条件。",
+      "resourceIds": [
+        "131523b59f95f13b7c0e4b55",
+        "spiderpi-vendor-actions",
+        "rospider-pi-motion",
+        "mini-cv"
+      ],
+      "assessment": {
+        "type": "choice",
+        "options": [
+          "把异常分支先禁掉",
+          "用检测缺失或执行超时测试回退",
+          "只提高基础速度"
+        ],
+        "correct": "用检测缺失或执行超时测试回退"
+      }
+    },
+    {
+      "id": "hardware-video",
+      "title": "机型实训验收 · 首次开机与停止",
+      "kind": "video",
+      "minutes": 30,
+      "description": "记录机型、开机检查、短动作和完整停机。",
+      "body": [
+        "预约后在实训点启动本任务，先录制设备编号及起始姿态。用动作响应证明你有控制设备的权限。",
+        "在镜头可见范围完成一次经批准的短动作，观察停止和回到安全状态；记录设备与电池检查。"
+      ],
+      "prompt": "上传一段连续视频。用一句话说明机型、试验条件和所验收的任务，画面避免拍入同学正脸和无关屏幕。",
+      "criteria": "全段能看清设备、动作与停止结果；说明机型、安全检查和异常处置。完成后签退并归还借用的内存卡。",
+      "resourceIds": [
+        "tonypi-pro-manual",
+        "spiderpi-vendor-manual",
+        "rospider-orin-manual",
+        "minipi-product-manual",
+        "4eea48437460898bafb3e9ef"
+      ]
+    },
+    {
+      "id": "raicom-video",
+      "title": "睿抗场景实训视频验收",
+      "kind": "video",
+      "minutes": 45,
+      "description": "复现从检测到完成的连续训练流程。",
+      "body": [
+        "用实验室常规道具布置一个场景，固定相机，将目标、障碍和安全边界都纳入画面。",
+        "从初始状态启动完整流程，至少显示一次感知结果、一次有条件的动作切换和最终停止。追加异常输入下的安全回退演示。"
+      ],
+      "prompt": "上传一段连续视频。用一句话说明机型、试验条件和所验收的任务，画面避免拍入同学正脸和无关屏幕。",
+      "criteria": "验收查看同一镜头中可辨认的感知输入、动作触发、结果和一次失败分支。具体赛题评分随当期规则调整。",
+      "resourceIds": [
+        "rosman-vendor-vision",
+        "4eea48437460898bafb3e9ef",
+        "rosman-vendor-support"
+      ]
+    },
+    {
+      "id": "penalty-video",
+      "title": "点球实训视频验收",
+      "kind": "video",
+      "minutes": 40,
+      "description": "用连续录像核对找球、对正、实际结果和停止，练习处理门线遮挡。",
+      "body": [
+        "在允许的点球练习区用固定机位拍入起始位、训练球与门区，说明使用的机器人、照明与球初始相对位置。",
+        "录像前确认台账的设备编号、机型和本关已放行的源码包。TonyPi 基础版和 TonyPi Pro 的复测及成绩分别关联实际机型。实训条件尚未匹配时，先完成当前页面的桌面判读练习。",
+        "普通电脑先用课堂投影比较清晰、球尾仍在线前、遮挡和偏出门区四个场景。触球前的控制记录只说明对正过程，实际结果要看外部画面和现场规则。",
+        "拍摄从未对正到找到目标、调整方向、执行一次许可动作、球的实际结果、停止的完整过程。注明录像中哪一帧可看到球与参照；画面不够时注明遮挡和无法判定的部分。"
+      ],
+      "prompt": "上传一段连续视频。用一句话说明机型、试验条件和所验收的任务，画面避免拍入同学正脸和无关屏幕。",
+      "criteria": "画面能判断找球、对正前后、动作结果及终止。可附光线变化的对照。",
+      "sources": [
+        { "title": "CRAIC · 第 28 届历史比赛规则公告", "url": "https://www.caairobot.com/post/competition-rules-craic2026/" },
+        { "title": "幻尔 · TonyPi Pro 上位机动作组教程", "url": "https://wiki.hiwonder.com/projects/TonyPi_Pro/en/latest/docs/4_pc_software_action_control_courses.html" },
+        { "title": "OpenCV · 相机投影与标定", "url": "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html" }
+      ],
+      "resourceIds": [
+        "tonypi-pro-vision-manual",
+        "mini-cv"
+      ]
+    },
+    {
+      "id": "slalom-video",
+      "title": "绕桩实训视频验收",
+      "kind": "video",
+      "minutes": 45,
+      "description": "把桩位、绕行顺序和回到终点的过程拍清楚。",
+      "body": [
+        "使用同一机位标出训练桩与安全线；说明桩距、地面和设备版本。开跑前核对停止与回退。",
+        "连续拍一次低速通过训练布局，录下是否触桩、停顿与回到主线。给出一份起止时长和一次调试改动。"
+      ],
+      "prompt": "上传一段连续视频。用一句话说明机型、试验条件和所验收的任务，画面避免拍入同学正脸和无关屏幕。",
+      "criteria": "镜头能辨认起点、训练桩绕行次序和停止，附时长和是否触桩记录。",
+      "resourceIds": [
+        "mini-motion"
+      ]
+    },
+    {
+      "id": "sprint-video",
+      "title": "赛跑实训视频验收",
+      "kind": "video",
+      "minutes": 45,
+      "description": "以全程镜头和可核对的帧号记录一次短程能力。",
+      "body": [
+        "在训练区记录距离、起终点及停止标记。拍摄前确保实机能按指令停车。",
+        "全程拍一次从就位、起步、经过终点与停机的完整运行。附帧率、起终点帧号、运行时长和一次方向或速度修正。"
+      ],
+      "prompt": "上传一段连续视频。用一句话说明机型、试验条件和所验收的任务，画面避免拍入同学正脸和无关屏幕。",
+      "criteria": "视频能核对计时、越界、跌倒与停车，实训安全流程完整。",
+      "resourceIds": [
+        "minipi-product-manual",
+        "mini-motion",
+        "4eea48437460898bafb3e9ef"
+      ]
+    },
+    {
+      "id": "embodied-video",
+      "title": "具身任务实训视频验收",
+      "kind": "video",
+      "minutes": 60,
+      "description": "提交感知、状态判断、动作执行和回退的实机证据。",
+      "body": [
+        "布置课堂允许的目标；用预置记录或现场显示说明所用视觉输入和当前状态。",
+        "从任务初始状态拍一次正常执行，再演示目标缺失时停止或回退。记录机型、程序版本、光线和场地。"
+      ],
+      "prompt": "上传一段连续视频。用一句话说明机型、试验条件和所验收的任务，画面避免拍入同学正脸和无关屏幕。",
+      "criteria": "教师可复查感知输入如何引发动作，并看到异常分支和结束状态。",
+      "resourceIds": [
+        "131523b59f95f13b7c0e4b55",
+        "rospider-pi-motion",
+        "spiderpi-vendor-actions"
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "id": "model-rosman",
+      "model": "ROSMan",
+      "category": "人形机器人",
+      "hardware": "舵机型",
+      "software": "示教与动作组",
+      "track": "rosman",
+      "status": "pending",
+      "location": ""
+    },
+    {
+      "id": "model-tonypi",
+      "model": "TonyPi Pro",
+      "category": "人形机器人",
+      "hardware": "舵机型",
+      "software": "示教与视觉识别",
+      "track": "tonypi",
+      "status": "pending",
+      "location": ""
+    },
+    {
+      "id": "model-spiderpi",
+      "model": "SpiderPi",
+      "category": "六足机器人",
+      "hardware": "舵机型",
+      "software": "自主任务",
+      "track": "sixleg",
+      "status": "pending",
+      "location": ""
+    },
+    {
+      "id": "model-rospider",
+      "model": "ROSpider",
+      "category": "六足机器人",
+      "hardware": "舵机型",
+      "software": "自主任务",
+      "track": "sixleg",
+      "status": "pending",
+      "location": ""
+    },
+    {
+      "id": "model-minipi",
+      "model": "Mini Pi+",
+      "category": "人形机器人",
+      "hardware": "电机型",
+      "software": "ROS 运控与自主任务",
+      "track": "minipi",
+      "status": "pending",
+      "location": ""
+    }
+  ],
+  "awards": [
+    {
+      "id": "robocon-2026-university",
+      "title": "全国一等奖三项与库玛最具智能奖",
+      "competition": "第 25 届全国大学生机器人大赛 ROBOCON",
+      "year": 2026,
+      "team": "武汉大学机器人队 · 机器人学院指导",
+      "work": "“武林探秘”双机器人协作，涉及移动、抓取、对接与组合",
+      "level": "全国一等奖",
+      "source": "武汉大学新闻网",
+      "sourceUrl": "https://news.whu.edu.cn/info/1013/501357.htm"
+    },
+    {
+      "id": "robocup-2026-invic",
+      "title": "双足人形机器人足球小型组冠军",
+      "competition": "RoboCup 机器人世界杯",
+      "year": 2026,
+      "team": "武汉大学 WHUAI-Invic 队",
+      "work": "小型人形机器人足球，决赛 6∶3 战胜德国汉堡大学队",
+      "level": "国际冠军",
+      "source": "武汉大学新闻网",
+      "sourceUrl": "https://news.whu.edu.cn/info/2301/499837.htm"
+    },
+    {
+      "id": "robocon-2025-basketball",
+      "title": "机器人篮球全国一等奖三项与最佳智能奖",
+      "competition": "第 24 届全国大学生机器人大赛 ROBOCON",
+      "year": 2025,
+      "team": "武汉大学机器人队 · 动力与机械学院指导",
+      "work": "“飞身上篮”竞技赛与技能赛，用双机协同完成运球和投篮",
+      "level": "全国一等奖",
+      "source": "武汉大学新闻网",
+      "sourceUrl": "https://news.whu.edu.cn/info/2111/484757.htm"
+    },
+    {
+      "id": "raicom-2025-robot-team",
+      "title": "人形场景应用赛全国总决赛一等奖",
+      "competition": "睿抗机器人开发者大赛",
+      "year": 2025,
+      "team": "机器人总动员队",
+      "work": "ROSMan 人形机器人场景任务",
+      "level": "国家级一等奖",
+      "track": "raicom",
+      "source": "动力与机械学院新闻稿（2025-11-24，第 3 版）记载本队获全国第二名。",
+      "organizerUrl": "https://raicom.com.cn/content.html?cid=1570",
+      "organizerScope": "组委会名单可核对队伍和一等奖。具体名次见学院新闻稿。"
+    },
+    {
+      "id": "raicom-2025-national",
+      "title": "动机学院七支队伍获全国总决赛奖项",
+      "competition": "睿抗机器人开发者大赛",
+      "year": 2025,
+      "team": "武汉大学动机学院参赛队伍",
+      "work": "人形场景应用赛 · 国家级一等奖 3 项、二等奖 4 项",
+      "level": "全国总决赛",
+      "track": "raicom",
+      "source": "动力与机械学院参赛名册及新闻稿（2025-11-24，第 3 版）。",
+      "organizerUrl": "https://raicom.com.cn/content.html?cid=1570",
+      "organizerScope": "学院七队及其奖项可逐队在组委会全国名单中核对。"
+    },
+    {
+      "id": "raicom-2025-central",
+      "title": "动机学院十五支队伍获华中地区省赛奖项",
+      "competition": "睿抗机器人开发者大赛",
+      "year": 2025,
+      "team": "武汉大学动机学院参赛队伍",
+      "work": "人形场景应用赛 · 省级一等奖 7 项、三等奖 8 项",
+      "level": "华中地区省赛",
+      "track": "raicom",
+      "source": "获奖数量据动力与机械学院新闻稿（2025-11-24，第 3 版）统计。",
+      "organizerUrl": "https://raicom.com.cn/content.html?cid=1565",
+      "organizerScope": "组委会省赛公示覆盖全校。学院十五队采用学院统计口径。"
+    },
+    {
+      "id": "graduate-robot-design-2023-re0",
+      "title": "研究生机器人创新设计全国一等奖",
+      "competition": "第五届中国研究生机器人创新设计大赛",
+      "year": 2023,
+      "team": "武汉大学动力与机械学院 Re0-Robot 队",
+      "work": "集成组作品《支撑式可回收变径管道机器人》",
+      "level": "全国一等奖",
+      "source": "武汉大学新闻网",
+      "sourceUrl": "https://news.whu.edu.cn/info/1013/451287.htm",
+      "organizerUrl": "https://cpipc.acge.org.cn/cw/contestPrevious/detail/2c9088a5696cbf370169a3f8934810be/2c9080158f76fa2c018f7f2db5a904ee?page=0"
+    },
+    {
+      "id": "robocon-2021-university",
+      "title": "亚太大学生机器人大赛大奖与全国冠军",
+      "competition": "全国大学生机器人大赛 ROBOCON",
+      "year": 2021,
+      "team": "武汉大学机器人队 · 动力与机械学院指导",
+      "work": "大学生科技竞赛九阶段实训成果",
+      "level": "学校历届赛事",
+      "source": "武汉大学新闻网",
+      "sourceUrl": "https://news.whu.edu.cn/info/1711/437387.htm",
+      "photo": {
+        "src": "/assets/whu-robocon-2021.jpg",
+        "alt": "武汉大学机器人队在 2021 年亚太大学生机器人大赛现场",
+        "credit": "武汉大学动力与机械学院",
+        "width": 939,
+        "height": 704,
+        "scope": {
+          "year": 2021,
+          "competition": "全国大学生机器人大赛 ROBOCON",
+          "team": "武汉大学机器人队 · 动力与机械学院指导"
+        }
+      }
+    },
+    {
+      "id": "robocon-2016-university",
+      "title": "第十五届全国大学生机器人大赛一等奖",
+      "competition": "全国大学生机器人大赛 ROBOCON",
+      "year": 2016,
+      "team": "武汉大学机器人队 · 动机学院与电信学院",
+      "work": "双机器人协作运输和组装风力发电机扇叶 · 同获最佳设计奖和最佳指导教师奖",
+      "level": "国家级一等奖",
+      "source": "武汉大学新闻网",
+      "sourceUrl": "https://news.whu.edu.cn/info/1002/46396.htm"
+    }
+  ],
+  "resources": [
+    {
+      "id": "mini-root",
+      "title": "Mini Pi+ 小派机器人入门教程",
+      "category": "入门指南",
+      "track": "minipi",
+      "url": "https://github.com/ghbagt/minipi-guide",
+      "model": "Mini Pi+",
+      "description": "六章教程、可执行示例、练习图片及预期结果。",
+      "version": "main",
+      "source": "Mini Pi+ 入门教程"
+    },
+    {
+      "id": "mini-ssh",
+      "title": "01 · SSH 与 Linux",
+      "category": "通用培训",
+      "track": "foundations",
+      "url": "https://github.com/ghbagt/minipi-guide/blob/main/docs/01-ssh-linux.md",
+      "model": "Mini Pi+",
+      "description": "主机指纹、工作目录与练习文件。",
+      "version": "",
+      "source": "Mini Pi+ 入门教程"
+    },
+    {
+      "id": "mini-py",
+      "title": "02 · Python 基础",
+      "category": "通用培训",
+      "track": "foundations",
+      "url": "https://github.com/ghbagt/minipi-guide/blob/main/docs/02-python.md",
+      "model": "Mini Pi+",
+      "description": "从运动量计算理解函数、循环和输入。",
+      "version": "",
+      "source": "Mini Pi+ 入门教程"
+    },
+    {
+      "id": "mini-ros",
+      "title": "03 · ROS 1 消息练习",
+      "category": "通用培训",
+      "track": "foundations",
+      "url": "https://github.com/ghbagt/minipi-guide/blob/main/docs/03-ros1.md",
+      "model": "Mini Pi+",
+      "description": "本地 Master、话题收发与 Twist 消息。",
+      "version": "ROS 1 Noetic",
+      "source": "Mini Pi+ 入门教程"
+    },
+    {
+      "id": "mini-cv",
+      "title": "04 · HSV、颜色二值化与线条拟合",
+      "category": "视觉示例",
+      "track": "foundations",
+      "url": "https://github.com/ghbagt/minipi-guide/blob/main/docs/04-classical-vision.md",
+      "model": "Mini Pi+",
+      "description": "使用仓库球场样图定位红球和拟合白线。",
+      "version": "",
+      "source": "Mini Pi+ 入门教程"
+    },
+    {
+      "id": "mini-yolo",
+      "title": "05 · YOLO 目标检测",
+      "category": "视觉示例",
+      "track": "foundations",
+      "url": "https://github.com/ghbagt/minipi-guide/blob/main/docs/05-yolo.md",
+      "model": "Mini Pi+",
+      "description": "普通电脑上的 CPU 示例与置信度比较。",
+      "version": "",
+      "source": "Mini Pi+ 入门教程"
+    },
+    {
+      "id": "mini-motion",
+      "title": "06 · 小派基础运控",
+      "category": "控制教程",
+      "track": "minipi",
+      "url": "https://github.com/ghbagt/minipi-guide/blob/main/docs/06-minipi-motion.md",
+      "model": "Mini Pi+",
+      "description": "从 ROS 消息预演到现场短时动作与停车。",
+      "version": "",
+      "source": "Mini Pi+ 入门教程"
+    },
+    {
+      "id": "mini-rl",
+      "title": "高擎机电 Mini Pi+ 强化学习训练仓库",
+      "category": "强化学习",
+      "track": "minipi",
+      "url": "https://github.com/HighTorque-Robotics/Mini_Pi_RL_Baseline",
+      "model": "Mini Pi+",
+      "description": "先按官方仓库检查支持的机型与配置，仿真中运行策略并记录指标。",
+      "version": "",
+      "source": "官方文档"
+    },
+    {
+      "id": "mini-vendor",
+      "title": "Mini Pi+ 厂家竞赛与运控文档",
+      "category": "官方手册",
+      "track": "minipi",
+      "url": "https://hightorque-robotics.github.io/mini-pi-soccer-docs/tutorials/",
+      "model": "Mini Pi+",
+      "description": "运控与厂家部署入口。",
+      "version": "",
+      "source": "官方文档"
+    },
+    {
+      "id": "python-official",
+      "title": "Python 官方教程 · 控制流程",
+      "category": "官方手册",
+      "track": "foundations",
+      "url": "https://docs.python.org/3.12/tutorial/controlflow.html",
+      "model": "",
+      "description": "函数、循环与控制流程。",
+      "version": "Python 3.12",
+      "source": "官方文档"
+    },
+    {
+      "id": "git-book",
+      "title": "Pro Git · 记录每次更新",
+      "category": "官方手册",
+      "track": "foundations",
+      "url": "https://git-scm.com/book/zh/v2/Git-基础-记录每次更新到仓库",
+      "model": "",
+      "description": "练习工作树、暂存区与提交。",
+      "version": "",
+      "source": "官方文档"
+    },
+    {
+      "id": "docker-base",
+      "title": "Docker · What is Docker?",
+      "category": "官方手册",
+      "track": "foundations",
+      "url": "https://docs.docker.com/get-started/docker-overview/",
+      "model": "",
+      "description": "理解镜像和容器边界。",
+      "version": "",
+      "source": "官方文档"
+    },
+    {
+      "id": "ros2-topics",
+      "title": "ROS 2 · Understanding topics",
+      "category": "官方手册",
+      "track": "foundations",
+      "url": "https://github.com/ros2/ros2_documentation/blob/humble/source/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.rst",
+      "model": "",
+      "description": "原生 talker/listener 与图检查。",
+      "version": "Humble",
+      "source": "官方文档"
+    },
+    {
+      "id": "opencv-inrange",
+      "title": "OpenCV · Thresholding Operations using inRange",
+      "category": "官方手册",
+      "track": "foundations",
+      "url": "https://docs.opencv.org/4.x/da/d97/tutorial_threshold_inRange.html",
+      "model": "",
+      "description": "HSV 色彩范围与二值化示例。",
+      "version": "4.x",
+      "source": "官方文档"
+    },
+    {
+      "id": "yolo-predict",
+      "title": "Ultralytics · Predict mode",
+      "category": "官方手册",
+      "track": "foundations",
+      "url": "https://docs.ultralytics.com/modes/predict/",
+      "model": "",
+      "description": "推理参数、结果读取与置信度。",
+      "version": "",
+      "source": "官方文档"
+    },
+    {
+      "id": "mini-scene",
+      "title": "Mini Pi+ 视觉练习样图",
+      "category": "视觉示例",
+      "track": "minipi",
+      "url": "https://github.com/ghbagt/minipi-guide/blob/main/assets/practice-field.png",
+      "model": "Mini Pi+",
+      "description": "仓库自带球场图、预期二值掩膜和叠加图。",
+      "version": "",
+      "source": "Mini Pi+ 入门教程"
+    },
+    {
+      "id": "mini-mimic",
+      "title": "Mini Pi+ BeyondMimic · 厂家动作学习基线",
+      "category": "强化学习",
+      "track": "minipi",
+      "url": "https://github.com/HighTorque-Robotics/Mini-Pi-Plus_BeyondMimic",
+      "model": "Mini Pi+",
+      "description": "固定仿真版本与机器人资产，对照动作跟踪数据与运行结果。",
+      "source": "官方文档"
+    },
+    {
+      "id": "mini-docs",
+      "title": "HighTorque Robotics 文档中心",
+      "category": "官方手册",
+      "track": "minipi",
+      "url": "https://www.hightorquerobotics.com/docs",
+      "model": "Mini Pi+",
+      "description": "按 Mini Pi 或 Pi Plus 核对型号、厂商手册和对应强化学习仓库。",
+      "source": "官方文档"
+    },
+    {
+      "id": "rosman-vendor-support",
+      "title": "ROSMan · 厂商中文技术支持",
+      "category": "厂商技术支持",
+      "track": "rosman",
+      "url": "https://forum.hiwonder.com.cn/t/rosman/1284",
+      "model": "ROSMan",
+      "description": "幻尔中文社区的 ROSMan 相机故障议题，适合核对症状及厂商支持渠道。",
+      "version": "",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "rosman-vendor-motion",
+      "title": "ROSMan · 厂商基础运控教程",
+      "category": "官方手册",
+      "track": "rosman",
+      "url": "https://wiki.hiwonder.com/projects/ROSMan/en/latest/docs/3.ROS_Robot_Motion_Basic_Control_Course.html",
+      "model": "ROSMan",
+      "description": "核对 ROSMan 桌面控制工具和动作编辑入口，阅读本关现场步骤前先定位对应操作界面。",
+      "version": "",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "rosman-vendor-vision",
+      "title": "ROSMan · ROS 与 OpenCV 视觉识别教程",
+      "category": "官方手册",
+      "track": "rosman",
+      "url": "https://wiki.hiwonder.com/projects/ROSMan/en/latest/docs/6.ROS%2BOpenCV_Vision_Recognition_Tracking.html",
+      "model": "ROSMan",
+      "description": "查看厂商颜色阈值调节、ROS 图像预览和识别结果示例。用于核对实训视频中的感知输入及对应输出。",
+      "version": "",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "tonypi-pro-manual",
+      "title": "TonyPi Pro · 开箱、硬件识别与使用准备",
+      "category": "官方手册",
+      "track": "tonypi",
+      "url": "https://wiki.hiwonder.com/projects/TonyPi_Pro/en/latest/docs/1_getting_ready.html",
+      "model": "TonyPi Pro",
+      "description": "核对树莓派 5 机型、部件清单及开机前条件。",
+      "version": "树莓派 5",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "tonypi-pro-actions-manual",
+      "title": "TonyPi Pro · PC 上位机动作组",
+      "category": "官方手册",
+      "track": "tonypi",
+      "url": "https://wiki.hiwonder.com/projects/TonyPi_Pro/en/latest/docs/4_pc_software_action_control_courses.html",
+      "model": "TonyPi Pro",
+      "description": "配合厂商说明阅读动作组的查看、编辑、合并和调用步骤。",
+      "version": "树莓派 5",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "tonypi-pro-vision-manual",
+      "title": "TonyPi Pro · AI 视觉课程",
+      "category": "官方手册",
+      "track": "tonypi",
+      "url": "https://wiki.hiwonder.com/projects/TonyPi_Pro/en/latest/docs/5_ai_vision_course.html",
+      "model": "TonyPi Pro",
+      "description": "查阅 TonyPi Pro 相机识别示例，记录设备实际阈值和光照条件。",
+      "version": "树莓派 5",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "spiderpi-vendor-manual",
+      "title": "SpiderPi · 硬件与开机准备",
+      "category": "官方手册",
+      "track": "sixleg",
+      "url": "https://wiki.hiwonder.com/projects/SpiderPi/en/latest/docs/1.getting_ready.html",
+      "model": "SpiderPi",
+      "description": "核对 SpiderPi 硬件、配件及充电与开机状态。",
+      "version": "SpiderPi 标准版",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "spiderpi-vendor-actions",
+      "title": "SpiderPi · 上位机与动作组",
+      "category": "官方手册",
+      "track": "sixleg",
+      "url": "https://wiki.hiwonder.com/projects/SpiderPi/en/latest/docs/8.upper_computer.html",
+      "model": "SpiderPi",
+      "description": "查阅上位机界面、动作组调用与动作编辑。",
+      "version": "SpiderPi 标准版",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "rospider-pi-motion",
+      "title": "ROSpider · 树莓派版运动控制",
+      "category": "官方手册",
+      "track": "sixleg",
+      "url": "https://wiki.hiwonder.com/projects/ROSpider/en/raspberry-pi-version/docs/2_Motion_Control_Course.html",
+      "model": "ROSpider",
+      "description": "查阅树莓派版本的基础步态及运动控制章节，先核对工位主控板。",
+      "version": "树莓派版",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "rospider-orin-manual",
+      "title": "ROSpider · Jetson Orin Nano 用户手册",
+      "category": "官方手册",
+      "track": "sixleg",
+      "url": "https://wiki.hiwonder.com/projects/ROSpider/en/jetson-orin-nano-version/docs/1_ROSpider_User_Manual.html",
+      "model": "ROSpider",
+      "description": "核对 Jetson Orin Nano 套件、准备条件以及同版本运动和应用章节。",
+      "version": "Jetson Orin Nano",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "minipi-product-manual",
+      "title": "Mini Pi+ · 高擎动力产品使用手册",
+      "category": "官方手册",
+      "track": "minipi",
+      "url": "https://www.hightorque.cn/chapter/mini-pi%E4%BA%A7%E5%93%81%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C",
+      "model": "Mini Pi+",
+      "description": "核对 Mini Pi+ 开机、操作状态和厂商使用说明。",
+      "version": "Mini Pi Plus",
+      "source": "HighTorque 高擎动力"
+    },
+    {
+      "id": "rosman-pi5-image-request",
+      "title": "ROSMan · 树莓派 5B 系统镜像与源码申请",
+      "category": "镜像获取",
+      "track": "rosman",
+      "url": "https://wiki.hiwonder.com/projects/ROSMan/en/latest/docs/resources_download.html",
+      "model": "ROSMan",
+      "description": "打开厂商附录后，以正文中的 ROSMan Resources 栏为识别依据。配套入门手册对应树莓派 5B，使用 Debian 12 和 Docker 内的 ROS Noetic。系统镜像和源码须向厂商提供订单号申请，具体构建号以厂商交付为准。",
+      "version": "树莓派 5B · Debian 12 / ROS Noetic",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "tonypi-pro-pi5-image-request",
+      "title": "TonyPi Pro · 树莓派 5 系统镜像与源码申请",
+      "category": "镜像获取",
+      "track": "tonypi",
+      "url": "https://wiki.hiwonder.com/projects/TonyPi_Pro/en/latest/docs/resources_download.html",
+      "model": "TonyPi Pro",
+      "description": "TonyPi Pro 厂商附录提供上位机、烧录工具和申请方式。系统镜像及源码需向厂商提供订单号，实际构建号以厂商交付为准。",
+      "version": "树莓派 5 · 厂商当前版",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "spiderpi-pi5-image-request",
+      "title": "SpiderPi · 树莓派 5 系统镜像与源码申请",
+      "category": "镜像获取",
+      "track": "sixleg",
+      "url": "https://wiki.hiwonder.com/projects/SpiderPi/en/latest/docs/resources_download.html",
+      "model": "SpiderPi",
+      "description": "SpiderPi 厂商当前手册附录，包含烧录工具和镜像、源码申请方式。申请时向厂商提供订单号，发放前核对机身型号、主控板和构建号。",
+      "version": "树莓派 5 · 厂商当前版",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "rospider-pi5-image-request",
+      "title": "ROSpider · 树莓派 5 系统镜像与源码申请",
+      "category": "镜像获取",
+      "track": "sixleg",
+      "url": "https://wiki.hiwonder.com/projects/ROSpider/en/raspberry-pi-version/docs/Appendix.html",
+      "model": "ROSpider",
+      "description": "树莓派版厂商附录。配套手册给出 Ubuntu 22.04、ROS 2 Humble 与 microSD 烧录说明。向厂商提供订单号，确认对应主控和实际构建号后领取。",
+      "version": "树莓派 5 · Ubuntu 22.04 / ROS 2 Humble",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "rospider-orin-image-request",
+      "title": "ROSpider · Jetson Orin Nano 系统镜像与源码申请",
+      "category": "镜像获取",
+      "track": "sixleg",
+      "url": "https://wiki.hiwonder.com/projects/ROSpider/en/jetson-orin-nano-version/docs/Appendix.html",
+      "model": "ROSpider",
+      "description": "Jetson Orin Nano 版厂商附录。配套手册给出 Ubuntu 22.04、ROS 2 Humble 与 M.2 NVMe SSD 烧录说明。向厂商提供订单号，确认主控和实际构建号后领取。",
+      "version": "Jetson Orin Nano · Ubuntu 22.04 / ROS 2 Humble",
+      "source": "Hiwonder 幻尔科技"
+    },
+    {
+      "id": "minipi-soccer-urdf-12l8a0g2h0w",
+      "title": "Mini Pi+ 足球机型 · 官方 URDF 模型下载",
+      "category": "仿真模型",
+      "track": "minipi",
+      "url": "https://hightorque-robotics.github.io/mini-pi-soccer-docs/downloads/PiPlus_S_12L8A0G2H0W.zip",
+      "model": "Mini Pi+",
+      "description": "高擎动力足球开发指南原始模型包 PiPlus_S_12L8A0G2H0W.zip，用于仿真和机器人描述。做关节映射练习时按此配置核对模型，实机环境以工位确认的版本为准。",
+      "version": "PiPlus_S_12L8A0G2H0W",
+      "source": "HighTorque 高擎动力",
+      "extension": "zip",
+      "bytes": 24023520
+    },
+    {
+      "id": "tonypi-pro-athletics-field-webp",
+      "title": "TonyPi Pro · 厂商跨栏与台阶教学场地图",
+      "category": "赛场图与实训素材",
+      "track": "tonypi",
+      "url": "https://wiki.hiwonder.com/projects/TonyPi_Pro/en/latest/assets/image10.NI3r0E0M.webp",
+      "model": "TonyPi Pro",
+      "description": "厂商《Athletics Sport Lessons》9.1.4 节的原始场地图，展示台阶区、跨栏区与黑色路径。可用于看图选布置位置，正式比赛以赛事当届规程为准。",
+      "version": "树莓派 5 · 厂商当前手册第 9.1.4 节",
+      "source": "Hiwonder 幻尔科技",
+      "extension": "webp",
+      "bytes": 13674
+    },
+    {
+      "id": "robocup-hsl-2026-final-rules",
+      "title": "RoboCup 2026 人形足球联赛正式规则 PDF",
+      "category": "赛事规则",
+      "track": "minipi",
+      "url": "https://github.com/RoboCup-HumanoidSoccerLeague/HSL-Rules/releases/download/rules-2026-v1.1.1/Rules.pdf",
+      "description": "RoboCup 人形足球联赛技术委员会发布的 2026 版正式规则。按赛场、组别、机器人资格、计分和裁判流程对照训练，适用条件以文件条款为准。",
+      "version": "2026 · v1.1.1",
+      "source": "RoboCup Humanoid Soccer League",
+      "extension": "pdf",
+      "bytes": 5917603
+    }
+  ],
+  "mentors": [],
+  "notices": [
+    {
+      "id": "safety-first",
+      "title": "首次实训先学习设备与电池安全",
+      "body": "开始安全课程后可预约设备，通过验收后可在预约时段定位签到。设备台账由实验中心登记。",
+      "published": true
+    },
+    {
+      "id": "contest-rules",
+      "title": "竞赛培训按当期发布的规则核验",
+      "body": "可先完成基础课和各赛道练习。报名、任务和设备要求以实验中心发布的当期通知为准。",
+      "published": true
+    }
+  ]
+}

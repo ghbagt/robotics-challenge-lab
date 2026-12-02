@@ -1,0 +1,125 @@
+{
+  "events": [
+    {
+      "at_ms": 0,
+      "event": "preflight",
+      "run_id": "rospider-clean",
+      "safe": true
+    },
+    {
+      "at_ms": 500,
+      "capture_ms": 490,
+      "event": "observe",
+      "run_id": "rospider-clean",
+      "sample": "blue"
+    },
+    {
+      "at_ms": 510,
+      "command_id": "step-1",
+      "event": "request",
+      "run_id": "rospider-clean",
+      "stage": "pillars"
+    },
+    {
+      "at_ms": 520,
+      "command_id": "step-1",
+      "event": "ack",
+      "run_id": "rospider-clean"
+    },
+    {
+      "at_ms": 650,
+      "command_id": "step-1",
+      "event": "complete",
+      "positive": true,
+      "run_id": "rospider-clean"
+    },
+    {
+      "at_ms": 900,
+      "capture_ms": 890,
+      "event": "observe",
+      "run_id": "rospider-clean",
+      "sample": "yellow"
+    },
+    {
+      "at_ms": 910,
+      "command_id": "step-2",
+      "event": "request",
+      "run_id": "rospider-clean",
+      "stage": "s_path"
+    },
+    {
+      "at_ms": 920,
+      "command_id": "step-2",
+      "event": "ack",
+      "run_id": "rospider-clean"
+    },
+    {
+      "at_ms": 1050,
+      "command_id": "step-2",
+      "event": "complete",
+      "positive": true,
+      "run_id": "rospider-clean"
+    },
+    {
+      "at_ms": 1300,
+      "capture_ms": 1290,
+      "event": "observe",
+      "run_id": "rospider-clean",
+      "sample": "red-edge"
+    },
+    {
+      "at_ms": 1310,
+      "command_id": "step-3",
+      "event": "request",
+      "run_id": "rospider-clean",
+      "stage": "lines"
+    },
+    {
+      "at_ms": 1320,
+      "command_id": "step-3",
+      "event": "ack",
+      "run_id": "rospider-clean"
+    },
+    {
+      "at_ms": 1450,
+      "command_id": "step-3",
+      "event": "complete",
+      "positive": true,
+      "run_id": "rospider-clean"
+    },
+    {
+      "at_ms": 1700,
+      "capture_ms": 1690,
+      "event": "observe",
+      "run_id": "rospider-clean",
+      "sample": "red-shape"
+    },
+    {
+      "at_ms": 1710,
+      "command_id": "step-4",
+      "event": "request",
+      "run_id": "rospider-clean",
+      "stage": "shapes"
+    },
+    {
+      "at_ms": 1720,
+      "command_id": "step-4",
+      "event": "ack",
+      "run_id": "rospider-clean"
+    },
+    {
+      "at_ms": 1850,
+      "command_id": "step-4",
+      "event": "complete",
+      "positive": true,
+      "run_id": "rospider-clean"
+    },
+    {
+      "at_ms": 1880,
+      "event": "stop",
+      "run_id": "rospider-clean"
+    }
+  ],
+  "model": "ROSpider",
+  "run_id": "rospider-clean"
+}

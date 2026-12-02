@@ -1,0 +1,36 @@
+{
+  "kind": "synthetic_scene_and_archived_timing_columns",
+  "field_verification": "pending",
+  "artifacts": [
+    {
+      "file": "competition_controller.py",
+      "sha256": "e14c990463e9cab26923d23fbb52e1f9a158457a00f4455643016341ada4e287",
+      "use": "stage_order_lab_morphology_and_stability"
+    },
+    {
+      "file": "competition_config.yaml",
+      "sha256": "31b7d66d20e7d9f8bbb59ca109598f68c4a1a9058fcc785a478b85ed3c087d94",
+      "use": "area_stability_roi_and_timeout_reference"
+    },
+    {
+      "file": "go_around_node.py",
+      "sha256": "f0b781cd563addc7da131ad6cc231938b826a0f5dcf3ab68f3ada31e8d4d558b",
+      "use": "historical_lost_object_behavior_differs_from_classroom"
+    },
+    {
+      "file": "climb_stairs.d6a",
+      "sha256": "03ded7fdcbbcf8d8976aaec8b2b9f87991e76ef51f3a0dd143267e53d1dc7607",
+      "use": "read_only_raw_index_and_time_columns"
+    },
+    {
+      "file": "calib.d6a",
+      "sha256": "64359cf6df61a71a880cf98ffa15278e1320654c754dca1dbb621d55d0936258",
+      "use": "read_only_raw_index_and_time_columns"
+    },
+    {
+      "file": "5.1 自主巡线+上下阶梯+跨栏.pdf",
+      "sha256": "f49007d013f455be6d5f677a08ae8717eea37b7fe0a5acce0293733f2edad4ed",
+      "use": "rosman_model_platform_reference"
+    }
+  ]
+}

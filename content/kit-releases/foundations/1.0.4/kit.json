@@ -1,0 +1,156 @@
+{
+  "id": "foundations",
+  "title": "Bash 相对路径与文件权限观察",
+  "version": "1.0.4",
+  "summary": "用真实终端对照同名文件、相对路径、非零退出与实际权限字段，单独保留原教学路径模型。",
+  "files": [
+    {
+      "path": "lab.py",
+      "label": "完整教学源码",
+      "description": "命令入口及逐关可运行实现"
+    },
+    {
+      "path": "README.md",
+      "label": "工程入口",
+      "description": "运行环境、目录与参考资料"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "依赖版本",
+      "description": "锁定 Python 主次版本，核心演示无外部库"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "样例预期输出",
+      "description": "与实验样例逐项对照"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "复现与边界测试",
+      "description": "检查所有样例与典型边界"
+    },
+    {
+      "path": "demo/notes/run.txt",
+      "label": "Linux 样例文件",
+      "description": "练习 pwd 与 cat"
+    },
+    {
+      "path": "fixtures/rookie-first.json",
+      "label": "运行第一段 Python · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/linux.json",
+      "label": "当前目录、相对路径与读文件 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/linux.md",
+      "label": "当前目录、相对路径与读文件 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/python.json",
+      "label": "控制量的单位换算 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/python-function.json",
+      "label": "抽取可测试的位移函数 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/rookie-python-travel.json",
+      "label": "位移函数的零值与方向 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/git.json",
+      "label": "把修改放进一次可复查的提交 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/docker.json",
+      "label": "复现环境与容器生命周期 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/ai-tools.json",
+      "label": "用基线与回归验证修改建议 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "fixtures/rookie-decision.json",
+      "label": "状态机与边界输入 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "scripts/path_lab.sh",
+      "label": "真实终端演练",
+      "description": "用 Bash 创建个人示例场景，切换目录、读取并记录真实权限与错误"
+    },
+    {
+      "path": "fixtures/terminal-expected.txt",
+      "label": "关键输出对照",
+      "description": "路径可复现证据及随本机文件系统变化的权限观察"
+    },
+    {
+      "path": "figures/relative-path.png",
+      "label": "相同命令的不同结果",
+      "description": "父目录与子目录分别读到各自同名文件"
+    }
+  ],
+  "lessons": {
+    "linux": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "先从真实终端练习同名、空格和错误路径，再读实际权限字段并参加平台情境验收。",
+      "commands": [
+        "py -3 -B lab.py linux",
+        "bash scripts/path_lab.sh",
+        "py -3 -B -m unittest -v",
+        "cd demo",
+        "pwd",
+        "cat notes/run.txt"
+      ],
+      "expected": "{\"directory\":\"/course/exercise\",\"absolute_file\":\"/course/exercise/notes/run.txt\",\"inspect\":[\"pwd\",\"cat notes/run.txt\"]}",
+      "inputs": [
+        "cwd",
+        "file",
+        "一次性练习目录内的三份文本"
+      ],
+      "outputs": [
+        "directory",
+        "absolute_file",
+        "inspect",
+        "真实 pwd、ls、cat、错路径退出和权限显示"
+      ],
+      "parameters": [
+        {
+          "name": "cwd",
+          "meaning": "执行命令的当前目录。"
+        },
+        {
+          "name": "file",
+          "meaning": "相对 cwd 的路径。"
+        },
+        {
+          "name": "session",
+          "meaning": "脚本在解包层为每次运行创建的独立练习目录。"
+        }
+      ],
+      "files": [
+        "guide/linux.md",
+        "scripts/path_lab.sh",
+        "fixtures/terminal-expected.txt",
+        "figures/relative-path.png",
+        "lab.py",
+        "fixtures/linux.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock",
+        "demo/notes/run.txt"
+      ]
+    }
+  }
+}

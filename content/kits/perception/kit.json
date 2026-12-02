@@ -1,0 +1,442 @@
+{
+  "id": "perception",
+  "title": "ROS 消息、路线模拟与视觉小工程",
+  "version": "1.0.0",
+  "summary": "用最小消息对象、桌面地图、固定像素网格与检测框实现可离线验证的控制接口和感知实验。ROS 主节点示例仅在明确选择的本机循环环境启动。",
+  "files": [
+    {
+      "path": "lab.py",
+      "label": "完整教学源码",
+      "description": "命令入口及逐关可运行实现"
+    },
+    {
+      "path": "README.md",
+      "label": "工程入口",
+      "description": "运行环境、目录与参考资料"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "依赖版本",
+      "description": "锁定 Python 主次版本，核心演示无外部库"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "样例预期输出",
+      "description": "与实验样例逐项对照"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "复现与边界测试",
+      "description": "检查所有样例与典型边界"
+    },
+    {
+      "path": "ros2_local.py",
+      "label": "ROS 2 选做源码",
+      "description": "在教学用本地域内收发 Twist 后归零"
+    },
+    {
+      "path": "infer_local_yolo.py",
+      "label": "YOLO 本地适配器",
+      "description": "从经授权的本地权重和图片生成框数据"
+    },
+    {
+      "path": "fixtures/ros.json",
+      "label": "ROS Twist 消息结构 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/ros.md",
+      "label": "ROS Twist 消息结构 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/rookie-message.json",
+      "label": "读取控制消息并检查全零 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/rookie-message.md",
+      "label": "读取控制消息并检查全零 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/vision-hsv.json",
+      "label": "HSV 阈值与二值图质心 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/vision-hsv.md",
+      "label": "HSV 阈值与二值图质心 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/vision-line.json",
+      "label": "用方向角表示白线拟合 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/vision-line.md",
+      "label": "用方向角表示白线拟合 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/vision-yolo.json",
+      "label": "从检测框到保留结果 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/vision-yolo.md",
+      "label": "从检测框到保留结果 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/rookie-route.json",
+      "label": "桌面指令编排与碰撞回放 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/rookie-route.md",
+      "label": "桌面指令编排与碰撞回放 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/rookie-vision-record.json",
+      "label": "记录三场景的球心与白线 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/rookie-vision-record.md",
+      "label": "记录三场景的球心与白线 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/rookie-reproduce.json",
+      "label": "复现视觉基线并改变一项阈值 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/rookie-reproduce.md",
+      "label": "复现视觉基线并改变一项阈值 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    }
+  ],
+  "lessons": {
+    "ros": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "从两个有单位的标量组装线速度与角速度向量，核对只有约定轴发生改变。",
+      "commands": [
+        "py -3 -B lab.py ros",
+        "py -3 -B -m unittest -v",
+        "ROS_LOCALHOST_ONLY=1 ROS_DOMAIN_ID=77 python3 ros2_local.py"
+      ],
+      "expected": "{\"linear\":[0.04,0,0],\"angular\":[0,0,-0.1],\"stopped\":false}",
+      "inputs": [
+        "linear_x",
+        "angular_z"
+      ],
+      "outputs": [
+        "linear",
+        "angular",
+        "stopped"
+      ],
+      "parameters": [
+        {
+          "name": "linear_x",
+          "meaning": "前向线速度，单位 m/s。"
+        },
+        {
+          "name": "angular_z",
+          "meaning": "绕竖轴角速度，单位 rad/s。"
+        }
+      ],
+      "files": [
+        "guide/ros.md",
+        "lab.py",
+        "fixtures/ros.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock",
+        "ros2_local.py"
+      ]
+    },
+    "rookie-message": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "使用全零样例检查停车意图；收发程序与实际控制器响应分开核对。",
+      "commands": [
+        "py -3 -B lab.py rookie-message",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"linear\":[0,0,0],\"angular\":[0,0,0],\"stopped\":true}",
+      "inputs": [
+        "linear_x",
+        "angular_z"
+      ],
+      "outputs": [
+        "linear",
+        "angular",
+        "stopped"
+      ],
+      "parameters": [
+        {
+          "name": "stopped",
+          "meaning": "两个控制分量均为零，只代表消息内容。"
+        }
+      ],
+      "files": [
+        "guide/rookie-message.md",
+        "lab.py",
+        "fixtures/rookie-message.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock",
+        "ros2_local.py"
+      ]
+    },
+    "vision-hsv": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "将 3×3 合成像素转换为 HSV，在两段红色 Hue 上选取像素，再按图像坐标计算质心。",
+      "commands": [
+        "py -3 -B lab.py vision-hsv",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"selected\":3,\"cx\":0.6667,\"cy\":0.6667}",
+      "inputs": [
+        "width",
+        "height",
+        "pixels",
+        "hue_ranges",
+        "s_min",
+        "v_min"
+      ],
+      "outputs": [
+        "selected",
+        "cx",
+        "cy"
+      ],
+      "parameters": [
+        {
+          "name": "hue_ranges",
+          "meaning": "H 按 0–179 刻度表达。红色可落在刻度两端。"
+        },
+        {
+          "name": "s_min",
+          "meaning": "排除低饱和度白色区域。"
+        },
+        {
+          "name": "v_min",
+          "meaning": "排除亮度过低区域。"
+        }
+      ],
+      "files": [
+        "guide/vision-hsv.md",
+        "lab.py",
+        "fixtures/vision-hsv.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ]
+    },
+    "vision-line": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "根据中心化二阶矩估计主方向。垂直线以 90° 表示，避免斜率分母趋零。",
+      "commands": [
+        "py -3 -B lab.py vision-line",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"cx\":2,\"cy\":2,\"orientation_deg\":90}",
+      "inputs": [
+        "points"
+      ],
+      "outputs": [
+        "cx",
+        "cy",
+        "orientation_deg"
+      ],
+      "parameters": [
+        {
+          "name": "points",
+          "meaning": "白线分割中采样的二维坐标；过少或同点无法确定方向。"
+        }
+      ],
+      "files": [
+        "guide/vision-line.md",
+        "lab.py",
+        "fixtures/vision-line.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ]
+    },
+    "vision-yolo": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "对现成的检测框按置信度排序和筛选，再同类别抑制高重叠框。选做适配器可从批准的本地模型和图片导出框。",
+      "commands": [
+        "py -3 -B lab.py vision-yolo",
+        "py -3 -B -m unittest -v",
+        "py -3 infer_local_yolo.py path/to/approved-weights.pt path/to/image.png"
+      ],
+      "expected": "{\"kept\":2,\"ids\":[\"a\",\"c\"]}",
+      "inputs": [
+        "detections",
+        "min_confidence",
+        "min_overlap"
+      ],
+      "outputs": [
+        "kept",
+        "ids"
+      ],
+      "parameters": [
+        {
+          "name": "xyxy",
+          "meaning": "左上和右下像素坐标。"
+        },
+        {
+          "name": "min_confidence",
+          "meaning": "输出框最低置信度。"
+        },
+        {
+          "name": "min_overlap",
+          "meaning": "同类框抑制阈值；先排高置信度框。"
+        }
+      ],
+      "files": [
+        "guide/vision-yolo.md",
+        "lab.py",
+        "fixtures/vision-yolo.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock",
+        "infer_local_yolo.py"
+      ]
+    },
+    "rookie-route": {
+      "entry": "lab.py",
+      "mode": "simulation",
+      "description": "在独立训练小地图内逐格执行，每步核对边界、墙和目标顺序，最后验证停车。",
+      "commands": [
+        "py -3 -B lab.py rookie-route",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"success\":true,\"last_cell\":[1,2],\"reached\":2,\"reason\":\"passed\"}",
+      "inputs": [
+        "width",
+        "height",
+        "start",
+        "heading",
+        "walls",
+        "targets",
+        "plan"
+      ],
+      "outputs": [
+        "success",
+        "last_cell",
+        "reached",
+        "reason"
+      ],
+      "parameters": [
+        {
+          "name": "degrees",
+          "meaning": "在图像坐标系顺时针为右转，使用 ±90 或 180。"
+        },
+        {
+          "name": "cells",
+          "meaning": "移动 1–5 格，程序逐格判障。"
+        },
+        {
+          "name": "plan",
+          "meaning": "最后一个指令应是 stop。网站验收使用另外的地图。"
+        }
+      ],
+      "files": [
+        "guide/rookie-route.md",
+        "lab.py",
+        "fixtures/rookie-route.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ]
+    },
+    "rookie-vision-record": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "对三张合成像素图与各自白线样点分别计算，在录像中对照结果。",
+      "commands": [
+        "py -3 -B lab.py rookie-vision-record",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"observations\":[{\"scene\":\"left\",\"ball\":{\"selected\":1,\"cx\":0,\"cy\":0},\"line\":{\"cx\":0.5,\"cy\":0,\"orientation_deg\":0}},{\"scene\":\"right\",\"ball\":{\"selected\":1,\"cx\":1,\"cy\":0},\"line\":{\"cx\":0,\"cy\":0.5,\"orientation_deg\":90}},{\"scene\":\"empty\",\"ball\":{\"selected\":0,\"cx\":null,\"cy\":null},\"line\":{\"cx\":0.5,\"cy\":0.5,\"orientation_deg\":45}}]}",
+      "inputs": [
+        "scenes"
+      ],
+      "outputs": [
+        "observations"
+      ],
+      "parameters": [
+        {
+          "name": "scenes",
+          "meaning": "给每个环境条件单独命名并记录输入。"
+        },
+        {
+          "name": "ball",
+          "meaning": "未命中时返回 null 质心，后续逻辑不可把它当作 0。"
+        }
+      ],
+      "files": [
+        "guide/rookie-vision-record.md",
+        "lab.py",
+        "fixtures/rookie-vision-record.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ]
+    },
+    "rookie-reproduce": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "固定一张合成图，只改变 v_min，验证计数和质心如何响应。",
+      "commands": [
+        "py -3 -B lab.py rookie-reproduce",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"baseline\":{\"selected\":3,\"cx\":0.6667,\"cy\":0.6667},\"variant\":{\"selected\":2,\"cx\":1,\"cy\":0.5},\"controlled_change\":true,\"changed_settings\":[\"v_min\"]}",
+      "inputs": [
+        "image",
+        "baseline",
+        "variant"
+      ],
+      "outputs": [
+        "baseline",
+        "variant",
+        "controlled_change",
+        "changed_settings"
+      ],
+      "parameters": [
+        {
+          "name": "baseline",
+          "meaning": "保存固定原始参数供别人复现。"
+        },
+        {
+          "name": "variant",
+          "meaning": "一次只改 v_min 或其他单独一项。"
+        },
+        {
+          "name": "controlled_change",
+          "meaning": "比较参数差异后才给出是否单变量的结论。"
+        }
+      ],
+      "files": [
+        "guide/rookie-reproduce.md",
+        "lab.py",
+        "fixtures/rookie-reproduce.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "synthetic_didactic_images_derived_from_archived_parameters",
+  "field_verification": "pending",
+  "source_group": "人工智能大赛26年资料整理/赛跑",
+  "sources": [
+    {
+      "path": "aaaroborun_all_run_0716_8/README.md",
+      "sha256": "c6e29ef3df31c2a20b0cc5409f38a0eecf82e49c7a6d9337ff7fbe6638246de0"
+    },
+    {
+      "path": "aaaroborun_all_run_0716_8/scripts/zedlane.py",
+      "sha256": "89dcb5ed8c53985824fb6fc7279c727d5e0c224713dfd95a8588edad848f036b"
+    },
+    {
+      "path": "仿人短跑校赛Rosman/sprint_node_5271.py",
+      "sha256": "685ab6db989c47d8a6d12d0ffd37b1d40b8dfdda6d9557002efe2aacccda4829"
+    }
+  ]
+}

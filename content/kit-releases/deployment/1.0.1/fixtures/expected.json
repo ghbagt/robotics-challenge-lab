@@ -1,0 +1,8 @@
+{
+  "minipi-rl": {
+    "duration_s": 0.3,
+    "stable_frames": 2,
+    "success_rate": 0.6667,
+    "total_reward": 0.75
+  }
+}

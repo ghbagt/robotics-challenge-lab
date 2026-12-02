@@ -1,0 +1,75 @@
+{
+  "id": "foundations",
+  "version": "1.0.5",
+  "title": "Linux · Bash 日志整理实作",
+  "summary": "练习路径、文件权限和文本处理，编写整理停车事件的 Bash 脚本。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "课程入口"
+    },
+    {
+      "path": "guide/linux.md",
+      "label": "Linux 六步讲义"
+    },
+    {
+      "path": "fixtures/actions.log",
+      "label": "公开动作日志"
+    },
+    {
+      "path": "scripts/setup_practice.sh",
+      "label": "生成 Bash 练习现场"
+    },
+    {
+      "path": "starter/collect_stops.sh",
+      "label": "Bash 验收起步文件"
+    },
+    {
+      "path": "scripts/check_log.sh",
+      "label": "Bash 公开自测"
+    },
+    {
+      "path": "lab.py",
+      "label": "路径参考示例"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "示例测试"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "示例预期输出"
+    }
+  ],
+  "lessons": {
+    "linux": {
+      "entry": "README.md",
+      "mode": "local",
+      "description": "按六步讲义完成终端练习，运行公开自测后提交脚本。",
+      "commands": [
+        "bash scripts/setup_practice.sh",
+        "py -3 -B lab.py linux",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "同名文件按当前目录区分。带空格的日志路径可以用引号读取，Bash 自测覆盖有停车行与零匹配。",
+      "inputs": [
+        "工作目录和文件相对路径",
+        "actions.log"
+      ],
+      "outputs": [
+        "停车行、逐字节日志副本和停车次数"
+      ],
+      "files": [
+        "README.md",
+        "guide/linux.md",
+        "fixtures/actions.log",
+        "scripts/setup_practice.sh",
+        "starter/collect_stops.sh",
+        "scripts/check_log.sh",
+        "lab.py",
+        "test_lab.py",
+        "fixtures/expected.json"
+      ]
+    }
+  }
+}

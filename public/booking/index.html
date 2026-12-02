@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>机器人预约系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <nav class="booking-nav" aria-label="预约系统导航">
+      <a class="button-link btn-secondary" href="/#/home">通关平台</a>
+      <a class="button-link btn-secondary" aria-current="page" href="/booking/">预约前台</a>
+      <a class="button-link btn-secondary" href="/#/lab">按机型预约与实训</a>
+      <a class="button-link btn-secondary" href="/booking/manager.html">查看管理</a>
+      <a class="button-link btn-secondary" href="/booking/super_manager.html">超级管理</a>
+    </nav>
+    <header class="header">
+      <section class="title-card">
+        <h1>机器人预约系统</h1>
+        <p class="subtitle">使用通关平台账号进入后填写预约资料并选择开放时段。同一天每个账号、姓名、学号和队伍名只能保留一条有效预约。</p>
+      </section>
+      <aside class="status-card">
+        <div class="muted small">预约日期（北京时间）</div>
+        <div class="status-big" id="targetDateText">--</div>
+        <div class="small" id="windowText">正在读取系统配置……</div>
+      </aside>
+    </header>
+
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <h2>账号登录</h2>
+          <div class="muted small">预约记录会绑定当前登录账号，后台可查看账号邮箱。</div>
+        </div>
+        <span class="badge" id="loginBadge">未登录</span>
+      </div>
+
+      <div class="grid grid-4">
+        <div>
+          <label>当前账号</label>
+          <div class="pill code" id="accountText">尚未进入</div>
+        </div>
+        <div class="actions booking-auth-actions">
+          <button class="btn-primary" id="loginBtn" type="button">进入预约</button>
+          <button class="btn-secondary" id="logoutBtn" type="button" disabled>退出</button>
+        </div>
+      </div>
+      <div id="authMessage" class="notice">正在读取平台登录状态……</div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar"><h2>填写预约资料</h2><a class="button-link btn-secondary" href="/#/training?track=foundations&amp;lesson=safety">设备与电池安全关卡</a></div>
+      <div class="grid grid-6">
+        <div>
+          <label for="nameInput">预约人姓名</label>
+          <input id="nameInput" type="text" placeholder="例如：张三" maxlength="80" />
+        </div>
+        <div>
+          <label for="studentInput">学号</label>
+          <input id="studentInput" type="text" placeholder="例如：2023000000" maxlength="80" />
+        </div>
+        <div>
+          <label for="teamInput">队伍名</label>
+          <input id="teamInput" type="text" placeholder="例如：A 队" maxlength="120" />
+        </div>
+        <div>
+          <label for="secretInput">取消密钥</label>
+          <input id="secretInput" type="password" placeholder="4—120 位" autocomplete="new-password" maxlength="120" />
+        </div>
+        <div>
+          <label for="commandInput">参加赛项</label>
+          <input id="commandInput" type="text" placeholder="例如：机器人竞速赛" maxlength="200" />
+        </div>
+      </div>
+
+      <div class="summary-row" id="selectedSummary">
+        <span class="pill">已选择 <strong>0</strong> 小时</span>
+      </div>
+
+      <div class="actions" style="margin-top:14px;">
+        <button class="btn-primary" id="submitBtn" disabled>提交预约</button>
+        <button class="btn-danger" id="cancelBtn" disabled>取消我当天的预约</button>
+        <button class="btn-secondary" id="refreshBtn">刷新数据</button>
+      </div>
+      <div id="message" class="notice">系统正在初始化。取消预约时，请登录原账号并输入预约时设置的取消密钥。</div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <strong>选择预约时段</strong>
+        <div class="legend">
+          <span><i class="dot available"></i>可预约</span>
+          <span><i class="dot selected"></i>已选择</span>
+          <span><i class="dot booked"></i>已预约</span>
+          <span><i class="dot blocked"></i>管理员关闭</span>
+          <span><i class="dot closed"></i>未开放</span>
+          <span><i class="dot disabled"></i>已过期</span>
+        </div>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="整点预约表，可左右滚动">
+        <table class="booking-table" id="bookingTable"></table>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="common.js"></script>
+  <script defer src="index.js"></script>
+</body>
+</html>

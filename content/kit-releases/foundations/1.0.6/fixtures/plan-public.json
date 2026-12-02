@@ -1,0 +1,59 @@
+[
+  {
+    "label": "前进、转向和停车",
+    "steps": [
+      {
+        "vx": 0.05,
+        "wz": 0,
+        "seconds": 0.8
+      },
+      {
+        "vx": 0,
+        "wz": 0.15,
+        "seconds": 0.8
+      },
+      {
+        "vx": 0,
+        "wz": 0,
+        "seconds": 0.2
+      }
+    ],
+    "expected": {
+      "displacement_m": 0.04,
+      "distance_m": 0.04,
+      "yaw_rad": 0.12,
+      "ends_stopped": true
+    }
+  },
+  {
+    "label": "同距离往返",
+    "steps": [
+      {
+        "vx": 0.1,
+        "wz": 0,
+        "seconds": 1
+      },
+      {
+        "vx": -0.1,
+        "wz": 0,
+        "seconds": 1
+      }
+    ],
+    "expected": {
+      "displacement_m": 0,
+      "distance_m": 0.2,
+      "yaw_rad": 0,
+      "ends_stopped": false
+    }
+  },
+  {
+    "label": "空动作表",
+    "steps": [],
+    "expected": {
+      "displacement_m": 0,
+      "distance_m": 0,
+      "yaw_rad": 0,
+      "ends_stopped": false
+    }
+  }
+]

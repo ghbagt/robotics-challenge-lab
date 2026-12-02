@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>机器人预约信息查看后台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <nav class="booking-nav" aria-label="预约系统导航">
+      <a class="button-link btn-secondary" href="/#/home">通关平台</a>
+      <a class="button-link btn-secondary" href="/booking/">预约前台</a>
+      <a class="button-link btn-secondary" href="/#/lab">按机型预约与实训</a>
+      <a class="button-link btn-secondary" aria-current="page" href="/booking/manager.html">查看管理</a>
+      <a class="button-link btn-secondary" href="/booking/super_manager.html">超级管理</a>
+    </nav>
+    <header class="header">
+      <section class="title-card">
+        <h1>预约信息查看后台</h1>
+        <p class="subtitle">只读页面：可查看预约人、账号邮箱、参加赛项、预约时段以及预约/取消记录，但不能修改机器人配置或删除数据。</p>
+      </section>
+      <aside class="status-card">
+        <div class="muted small">访问模式</div>
+        <div class="status-big">只读查看</div>
+        <div class="small">使用当前平台账号或项目签发的授权密钥。</div>
+      </aside>
+    </header>
+
+    <section class="card">
+      <h2>访问验证与查询范围</h2>
+      <div class="grid grid-4">
+        <div>
+          <label for="keyInput">查看密钥</label>
+          <input id="keyInput" type="password" placeholder="教师或管理员账号可留空" autocomplete="off" />
+        </div>
+        <div>
+          <label for="dateFrom">开始日期</label>
+          <input id="dateFrom" type="date" />
+        </div>
+        <div>
+          <label for="dateTo">结束日期</label>
+          <input id="dateTo" type="date" />
+        </div>
+        <div class="actions">
+          <button class="btn-primary" id="loadBtn">验证并加载</button>
+          <button class="btn-secondary" id="exportBtn" disabled>导出预约 CSV</button>
+          <button class="btn-secondary" id="lockBtn">锁定页面</button>
+        </div>
+      </div>
+            <div class="actions booking-admin-entry">
+        <button type="button" class="btn-secondary" id="platformLoginBtn">使用平台账号进入</button>
+      </div>
+      <div id="message" class="notice" role="status">正在读取平台登录状态……</div>
+    </section>
+
+    <section class="kpis manager-kpis" aria-label="预约统计">
+      <div class="kpi"><div class="muted">全部预约</div><div class="value" id="totalCount">0</div></div>
+      <div class="kpi"><div class="muted">有效预约</div><div class="value" id="activeCount">0</div></div>
+      <div class="kpi"><div class="muted">已取消</div><div class="value" id="cancelledCount">0</div></div>
+      <div class="kpi"><div class="muted">预约设备时长</div><div class="value" id="slotCount">0 小时</div></div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>预约明细</h2>
+        <div class="inline">
+          <select id="statusFilter">
+            <option value="all">全部状态</option>
+            <option value="active">仅有效</option>
+            <option value="cancelled">用户取消</option>
+            <option value="admin_cancelled">管理员取消</option>
+          </select>
+          <input id="keywordInput" type="search" placeholder="搜索姓名/学号/队伍/邮箱/赛项" style="min-width:280px;" />
+        </div>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="预约明细，可左右滚动">
+        <table style="min-width:1500px;">
+          <thead>
+            <tr><th>日期</th><th>状态</th><th>姓名</th><th>学号</th><th>队伍</th><th>账号邮箱</th><th>机器人与时段</th><th>参加赛项</th><th>预约时间</th><th>取消时间</th><th>取消原因</th></tr>
+          </thead>
+          <tbody id="bookingBody"><tr><td colspan="11" class="muted">尚未加载</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>预约与取消操作记录</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="预约与取消操作记录，可左右滚动">
+        <table style="min-width:1100px;">
+          <thead><tr><th>记录时间</th><th>事件</th><th>预约日期</th><th>预约人</th><th>账号/操作者</th><th>队伍</th><th>时段快照</th></tr></thead>
+          <tbody id="eventBody"><tr><td colspan="7" class="muted">尚未加载</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="common.js"></script>
+  <script defer src="manager.js"></script>
+</body>
+</html>

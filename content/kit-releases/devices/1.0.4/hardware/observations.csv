@@ -1,0 +1,7 @@
+phase,time_s,operator_observation,asset_id,action_sha256,light_lux,largest_component_px,stop_confirmed,outcome
+before,,,,,,,,
+start,,,,,,,,
+stop,,,,,,,,
+reset,,,,,,,,
+vision_a,,,,,,,,
+vision_b,,,,,,,,

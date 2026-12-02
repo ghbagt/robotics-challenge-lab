@@ -1,0 +1,158 @@
+{
+  "scope": "classroom_planar_support",
+  "case": "alternating_tripods",
+  "observation_error_mm": 4,
+  "frames": [
+    {
+      "time_ms": 0,
+      "observed_contacts": [
+        "LF",
+        "LR",
+        "RM"
+      ],
+      "unknown_contacts": [],
+      "projection_mm": [
+        0,
+        0
+      ],
+      "observed_hull_mm": [
+        [
+          -45,
+          -52
+        ],
+        [
+          56,
+          0
+        ],
+        [
+          -45,
+          52
+        ]
+      ],
+      "region": "inside",
+      "signed_distance_mm": 25.633763,
+      "geometry_evidence": "clear_inside"
+    },
+    {
+      "time_ms": 100,
+      "observed_contacts": [
+        "LF",
+        "LM",
+        "LR",
+        "RF",
+        "RM",
+        "RR"
+      ],
+      "unknown_contacts": [],
+      "projection_mm": [
+        0,
+        0
+      ],
+      "observed_hull_mm": [
+        [
+          -56,
+          0
+        ],
+        [
+          -45,
+          -52
+        ],
+        [
+          45,
+          -52
+        ],
+        [
+          56,
+          0
+        ],
+        [
+          45,
+          52
+        ],
+        [
+          -45,
+          52
+        ]
+      ],
+      "region": "inside",
+      "signed_distance_mm": 52.0,
+      "geometry_evidence": "clear_inside"
+    },
+    {
+      "time_ms": 200,
+      "observed_contacts": [
+        "LM",
+        "RF",
+        "RR"
+      ],
+      "unknown_contacts": [],
+      "projection_mm": [
+        0,
+        0
+      ],
+      "observed_hull_mm": [
+        [
+          -56,
+          0
+        ],
+        [
+          45,
+          -52
+        ],
+        [
+          45,
+          52
+        ]
+      ],
+      "region": "inside",
+      "signed_distance_mm": 25.633763,
+      "geometry_evidence": "clear_inside"
+    },
+    {
+      "time_ms": 300,
+      "observed_contacts": [
+        "LF",
+        "LM",
+        "LR",
+        "RF",
+        "RM",
+        "RR"
+      ],
+      "unknown_contacts": [],
+      "projection_mm": [
+        0,
+        0
+      ],
+      "observed_hull_mm": [
+        [
+          -56,
+          0
+        ],
+        [
+          -45,
+          -52
+        ],
+        [
+          45,
+          -52
+        ],
+        [
+          56,
+          0
+        ],
+        [
+          45,
+          52
+        ],
+        [
+          -45,
+          52
+        ]
+      ],
+      "region": "inside",
+      "signed_distance_mm": 52.0,
+      "geometry_evidence": "clear_inside"
+    }
+  ],
+  "field_decision": "requires_actual_supervised_observation"
+}

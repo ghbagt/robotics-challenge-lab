@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 720 258">
+<title id="title">复盘视觉结果与采集时间</title><desc id="description">两张合格原图才能进入待人工核查。缺球、重复帧和过期各自记录并使后续重新取证。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#365777"/></marker></defs>
+<rect width="720" height="258" rx="16" fill="#edf5fb"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#1a3c61">
+<text x="23" y="37" font-size="23" font-weight="bold">复盘视觉结果与采集时间</text>
+
+<path d="M61 117 H655" fill="none" stroke="#365777" stroke-width="2" marker-end="url(#arrow)"/>
+<g fill="#365777"><circle cx="80" cy="117" r="6"/><circle cx="185" cy="117" r="6"/><circle cx="292" cy="117" r="6"/>
+<circle cx="405" cy="117" r="6"/><circle cx="515" cy="117" r="6"/><circle cx="622" cy="117" r="6"/></g>
+<g text-anchor="middle" font-size="17">
+<text x="80" y="91">首帧</text><text x="185" y="91">两帧确认</text><text x="292" y="91">暗球</text>
+<text x="405" y="91">再次成对</text><text x="515" y="91">重复帧</text><text x="622" y="91">帧过期</text>
+<text x="80" y="147">0 ms</text><text x="185" y="147">90 ms</text><text x="292" y="147">120 ms</text>
+<text x="405" y="147">260 ms</text><text x="515" y="147">280 ms</text><text x="622" y="147">510 ms</text>
+</g>
+<rect x="52" y="177" width="616" height="52" rx="8" fill="#fff" stroke="#809fbd"/>
+<text x="71" y="209" font-size="16">按原图摘要和时间记录，失败后重新取得两张合格图。</text>
+</g></svg>

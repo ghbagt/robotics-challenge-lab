@@ -1,0 +1,22 @@
+<svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title detail">
+  <title id="title">时序核对</title>
+  <desc id="detail">逐步检查观测、接收回执、完成反馈和故障停机</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#284c78"/></marker></defs>
+  <rect x="0" y="0" width="720" height="280" rx="20" fill="#f2f6fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#15375d">
+  <text x="28" y="38" font-size="22" font-weight="bold">同一运行记录中的事件</text>
+  <g stroke="#284c78" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M50 120 H667"/>
+    <path d="M286 130 V195 H415"/>
+    <path d="M484 157 V195 H420"/>
+    <path d="M569 214 H672"/>
+  </g>
+  <g fill="#284c78"><circle cx="85" cy="120" r="6"/><circle cx="205" cy="120" r="6"/><circle cx="375" cy="120" r="6"/><circle cx="552" cy="120" r="6"/></g>
+  <g font-size="16" text-anchor="middle">
+    <text x="85" y="96">新观测</text><text x="205" y="96">请求</text>
+    <text x="375" y="96">接收回执</text><text x="552" y="96">完成反馈</text>
+    <text x="146" y="150">250 ms</text><text x="290" y="150">500 ms</text><text x="465" y="150">1500 ms</text>
+    <text x="487" y="219">超时或安全异常</text><text x="652" y="248">确认停机</text>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,3 @@
+# Offline exercise and test targets: CPython 3.8 or newer, Python standard library.
+# ROS loopback: Ubuntu 20.04, ROS 1 Noetic, system Python 3.8, rospy, rosgraph, geometry_msgs.
+# Use the workshop's Noetic image and system packages for ROS. Do not install ROS dependencies with pip.

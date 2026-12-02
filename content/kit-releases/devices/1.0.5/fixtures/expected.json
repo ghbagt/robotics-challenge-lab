@@ -1,0 +1,33 @@
+{
+  "image-setup": {
+    "scope": "classroom_fixture",
+    "image_sha256": "61889da4d6319337cbf89b090823bb41115bfadf84bcb0647cccfbeb1c717673",
+    "image_bytes": 41,
+    "image_version": "synthetic-2026-01",
+    "observed": {
+      "model": "ROSpider",
+      "controller": "Raspberry Pi 5",
+      "asset_id": "fixture-ros-01",
+      "storage_type": "microSD",
+      "target_id": "fixture-spare-01",
+      "original_id": "fixture-original-01"
+    },
+    "checks": {
+      "sha256": true,
+      "byte_size": true,
+      "supported_model": true,
+      "board_media": true,
+      "model": true,
+      "controller": true,
+      "asset_id": true,
+      "storage_type": true,
+      "target_id": true,
+      "original_id": true,
+      "target_not_system": true,
+      "target_not_boot": true,
+      "separate_original": true
+    },
+    "mismatches": [],
+    "preflight_match": true
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "scope": "station_video_annotation",
+  "runs": [
+    {
+      "id": "",
+      "video_name": "",
+      "context": {
+        "model": "",
+        "asset_id": "",
+        "firmware": "",
+        "os": "",
+        "ros": "",
+        "controller": "",
+        "station": "",
+        "setup": "",
+        "reference": "",
+        "unit": ""
+      },
+      "thresholds": {
+        "max_gap_ms": null,
+        "rest_window_ms": null,
+        "tolerance": null,
+        "minimum_movement": null
+      },
+      "marks": {
+        "preflight_ms": null,
+        "movement_request_ms": null,
+        "stop_request_ms": null,
+        "control_ack_ms": null,
+        "cleanup_ms": null
+      },
+      "samples": [
+        {
+          "frame": null,
+          "time_ms": null,
+          "value": null
+        }
+      ]
+    },
+    {
+      "id": "",
+      "video_name": "",
+      "context": {
+        "model": "",
+        "asset_id": "",
+        "firmware": "",
+        "os": "",
+        "ros": "",
+        "controller": "",
+        "station": "",
+        "setup": "",
+        "reference": "",
+        "unit": ""
+      },
+      "thresholds": {
+        "max_gap_ms": null,
+        "rest_window_ms": null,
+        "tolerance": null,
+        "minimum_movement": null
+      },
+      "marks": {
+        "preflight_ms": null,
+        "movement_request_ms": null,
+        "stop_request_ms": null,
+        "control_ack_ms": null,
+        "cleanup_ms": null
+      },
+      "samples": [
+        {
+          "frame": null,
+          "time_ms": null,
+          "value": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "source_class": "local historical venue photograph supplied by the lab",
+  "original": {
+    "title": "睿抗视频图片素材 · 标线地垫",
+    "basename": "baf97043b9ef3d25db8b143d1b656b6e.jpg",
+    "sha256": "9aee1415b508e8653b800607150a7aaf532f9ffb3e78b7de382a7985a07c61ae",
+    "frame_wh": [
+      4032,
+      3024
+    ]
+  },
+  "recipe": {
+    "decoder": "BGR ignoring automatic EXIF orientation",
+    "rotation": "90 degrees clockwise to match the camera orientation tag",
+    "oriented_wh": [
+      3024,
+      4032
+    ],
+    "resampling": "opencv INTER_AREA",
+    "scaled_wh": [
+      750,
+      1000
+    ],
+    "crop_xywh": [
+      205,
+      300,
+      240,
+      310
+    ]
+  },
+  "classroom": {
+    "asset": "fixtures/field-photo.png",
+    "frame_wh": [
+      240,
+      310
+    ],
+    "bgr_pixels_sha256": "4bc993eda12f228483025916d0c4d73cbe60fc0161ed301faeb3fb97fa26dd52",
+    "png_sha256": "30b167b603aa8f3958d1a991f7d74959eb7bc5b3d9c9f7faaedbafa69cb9e0e0"
+  },
+  "regions": {
+    "local": [
+      120,
+      78,
+      95,
+      49
+    ],
+    "expanded": [
+      120,
+      40,
+      95,
+      240
+    ]
+  },
+  "conditions": {
+    "known": [
+      "one archived photograph",
+      "same pixel bytes for both fits",
+      "known crop, rotation and resize dimensions",
+      "no geometric rectification"
+    ],
+    "unknown": [
+      "exposure and lighting settings",
+      "capture date",
+      "camera intrinsics and pose",
+      "metric scale",
+      "robot operation state"
+    ]
+  }
+}

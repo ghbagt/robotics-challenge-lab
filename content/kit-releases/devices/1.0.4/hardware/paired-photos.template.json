@@ -1,0 +1,30 @@
+{
+  "fixed_setup": "",
+  "threshold": {
+    "min": [
+      null,
+      null,
+      null
+    ],
+    "max": [
+      null,
+      null,
+      null
+    ]
+  },
+  "min_component_px": null,
+  "samples": [
+    {
+      "name": "照度 A",
+      "file": "bright.jpg",
+      "light_lux": null,
+      "target_present": true
+    },
+    {
+      "name": "照度 B",
+      "file": "dim.jpg",
+      "light_lux": null,
+      "target_present": true
+    }
+  ]
+}

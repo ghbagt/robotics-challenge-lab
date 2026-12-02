@@ -1,0 +1,3 @@
+# Default lab: Python 3.10 or newer, including Ubuntu 22.04 Python and Windows Python.
+# Runtime modules use only the Python standard library. No pip install is needed.
+# Optional ROS 2 requirements are maintained separately in guide/native-ros2.md.

@@ -1,0 +1,49 @@
+{
+  "id": "deployment",
+  "version": "1.0.1",
+  "title": "Mini Pi+ AMP 策略与仿真验收",
+  "summary": "从示例轨迹理解稳定判据，再用固定提交的厂商步行策略做两组 MuJoCo 回放，从每个控制周期的原始记录验证位移与姿态。",
+  "files": [
+    {"path": "guide/minipi-rl.md", "label": "课程讲义", "description": "从解压工程、固定上游版本到运行、核对和提交仿真证据。"},
+    {"path": "README.md", "label": "工程目录与复现入口", "description": "轻量教学示例、厂商策略回放与证据复核的入口。"},
+    {"path": "lab.py", "label": "轻量轨迹指标", "description": "从课程示例独立核算稳定率、时长与回报。"},
+    {"path": "mini_balance_trace.py", "label": "可重复玩具轨迹", "description": "固定种子和扰动脉冲，练习一次只改变一个参数。"},
+    {"path": "amp_replay.py", "label": "厂商策略无窗口回放", "description": "核验资产、恢复 actor、拼接观测、重排关节并逐帧保存 MuJoCo 结果。"},
+    {"path": "compare_amp.py", "label": "逐帧证据复核", "description": "核对相同条件并根据原始帧复算位移、姿态及稳定率。"},
+    {"path": "official_amp_lock.json", "label": "固定的官方来源和摘要", "description": "含提交、策略、MJCF 和所有引用网格的 SHA-256。"},
+    {"path": "requirements.lock", "label": "本机基础依赖", "description": "标准库练习与预检。"},
+    {"path": "requirements-amp.lock", "label": "MuJoCo 回放依赖", "description": "锁定 NumPy、MuJoCo 和 CPU PyTorch 的直接依赖。"},
+    {"path": "fixtures/minipi-rl.json", "label": "玩具轨迹样例", "description": "三帧基础算例，逐帧记录是否稳定与每帧回报。"},
+    {"path": "fixtures/expected.json", "label": "玩具轨迹预期输出", "description": "可手工核对的固定结果。"},
+    {"path": "fixtures/amp-hold.json", "label": "真实仿真日志 · 原地站立", "description": "Windows CPU 回放所得的 5 秒逐帧记录，速度指令 0 m/s。"},
+    {"path": "fixtures/amp-forward.json", "label": "真实仿真日志 · 向前行走", "description": "Windows CPU 回放所得的 5 秒逐帧记录，速度指令 0.5 m/s。"},
+    {"path": "test_lab.py", "label": "离线复现测试", "description": "覆盖固定样例、关节重排、阈值、摘要、篡改和不完整轨迹。"},
+    {"path": "UPSTREAM-LICENSE.txt", "label": "上游许可和署名", "description": "厂商 MuJoCo 示例源代码的 BSD-3-Clause 许可与作者声明。"}
+  ],
+  "lessons": {
+    "minipi-rl": {
+      "entry": "guide/minipi-rl.md",
+      "mode": "simulation",
+      "description": "一条路线完成玩具轨迹复算与真实的 Mini Pi+ AMP 策略仿真。使用固定厂商检查点，在相同场景比较原地站立和前行。",
+      "commands": [
+        "py -3 -B lab.py minipi-rl",
+        "py -3 -B -m unittest -v",
+        "py -3 -B compare_amp.py fixtures/amp-hold.json fixtures/amp-forward.json"
+      ],
+      "expected": [
+        "标准库样例有 3 帧，其中 2 帧稳定，时长 0.3 s，累计回报 0.75。",
+        "附带的 5 秒仿真报告各有 250 个控制周期。速度指令从 0 改为 0.5 m/s，X 向净位移增加 2.412404 m。",
+        "配置可选的 MuJoCo 依赖后，按讲义重跑两组实验并保留两份原始 JSON。"
+      ],
+      "inputs": ["固定提交的 Mini Pi+ AMP 模型、策略和网格", "前向速度指令与仿真时长", "用于复核的两份逐帧 JSON"],
+      "outputs": ["每个控制周期的时间、X 位置、基座高度和倾角", "厂家提交和模型、策略 SHA-256", "实测位移、姿态与稳定帧的比较"],
+      "parameters": [
+        {"name": "physics_step_s", "meaning": "仿真动力学步长 0.002 s，每十步更新一次策略。"},
+        {"name": "--vx", "meaning": "模拟机身前向速度指令，单位 m/s。第一次对照选择 0 和 0.5。"},
+        {"name": "--seconds", "meaning": "仿真时间，单位 s。对照实验保持时长相同。"},
+        {"name": "stable_frames", "meaning": "在控制周期结束时基座高度至少 0.30 m 且倾角不超过 45° 的帧数。"}
+      ],
+      "files": ["guide/minipi-rl.md", "amp_replay.py", "compare_amp.py", "official_amp_lock.json", "fixtures/amp-hold.json", "fixtures/amp-forward.json", "test_lab.py"]
+    }
+  }
+}

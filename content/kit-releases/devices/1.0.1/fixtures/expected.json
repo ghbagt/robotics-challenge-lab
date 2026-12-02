@@ -1,0 +1,3 @@
+{
+  "sixleg-walk": { "alternating_support": true, "out_of_bounds_steps": [2], "ready": false }
+}

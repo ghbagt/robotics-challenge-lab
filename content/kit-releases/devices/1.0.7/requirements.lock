@@ -1,0 +1,2 @@
+# Clean desktop verification target: CPython 3.12.x
+# Read-only field scripts use Python 3.8+ and the standard library.

@@ -1,0 +1,389 @@
+{
+  "id": "competition",
+  "version": "1.0.6",
+  "title": "睿抗 · ROSMan 场景色标、时序与历史原件",
+  "summary": "用 11.16 赛项归档和厂商资料重建 ROSMan 分段课程，含 15 张合成图、独立稳定性练习、录像事件审核和真实动作配置复算。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "课程入口",
+      "description": "标准库回放、图像依赖和课程目录"
+    },
+    {
+      "path": "vision.py",
+      "label": "LAB 检测源码",
+      "description": "面积、中心、红色 ROI 例外和图像读取"
+    },
+    {
+      "path": "scene.py",
+      "label": "关卡时序与验收源码",
+      "description": "两帧确认、丢失、失效和阶段证据"
+    },
+    {
+      "path": "lab.py",
+      "label": "两关运行入口",
+      "description": "验证摘要并读取案例、返回解释"
+    },
+    {
+      "path": "timing.py",
+      "label": "归档动作时间读取",
+      "description": "按原件 SHA‑256 对照 SQLite 时间列"
+    },
+    {
+      "path": "clip_info.py",
+      "label": "本地录像技术核对",
+      "description": "文件摘要、分辨率、帧数及首帧可解码"
+    },
+    {
+      "path": "build_fixtures.py",
+      "label": "重建样例与实际输出",
+      "description": "15 张合成图、实时计算和 3 条回放"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "可执行测试",
+      "description": "时空稳定性、异常证据、动作配置与图像复算"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "回放环境",
+      "description": "Python 3.11+ 标准库"
+    },
+    {
+      "path": "requirements-vision.lock",
+      "label": "视觉依赖锁",
+      "description": "NumPy 2.2.6 与 OpenCV CPU 4.11.0.86"
+    },
+    {
+      "path": "guide/raicom-scene.md",
+      "label": "任务分解讲义",
+      "description": "输入输出、LAB 原理、两帧确认及档案复算"
+    },
+    {
+      "path": "guide/raicom-video.md",
+      "label": "分段证据讲义",
+      "description": "原片、分段动作和故障停机的复核流程"
+    },
+    {
+      "path": "guide/sources.md",
+      "label": "历史来源与证据范围",
+      "description": "档案摘要、厂商接口和动作组时间"
+    },
+    {
+      "path": "figures/observations.svg",
+      "label": "两帧确认原理图",
+      "description": "质心、变动、失焦和停止"
+    },
+    {
+      "path": "figures/sequence.svg",
+      "label": "阶段与停止流程图",
+      "description": "色标关卡与外部复核"
+    },
+    {
+      "path": "starter/README.md",
+      "label": "独立题面",
+      "description": "学生实现独立稳定性计算"
+    },
+    {
+      "path": "starter/qualify.py",
+      "label": "练习起步代码",
+      "description": "输入输出入口，留待学生实现规则"
+    },
+    {
+      "path": "starter/check.py",
+      "label": "公开验收脚本",
+      "description": "七个真实算例与边界测试"
+    },
+    {
+      "path": "fixtures/starter-input.json",
+      "label": "练习样例",
+      "description": "来自红色合成图实算的两帧结果"
+    },
+    {
+      "path": "fixtures/action-timing.csv",
+      "label": "原始动作时间列",
+      "description": "两份历史动作表的原始序号和时间，无舵机数据"
+    },
+    {
+      "path": "fixtures/historical-clip.json",
+      "label": "归档录像元数据",
+      "description": "可对已有本地原片执行哈希和首帧核对"
+    },
+    {
+      "path": "fixtures/provenance.json",
+      "label": "历史原始资料摘要",
+      "description": "归档控制器、配置、动作时间与厂商教程"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "两关参考输出",
+      "description": "每个入口的实际复算基线"
+    },
+    {
+      "path": "fixtures/lost-target.json",
+      "label": "目标丢失时间轴",
+      "description": "覆盖连续观测、50 px 变化和到期退出"
+    },
+    {
+      "path": "fixtures/course-normal.json",
+      "label": "整段合成时间轴",
+      "description": "使用 6 个阶段的起止和停止证据"
+    },
+    {
+      "path": "fixtures/course-fault.json",
+      "label": "丢失观测时间轴",
+      "description": "安全停止但没有完成阶段"
+    },
+    {
+      "path": "fixtures/vision/observations.json",
+      "label": "图像及计算记录",
+      "description": "每张原图摘要和四种色标检测"
+    },
+    {
+      "path": "hardware/README.md",
+      "label": "ROSMan 工位手册",
+      "description": "按型号核对相机和停止权限后验证现场",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/capture.py",
+      "label": "原件摘要绑定",
+      "description": "保留机型、包、工位和原始证据",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/station.example.json",
+      "label": "工位登记表",
+      "description": "实际系统、相机控制器、场地及试验结果",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/trace.template.csv",
+      "label": "录像事件记录表",
+      "description": "同一时基逐段登记完整事件",
+      "hardwareOnly": true
+    },
+    {
+      "path": "fixtures/vision/frames/red-a.png",
+      "label": "red-a.png",
+      "description": "320×180 的程序合成图。第一次红色观测 [80,92]。"
+    },
+    {
+      "path": "fixtures/vision/frames/red-b.png",
+      "label": "red-b.png",
+      "description": "320×180 的程序合成图。第二次红色观测 [105,102]。"
+    },
+    {
+      "path": "fixtures/vision/frames/red-jump.png",
+      "label": "red-jump.png",
+      "description": "320×180 的程序合成图。跳动达到 50 px。"
+    },
+    {
+      "path": "fixtures/vision/frames/blue-a.png",
+      "label": "blue-a.png",
+      "description": "320×180 的程序合成图。首次蓝色标记。"
+    },
+    {
+      "path": "fixtures/vision/frames/blue-b.png",
+      "label": "blue-b.png",
+      "description": "320×180 的程序合成图。第二次蓝色标记。"
+    },
+    {
+      "path": "fixtures/vision/frames/green-a.png",
+      "label": "green-a.png",
+      "description": "320×180 的程序合成图。首次绿色标记。"
+    },
+    {
+      "path": "fixtures/vision/frames/green-b.png",
+      "label": "green-b.png",
+      "description": "320×180 的程序合成图。第二次绿色标记。"
+    },
+    {
+      "path": "fixtures/vision/frames/purple-a.png",
+      "label": "purple-a.png",
+      "description": "320×180 的程序合成图。首次紫色标记。"
+    },
+    {
+      "path": "fixtures/vision/frames/purple-b.png",
+      "label": "purple-b.png",
+      "description": "320×180 的程序合成图。第二次紫色标记。"
+    },
+    {
+      "path": "fixtures/vision/frames/red-border.png",
+      "label": "red-border.png",
+      "description": "320×180 的程序合成图。红色边缘例外。"
+    },
+    {
+      "path": "fixtures/vision/frames/blue-border.png",
+      "label": "blue-border.png",
+      "description": "320×180 的程序合成图。蓝色边缘裁剪。"
+    },
+    {
+      "path": "fixtures/vision/frames/blue-noise.png",
+      "label": "blue-noise.png",
+      "description": "320×180 的程序合成图。392 px² 小面积拒绝。"
+    },
+    {
+      "path": "fixtures/vision/frames/blind-a.png",
+      "label": "blind-a.png",
+      "description": "320×180 的程序合成图。第一次失去目标。"
+    },
+    {
+      "path": "fixtures/vision/frames/blind-b.png",
+      "label": "blind-b.png",
+      "description": "320×180 的程序合成图。丢失期限前。"
+    },
+    {
+      "path": "fixtures/vision/frames/blind-c.png",
+      "label": "blind-c.png",
+      "description": "320×180 的程序合成图。到达丢失期限。"
+    }
+  ],
+  "lessons": {
+    "raicom-scene": {
+      "entry": "lab.py",
+      "mode": "simulation",
+      "description": "比较 LAB 色标、ROI 与两帧稳定窗口，检查档案配置的帧时间。",
+      "commands": [
+        "py -3 -B lab.py raicom-scene",
+        "py -3 -B timing.py fixtures/action-timing.csv",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "两帧位移 35 px 确认，50 px 切换候选。3000 ms 到期退出。已知上台阶的配置有 15 帧，总计 8000 ms。",
+      "inputs": [
+        "带时间戳的本地色标画面及中心",
+        "既有档案中的动作序号、时间字段"
+      ],
+      "outputs": [
+        "色标识别、确认、超时状态与理由",
+        "配置帧数、名义总时长及分布"
+      ],
+      "parameters": [
+        {
+          "name": "AREA_CUTOFF_PX",
+          "meaning": "面积须严格大于 500 px²。"
+        },
+        {
+          "name": "MAX_DEVIATION_PX",
+          "meaning": "两帧中心曼哈顿距离必须小于 50 px。"
+        },
+        {
+          "name": "LOST_LIMIT_MS",
+          "meaning": "课堂静止等待期限 3000 ms，归档现场分段规则另见来源。"
+        }
+      ],
+      "files": [
+        "guide/raicom-scene.md",
+        "figures/observations.svg",
+        "vision.py",
+        "scene.py",
+        "starter/README.md",
+        "starter/qualify.py",
+        "starter/check.py",
+        "fixtures/lost-target.json",
+        "fixtures/action-timing.csv"
+      ],
+      "hardware": {
+        "models": [
+          "ROSMan"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "ROSMan 机身标签和当前相机、MCU、动作组、操作系统、ROS 版本与现场控制器依工位登记。11.16 归档依赖 ROS 1。",
+        "station": "已预约、达到安全前置要求且有教师或助教监督的 ROSMan 工位。",
+        "preflight": [
+          "确认资产号、环境、场地照明、急停和授权工作范围。",
+          "读取当前版本与相机/状态主题，静止采集色块、空场和高亮边缘样本。"
+        ],
+        "procedure": [
+          "仅由指导人员使用本机批准的原生控制软件运行低风险任务，学生在范围外观察。",
+          "按同一时基记录准备、感知、阶段开始、实际效果和停机，静止测试或离线复盘丢失观测。"
+        ],
+        "observation": [
+          "保留校准、阶段顺序、原始录像、真实事件、异常和当前赛项判据。",
+          "校准帧的配置时间与实际动作时长分别登记。"
+        ],
+        "shutdown": [
+          "异常按现场停止规程操作，助教确认运动停止后复位。",
+          "用后检查、设备异常、归位和签退按预约闭合。"
+        ],
+        "evidence": [
+          "原始录像、工位版本表和事件表与本关实机 ZIP 精确绑定。",
+          "教师核验实际机型、条件、判据、原件、记录人员和日期。",
+          "为静态预检保存原图、目标中心及失效边界。"
+        ]
+      }
+    },
+    "raicom-video": {
+      "entry": "lab.py",
+      "mode": "simulation",
+      "description": "审核阶段开始、真实视觉证据、异常记录与停机，区分课堂案例和历史录像元数据。",
+      "commands": [
+        "py -3 -B lab.py raicom-video",
+        "py -3 -B lab.py raicom-video --input fixtures/course-fault.json",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "标准回放六段均完成且确认停止。目标丢失在 3000 ms 进入故障，停止有效并保留未完成结果。",
+      "inputs": [
+        "同一运行内的严格递增事件时间以及阶段名",
+        "预检、观测、实际效果与停止记录"
+      ],
+      "outputs": [
+        "通过的阶段、异常及其时间",
+        "停止状态和现场人工复核要求"
+      ],
+      "parameters": [
+        {
+          "name": "run_id",
+          "meaning": "整段提交只对应一次运行和同一时基。"
+        },
+        {
+          "name": "visible_result",
+          "meaning": "录像或状态日志可实际复核阶段结果。"
+        },
+        {
+          "name": "confirmed",
+          "meaning": "由现场观测确认机器人已停止。"
+        }
+      ],
+      "files": [
+        "guide/raicom-video.md",
+        "figures/sequence.svg",
+        "lab.py",
+        "scene.py",
+        "fixtures/course-normal.json",
+        "fixtures/course-fault.json",
+        "clip_info.py",
+        "fixtures/historical-clip.json"
+      ],
+      "hardware": {
+        "models": [
+          "ROSMan"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "ROSMan 机身标签和当前相机、MCU、动作组、操作系统、ROS 版本与现场控制器依工位登记。11.16 归档依赖 ROS 1。",
+        "station": "已预约、达到安全前置要求且有教师或助教监督的 ROSMan 工位。",
+        "preflight": [
+          "确认资产号、环境、场地照明、急停和授权工作范围。",
+          "读取当前版本与相机/状态主题，静止采集色块、空场和高亮边缘样本。"
+        ],
+        "procedure": [
+          "仅由指导人员使用本机批准的原生控制软件运行低风险任务，学生在范围外观察。",
+          "按同一时基记录准备、感知、阶段开始、实际效果和停机，静止测试或离线复盘丢失观测。"
+        ],
+        "observation": [
+          "保留校准、阶段顺序、原始录像、真实事件、异常和当前赛项判据。",
+          "校准帧的配置时间与实际动作时长分别登记。"
+        ],
+        "shutdown": [
+          "异常按现场停止规程操作，助教确认运动停止后复位。",
+          "用后检查、设备异常、归位和签退按预约闭合。"
+        ],
+        "evidence": [
+          "原始录像、工位版本表和事件表与本关实机 ZIP 精确绑定。",
+          "教师核验实际机型、条件、判据、原件、记录人员和日期。",
+          "提交连续的原片、逐阶段结果及安全的受控失效录像。"
+        ]
+      }
+    }
+  }
+}

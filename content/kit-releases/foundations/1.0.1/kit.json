@@ -1,0 +1,112 @@
+{
+  "id": "foundations",
+  "version": "1.0.1",
+  "title": "Git · 工作区、暂存区与已提交快照",
+  "summary": "在独立的本地 Git 仓库观察同一文件的三个值，验证选择性提交，再在第二个仓库检出指定的历史提交。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "工程入口",
+      "description": "解压后确认 Git 与 Python，运行课堂实验。"
+    },
+    {
+      "path": "guide/git.md",
+      "label": "图文实操讲义",
+      "description": "观察 HEAD、暂存区与工作区，再验证完整提交号。"
+    },
+    {
+      "path": "figures/git-snapshots.png",
+      "label": "Git 三份内容原理图",
+      "description": "分别标注两种差异命令的比较范围。"
+    },
+    {
+      "path": "git_snapshot.py",
+      "label": "真实 Git 实验源码",
+      "description": "操作临时仓库，提交并在另一个仓库复查对象。"
+    },
+    {
+      "path": "lab.py",
+      "label": "Python 热身源码",
+      "description": "直接比较已更改路径与已暂存路径。"
+    },
+    {
+      "path": "fixtures/git.json",
+      "label": "离线热身样例",
+      "description": "两个更改文件与一个暂存路径。"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "热身样例预期",
+      "description": "标准库入口返回的 JSON。"
+    },
+    {
+      "path": "fixtures/git-snapshots.json",
+      "label": "真实实操输入",
+      "description": "20、10、5 Hz 三次写入同一文件。"
+    },
+    {
+      "path": "fixtures/git-snapshots-variant.json",
+      "label": "学生练习变体",
+      "description": "用 30、15、8 Hz 验证相同文件在三个位置的状态。"
+    },
+    {
+      "path": "fixtures/expected-snapshots.json",
+      "label": "真实 Git 样例记录",
+      "description": "三次提交、两段差异和独立检出原始结果。"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "独立测试",
+      "description": "实际 Git 暂存、提交与独立检出，加上输入边界。"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "运行依赖",
+      "description": "Python 3.10+ 与 Git 2.29+。"
+    }
+  ],
+  "lessons": {
+    "git": {
+      "entry": "git_snapshot.py",
+      "mode": "local",
+      "description": "区分三个文件状态，比较两段真实 Git 差异，从完整提交号复核指定版本。",
+      "commands": [
+        "py -3 -B lab.py git",
+        "py -3 -B git_snapshot.py",
+        "py -3 -B git_snapshot.py --input fixtures/git-snapshots-variant.json",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "提交前读取 HEAD、暂存区和工作区分别为 20、10、5 Hz。第一次选择性提交只记录 10 Hz，第二次提交才记录 5 Hz。第二个本地仓库可检出第一份选择性提交并独立复查 10 Hz。",
+      "inputs": [
+        "Git CLI 与三次写入 README 的频率值",
+        "提交后完整的 Git 对象 ID"
+      ],
+      "outputs": [
+        "状态两列与两段 diff",
+        "实际提交中的 README、完整对象 ID 与文件清单",
+        "第二仓库的确切检出报告"
+      ],
+      "parameters": [
+        {
+          "name": "baseline_hz / staged_hz / later_hz",
+          "meaning": "三次保存进同一文件的不同整数，范围 1–60 Hz。"
+        },
+        {
+          "name": "--workspace",
+          "meaning": "可选的新目录，用于保留源仓库、第二仓库和 report.json。默认在临时目录运行。"
+        },
+        {
+          "name": "--input",
+          "meaning": "可选 JSON 文件，可使用 30／15／8 Hz 练习变体。"
+        }
+      ],
+      "files": [
+        "guide/git.md",
+        "git_snapshot.py",
+        "figures/git-snapshots.png",
+        "fixtures/expected-snapshots.json",
+        "test_lab.py"
+      ]
+    }
+  }
+}

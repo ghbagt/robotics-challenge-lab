@@ -1,0 +1,42 @@
+{
+  "width": 4,
+  "height": 4,
+  "start": [
+    0,
+    0
+  ],
+  "heading": "E",
+  "walls": [
+    [
+      2,
+      0
+    ]
+  ],
+  "targets": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "plan": [
+    {
+      "op": "move",
+      "cells": 1
+    },
+    {
+      "op": "turn",
+      "degrees": 90
+    },
+    {
+      "op": "move",
+      "cells": 2
+    },
+    {
+      "op": "stop"
+    }
+  ]
+}

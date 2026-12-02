@@ -1,0 +1,175 @@
+{
+  "scope": "classroom_annotation",
+  "runs": [
+    {
+      "id": "A",
+      "context": {
+        "model": "ROSMan",
+        "asset_id": "classroom-marker-sample",
+        "firmware": "teaching-example",
+        "os": "teaching-example",
+        "ros": "teaching-example",
+        "controller": "teaching-example",
+        "station": "screenside replay",
+        "setup": "fixed position scale",
+        "reference": "marker origin",
+        "unit": "cm"
+      },
+      "thresholds": {
+        "max_gap_ms": 120,
+        "rest_window_ms": 200,
+        "tolerance": 0.2,
+        "minimum_movement": 1
+      },
+      "marks": {
+        "preflight_ms": 0,
+        "movement_request_ms": 100,
+        "stop_request_ms": 400,
+        "control_ack_ms": 450,
+        "cleanup_ms": 1000
+      },
+      "samples": [
+        {
+          "frame": 0,
+          "time_ms": 0,
+          "value": 0
+        },
+        {
+          "frame": 1,
+          "time_ms": 100,
+          "value": 0
+        },
+        {
+          "frame": 2,
+          "time_ms": 200,
+          "value": 4
+        },
+        {
+          "frame": 3,
+          "time_ms": 300,
+          "value": 7
+        },
+        {
+          "frame": 4,
+          "time_ms": 400,
+          "value": 9
+        },
+        {
+          "frame": 5,
+          "time_ms": 500,
+          "value": 10
+        },
+        {
+          "frame": 6,
+          "time_ms": 600,
+          "value": 11
+        },
+        {
+          "frame": 7,
+          "time_ms": 700,
+          "value": 11
+        },
+        {
+          "frame": 8,
+          "time_ms": 800,
+          "value": 11.1
+        },
+        {
+          "frame": 9,
+          "time_ms": 900,
+          "value": 11
+        },
+        {
+          "frame": 10,
+          "time_ms": 1000,
+          "value": 11
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "context": {
+        "model": "ROSMan",
+        "asset_id": "classroom-marker-sample",
+        "firmware": "teaching-example",
+        "os": "teaching-example",
+        "ros": "teaching-example",
+        "controller": "teaching-example",
+        "station": "screenside replay",
+        "setup": "fixed position scale",
+        "reference": "marker origin",
+        "unit": "cm"
+      },
+      "thresholds": {
+        "max_gap_ms": 120,
+        "rest_window_ms": 200,
+        "tolerance": 0.2,
+        "minimum_movement": 1
+      },
+      "marks": {
+        "preflight_ms": 0,
+        "movement_request_ms": 100,
+        "stop_request_ms": 400,
+        "control_ack_ms": 450,
+        "cleanup_ms": 1000
+      },
+      "samples": [
+        {
+          "frame": 0,
+          "time_ms": 0,
+          "value": 0
+        },
+        {
+          "frame": 1,
+          "time_ms": 100,
+          "value": 0
+        },
+        {
+          "frame": 2,
+          "time_ms": 200,
+          "value": 4
+        },
+        {
+          "frame": 3,
+          "time_ms": 300,
+          "value": 7
+        },
+        {
+          "frame": 4,
+          "time_ms": 400,
+          "value": 9
+        },
+        {
+          "frame": 5,
+          "time_ms": 500,
+          "value": 10
+        },
+        {
+          "frame": 6,
+          "time_ms": 600,
+          "value": 11.2
+        },
+        {
+          "frame": 7,
+          "time_ms": 700,
+          "value": 11.4
+        },
+        {
+          "frame": 8,
+          "time_ms": 800,
+          "value": 11.5
+        },
+        {
+          "frame": 9,
+          "time_ms": 900,
+          "value": 11.4
+        },
+        {
+          "frame": 10,
+          "time_ms": 1000,
+          "value": 11.5
+        }
+      ]
+    }
+  ]
+}

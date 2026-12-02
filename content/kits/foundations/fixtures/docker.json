@@ -1,0 +1,8 @@
+{
+  "command": "docker run --rm course-foundations:1.0.0",
+  "known_durations": [
+    1.25,
+    0.5,
+    1
+  ]
+}

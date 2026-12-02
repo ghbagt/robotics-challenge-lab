@@ -1,0 +1,59 @@
+{
+  "id": "foundations",
+  "version": "1.0.7",
+  "title": "打开终端并运行第一个程序",
+  "summary": "保存并运行 hello.py，用两行输出核对输入；再复跑结构化样例。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "运行说明"
+    },
+    {
+      "path": "hello.py",
+      "label": "问候程序完整源码"
+    },
+    {
+      "path": "lab.py",
+      "label": "JSON 样例入口"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "公开自测"
+    },
+    {
+      "path": "fixtures/rookie-first.json",
+      "label": "基线输入"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "基线预期输出"
+    }
+  ],
+  "lessons": {
+    "rookie-first": {
+      "entry": "hello.py",
+      "mode": "local",
+      "description": "先运行问候程序，再只修改名字，比较输出的两行。",
+      "commands": [
+        "py -3 -B lab.py rookie-first",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "hello.py 显示 hello, robot team 和 10。改为 Ada 后显示 hello, Ada 和 3。",
+      "inputs": [
+        "name（名字）"
+      ],
+      "outputs": [
+        "问候语",
+        "名字的字符数"
+      ],
+      "files": [
+        "README.md",
+        "hello.py",
+        "lab.py",
+        "test_lab.py",
+        "fixtures/rookie-first.json",
+        "fixtures/expected.json"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2403 @@
+{
+  "tonypi-dance-beats":{
+    "summary":"把实际帧时长、提交提前量和节拍窗口放在同一时间轴上。",
+    "diagram":{"title":"从拍点计算动作窗口","caption":"先算发送，再看预计完成离下一窗口边界还有多少毫秒。","layout":"decision",
+      "src":"/assets/lessons/tonypi-dance-beats.png","alt":"音频拍点、动作发送与预计完成、余量三个阶段。",
+      "nodes":[{"title":"确定拍点","detail":"音频起点为零，节拍可不等距"},{"title":"计算发起与结束","detail":"提前量和动作帧时长"},{"title":"验证窗口","detail":"核对正余量、零余量和超时"}]},
+    "steps":[{"title":"算窗口","action":"固定拍点，只改占拍数。","expected":"右边界换到相应拍点。"},{"title":"看首拍","action":"使提前触发时间小于零。","expected":"发送夹在零时刻，动作起点顺延。"},{"title":"看过长动作","action":"代入真实 Time 合计。","expected":"窗口装不下时返回 overrun。"}],
+    "checklist":["能将拍号换成索引","能按时钟解释提前量","会判断窗口是否容纳动作"]},
+  "tonypi-dance-cues":{
+    "summary":"检查事件来源、时效与去重，再从允许词表决定动作请求。",
+    "diagram":{"title":"从识别到动作请求","caption":"课堂输出的是受理和动作名。正式表演另核对执行、完成与回位。","layout":"decision",
+      "src":"/assets/lessons/tonypi-dance-cues.png","alt":"语音或视觉事件先校验环节和证据，然后对照允许的动作请求。",
+      "nodes":[{"title":"识别候选","detail":"来源、编号、标签和时间"},{"title":"核对当前环节","detail":"占用、年龄、置信度、去重"},{"title":"发出动作请求","detail":"校验映射并单独记录完成"}]},
+    "steps":[{"title":"核对来源","action":"在视觉段输入语音结果。","expected":"错误来源不会受理。"},{"title":"检查重播","action":"在空闲时重复上次事件号。","expected":"返回 duplicate。"},{"title":"独立核验","action":"改变年龄、占用和置信。","expected":"每次给出对应的拒绝原因。"}],
+    "checklist":["知道识别与动作分别留证","会按阶段核对来源","会防止过期和重复触发"]},
+  "minipi-dance-clip": {
+    "summary":"在重定向轨迹上确认首末帧、关节方向和实际时间。",
+    "diagram":{
+      "title":"视频、人体动作和小派参考","caption":"先确立动作、时间与关节，再进入策略训练。","layout":"decision",
+      "src":"/assets/lessons/minipi-dance-clip.png","alt":"单目视频恢复人体序列，经 GMR 变成小派参考，裁剪并核对时长。",
+      "nodes":[{"title":"人体视频","detail":"恢复逐帧姿态"},{"title":"动作重定向","detail":"映射关节、零位和正方向"},{"title":"参考轨迹","detail":"核对起止帧及实际时间"}]},
+    "steps":[{"title":"改变右端","action":"4 帧的右端从 4 改为 3。","expected":"末帧移除，只剩两个时间间隔。"},{"title":"识别错误","action":"在公开输入试只保留一帧。","expected":"函数不能报告可用片段。"},{"title":"独立复跑","action":"用带反向与偏置的片段提交。","expected":"首末角使用缩放方向和偏置。"}],
+    "checklist":["分清帧数和端点时间","能解释左右和零位","拒绝无效索引"]
+  },
+  "minipi-dance-train": {
+    "summary":"复算单周期关节目标、教学奖励和结束原因。",
+    "diagram":{
+      "title":"策略控制与反馈","caption":"目标与实际差异影响训练反馈，终止按原因独立记录。","layout":"decision",
+      "src":"/assets/lessons/minipi-dance-train.png","alt":"参考和实测形成观测，策略输出目标角，环境给奖励和结束原因。",
+      "nodes":[{"title":"观测","detail":"参考角与实际角"},{"title":"策略输出","detail":"动作缩放并加默认角"},{"title":"反馈","detail":"记录奖励与结束原因"}]},
+    "steps":[{"title":"调缩放","action":"固定动作 −0.20，缩放由 0.50 改 0.25。","expected":"目标从 0.20 rad 变成 0.25 rad。"},{"title":"算奖励","action":"比较同符号和反符号的等幅误差。","expected":"绝对误差分数相同。"},{"title":"验结束条件","action":"组合同时跌倒与到时。","expected":"记录跌倒原因。"}],
+    "checklist":["会从动作算关节目标","会拆分奖励和惩罚","能识别终止优先级"]
+  },
+  "minipi-dance-replay": {
+    "summary":"在统一参考下比较三个回放，用误差、覆盖率和跌倒证据给结论。",
+    "diagram":{
+      "title":"同一参考下比较回放","caption":"早结束的低误差不能代表整段动作。","layout":"decision",
+      "src":"/assets/lessons/minipi-dance-replay.png","alt":"对齐参考与实测，再分开计算覆盖率、误差和跌倒结果。",
+      "nodes":[{"title":"对齐时钟","detail":"选择同一关节与参考"},{"title":"复算结果","detail":"分开覆盖率和误差"},{"title":"记结束","detail":"保留跌倒或超时证据"}]},
+    "steps":[{"title":"标时刻","action":"在三个视频定位相同观察点。","expected":"能区分能观察的现象与未知量。"},{"title":"复算早停","action":"把 8 帧的有效实测改为 2 帧。","expected":"覆盖率为 0.25。"},{"title":"独立提交","action":"用新的参考、观测和上限验收。","expected":"正确报告低覆盖、跌倒、高误差与通过。"}],
+    "checklist":["比较用相同条件","独立保存覆盖率和误差","会区分真实部署前必须核对的事项"]
+  },
+  "minipi-soccer-calibration": {
+    "summary":"用固定相机的去畸变像素复算身体地面坐标。建立能拒绝无效投影的函数。",
+    "diagram":{
+      "title":"球接地点从像素到身体坐标",
+      "caption":"使用地面平面和固定姿态的课堂标定。像素向右与身体向左的正方向不同。",
+      "layout":"decision","src":"/assets/lessons/minipi-soccer-calibration.png",
+      "alt":"读取图像像素 u、v，使用三行齐次矩阵计算分子和分母，得到前向 x、左向 y。",
+      "nodes":[
+        {"title":"图像接地点","detail":"记录去畸变的 u、v"},
+        {"title":"平面变换","detail":"三行系数求分子和比例"},
+        {"title":"身体坐标","detail":"x 向前、y 向左，单位米"}
+      ]
+    },
+    "steps":[
+      {"title":"读图猜方向","action":"固定 v=420，只把 u 从 320 调到 440。","expected":"前向保持 0.40 m，侧向变为 −0.10 m。"},
+      {"title":"制造退化投影","action":"把 v 改为 120，预测分母。","expected":"分母为零，本次输出为空。"},
+      {"title":"换矩阵提交","action":"根据行顺序编写 ground_point，运行公开测试后提交。","expected":"保留坐标符号，按指定字段返回。"}
+    ],
+    "checklist":["能说出像素与身体坐标单位","会手算分子和分母","能在除法前拒绝退化"]
+  },
+  "minipi-soccer-ball": {
+    "summary":"用同一条球观测练习左右对正、时间失效和裁判优先。输出策略请求。",
+    "diagram":{
+      "title":"每次观测经过的三道判断",
+      "caption":"按裁判、站姿和观测质量的顺序筛选。失败时保存具体停止原因。",
+      "layout":"decision","src":"/assets/lessons/minipi-soccer-ball.png",
+      "alt":"从裁判与站姿，到时间和球坐标检查，再到按偏差和距离选择下一动作请求。",
+      "nodes":[
+        {"title":"放行检查","detail":"看裁判状态和站姿"},
+        {"title":"可用观测","detail":"看时间、位置与置信度"},
+        {"title":"选择请求","detail":"停车、对正、接近或准备"}
+      ]
+    },
+    "steps":[
+      {"title":"先看左右","action":"用标定关的 y=−0.10 m 试侧向判断。","expected":"侧向超出容差，输出 turn_right。"},
+      {"title":"再核对过期","action":"结合公开数据，把年龄从最大容许值加 1 ms。","expected":"返回 stop_stale，旧坐标不进入后续判断。"},
+      {"title":"独立写状态判断","action":"实现 soccer_request，复跑正常、失效、暂停与等号边界。","expected":"输出与规则对应的状态，并保存验收历史。"}
+    ],
+    "checklist":["先处理裁判与站姿","按时间和置信度核对观测","能解释左右及准备区阈值"]
+  },
+  "ssl-referee-gate": {
+    "summary": "分别核对指令顺序、包发送时间与当前开放比赛状态。",
+    "diagram": {
+      "title": "从裁判与视觉输入到策略",
+      "caption": "本关聚焦图中的裁判输入，先还原指令和时效。通过裁判门后逐项核对上一关的视觉输入。",
+      "layout": "decision",
+      "src": "/assets/lessons/ssl-ball-freshness.png",
+      "alt": "裁判控制器和共享视觉分别输入策略。",
+      "nodes": [
+        {
+          "title": "选可信指令",
+          "detail": "编号、重复与冲突"
+        },
+        {
+          "title": "检查时间",
+          "detail": "排除未来时刻和旧包"
+        },
+        {
+          "title": "输出策略门",
+          "detail": "重启、保持或开放追球"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "预测晚到旧包",
+        "action": "手写到达顺序为 7、8、7 的输入，先写预计保留的编号。",
+        "expected": "保留编号 8 和本包发送时刻。"
+      },
+      {
+        "title": "修改同号包",
+        "action": "依次修改编号、指令或发送时刻，每次只改一处。",
+        "expected": "得到预期的冲突、过期或开放结果。"
+      },
+      {
+        "title": "验收并复跑",
+        "action": "实现 play_gate，下载本次运行记录，在新目录复跑公开用例。",
+        "expected": "记录独立运行结果及一处故障的解释。"
+      }
+    ],
+    "checklist": [
+      "能解释指令编号与时间分别负责什么",
+      "覆盖同号冲突、晚到旧包和边界",
+      "能判断重启流程与普通追球的范围"
+    ]
+  },
+  "ssl-ball-freshness": {
+    "summary": "相机、策略和裁判控制器各有输出。先读裁判状态，再核对视觉数据可用性。",
+    "diagram": {
+      "title": "从视觉观测与裁判状态得到接近请求",
+      "caption": "裁判允许比赛以后，控制器才使用球观测。旧观测超出课程时间阈值就进入停止状态。",
+      "layout": "decision",
+      "src": "/assets/lessons/ssl-ball-freshness.png",
+      "alt": "俯视视觉的数据和裁判控制器的状态进入策略，策略按条件输出接近球或停止。",
+      "nodes": [
+        {"title": "读裁判状态", "detail": "暂停时停止请求"},
+        {"title": "读共享视觉", "detail": "检查捕获时刻和球坐标"},
+        {"title": "核对年龄", "detail": "只接近有效、未过期的观测"}
+      ]
+    },
+    "steps": [
+      {"title":"确认组别","action":"对照中国赛规则中的设备尺寸和共享视觉说明。","expected":"认出 SSL 小型组与类人组是不同的组别。"},
+      {"title":"检查同一个时钟","action":"固定当前时间 400 ms，把采集时刻从 300 ms 变成 299 ms。","expected":"年龄增加 1 ms，策略由接近转为过期停止。"},
+      {"title":"尝试新输入","action":"编写包含失联和时间倒序检查的函数，再执行公开用例。","expected":"输出具体状态，正式验收保存在学习记录。"}
+    ],
+    "checklist": ["知道捕获时间和处理时间的区别", "先按裁判状态放行", "能测出过期边界和倒序时间"]
+  },
+  "safety": {
+    "summary": "从人形和六足的外观认机，再按主控型号选择启动介质与镜像。",
+    "diagram": {
+      "title": "上电前的安全闭环",
+      "caption": "供电风险来自电池、电源线、结构与人员站位。任何一项异常都应切断上电流程，并按实验室流程通知管理人员。",
+      "layout": "decision",
+      "kind": "battery",
+      "src": "/assets/lessons/safety.png",
+      "alt": "上电前的安全闭环。接收设备、目视检查、判断能否上电、正常才进入实操、异常停止并报告。",
+      "nodes": [
+        {
+          "title": "接收设备",
+          "detail": "核对机型和使用记录"
+        },
+        {
+          "title": "目视检查",
+          "detail": "电池、接头和外壳"
+        },
+        {
+          "title": "判断能否上电",
+          "detail": "按实验室清单确认"
+        },
+        {
+          "title": "正常才进入实操",
+          "detail": "确认急停和场地"
+        },
+        {
+          "title": "异常停止并报告",
+          "detail": "保持安全距离"
+        }
+      ],
+      "inline": true
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/hardware-intro-rosman.webp",
+        "title": "ROSMan 人形机器人",
+        "alt": "ROSMan 侧身，标出髋、膝和踝关节",
+        "caption": "看头部、髋关节及双腿，先在机身铭牌确认课堂机型。",
+        "source": "实验教学大赛 · ROSMan《3.1 双足步态分析》第 3 页",
+        "inline": true,
+        "layout": "robot"
+      },
+      {
+        "src": "/assets/lessons/hardware-intro-tonypi.webp",
+        "title": "TonyPi 硬件总览",
+        "alt": "TonyPi 全机及相机、主控、舵机和供电标注",
+        "caption": "对照标注寻找头部相机、机载主控、关节和供电。",
+        "source": "《第一关 授课PPT》第 2 页",
+        "inline": true,
+        "layout": "robot"
+      },
+      {
+        "src": "/assets/lessons/hardware-intro-spiderpi.webp",
+        "title": "SpiderPi 六足机器人",
+        "alt": "SpiderPi 深色六足机身、前方双圆孔传感器及各腿舵机",
+        "caption": "从机身两侧分别数出三条腿。",
+        "source": "本地 SpiderPi 教学视频《2.2.2 手机APP试玩演示》00:20",
+        "inline": true,
+        "layout": "robot"
+      },
+      {
+        "src": "/assets/lessons/hardware-intro-minipi.webp",
+        "title": "小派 Mini Pi+ 人形机器人",
+        "alt": "Mini Pi+ 全身关节示意，标有髋关节、膝关节和踝关节方向",
+        "caption": "机身内的课用计算模块为 Jetson Orin 方案，打开部署文档核对具体版本。",
+        "source": "高擎 Mini Pi+ 官方产品页",
+        "inline": true,
+        "layout": "robot"
+      },
+      {
+        "src": "/assets/lessons/hardware-intro-rospider.webp",
+        "title": "ROSpider 六足机器人",
+        "alt": "ROSpider 俯视图，左右各三条腿按数字标注",
+        "caption": "这张图用来辨认外形，主控版本以实物标签和工位记录为准。",
+        "source": "实验教学大赛 · ROSpider《2.1 基础运动控制》第 3 页",
+        "inline": true,
+        "layout": "robot"
+      },
+      {
+        "src": "/assets/lessons/hardware-intro-pi5.webp",
+        "title": "Raspberry Pi 5 主控板",
+        "alt": "Raspberry Pi 5 主控板",
+        "caption": "板上的处理器、内存与接口属于主控，启动介质另行安装。",
+        "source": "《第一关 授课PPT》第 2 页",
+        "inline": true
+      },
+      {
+        "src": "/assets/lessons/hardware-intro-microsd.webp",
+        "title": "microSD 卡与树莓派",
+        "alt": "microSD 卡与树莓派",
+        "caption": "系统卡是本课三种树莓派 5 机器人的启动介质。",
+        "source": "《第一关 授课PPT》第 3 页",
+        "inline": true
+      },
+      {
+        "src": "/assets/lessons/hardware-intro-jetson.webp",
+        "title": "Jetson Orin 控制板",
+        "alt": "ROSpider 的 Jetson Orin Nano 组合主控板，带风扇和扩展接口",
+        "caption": "将实际模块、载板与启动介质一同核对。",
+        "source": "本地《ROSpider 使用手册》第 5 页",
+        "inline": true
+      },
+      {
+        "src": "/assets/lessons/hardware-intro-servo.webp",
+        "title": "LX‑16A 总线舵机示意",
+        "alt": "LX‑16A 总线舵机示意",
+        "caption": "关注输出轴与线缆接口。机型的实际舵机型号由手册确认。",
+        "source": "《第一关 授课PPT》第 2 页",
+        "inline": true
+      },
+      {
+        "src": "/assets/lessons/hardware-intro-battery.webp",
+        "title": "电池实物与标签",
+        "alt": "电池实物与标签",
+        "caption": "示例电池标签为 11.1 V、6000 mAh。",
+        "source": "《第一关 授课PPT》第 2 页",
+        "inline": true
+      },
+      {
+        "src": "/assets/lessons/hardware-intro-host.webp",
+        "title": "TonyPi 上位机软件",
+        "alt": "TonyPi 上位机软件",
+        "caption": "从同一屏分别找到舵机、动作组和动作时长。",
+        "source": "《第一关 授课PPT》第 4 页",
+        "inline": true
+      },
+      {
+        "src": "/assets/lessons/hardware-intro-rufus.webp",
+        "title": "Rufus 4.6 中文界面",
+        "alt": "Rufus 中文界面中的设备、选择、开始按钮和底部状态条",
+        "caption": "① 设备选实际备用卡。② 选择本机型 .img。③ 开始后确认清空。④ 写入结束再弹出。",
+        "source": "本地第一关《镜像烧录》教程，裁取 Rufus 窗口",
+        "inline": true
+      }
+    ],
+    "steps": [
+      {
+        "title": "按主控选镜像",
+        "action": "根据本课配图辨认主控、启动介质和对应版本。",
+        "expected": "能为树莓派 5 和 Jetson Orin 方案选择各自流程。"
+      },
+      {
+        "title": "在 Rufus 截图上按顺序找按钮",
+        "action": "核对设备与镜像，指出开始和确认清空的位置，并说明安全弹出的时机。",
+        "expected": "能不插卡复述完整顺序并通过单选题。"
+      }
+    ],
+    "checklist": [
+      "先区分设备、主控板和镜像版本",
+      "识别电池异常和现场停机方式"
+    ],
+    "deliverable": "完成硬件识别、烧录顺序及电池安全单选。"
+  },
+  "linux": {
+    "summary": "先确认谁的终端、在哪个目录，再读文件、检查权限和整理日志。",
+    "diagram": {
+      "title": "相对路径从当前工作目录开始",
+      "caption": "从父目录用 lab-practice/result.txt 读到任务结果。从子目录用 ./result.txt 可读到同一结果。父目录的 ./result.txt 是另一个文件。",
+      "layout": "flow",
+      "kind": "relative-path",
+      "src": "/assets/lessons/linux.png",
+      "alt": "父目录有 result.txt，内容为 parent archive；其 lab-practice 子目录也有 result.txt，内容为 robot ready。从不同目录要用不同相对路径读取任务文件。",
+      "nodes": [
+        {
+          "title": "终端当前目录",
+          "detail": "明确路径的起点"
+        },
+        {
+          "title": "练习子目录",
+          "detail": "只在个人空间创建"
+        },
+        {
+          "title": "读取结果文件",
+          "detail": "核对文件名与内容"
+        },
+        {
+          "title": "检查权限提示",
+          "detail": "区分路径与权限问题"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "复查路径",
+        "action": "运行 bash scripts/setup_practice.sh。在 session 目录和 lab-practice 子目录分别执行 cat ./result.txt 并核对内容。",
+        "expected": "两处分别得到 parent archive 和 robot ready。"
+      },
+      {
+        "title": "制作报告",
+        "action": "用双引号保护路径。备份原件后从停车行生成计数，再运行课包的公开自测。",
+        "expected": "含空格路径与空匹配两组都能生成报告，检查时能读到 600 权限。"
+      }
+    ],
+    "checklist": [
+      "查看 pwd，确认实际读写的位置",
+      "核对停止行、计数和源文件内容"
+    ]
+  },
+  "ssh": {
+    "summary": "从本机 IPv4、机器人地址到远端个人工作区。",
+    "diagram": {
+      "title": "从本机访问远端工作区",
+      "caption": "终端和 Remote - SSH 可连接同一台课程机器人并查看同一目录。",
+      "layout": "flow",
+      "kind": "network",
+      "src": "/assets/lessons/ssh.png",
+      "alt": "从本机通过局域网找到机器人，再打开自己的远端目录。",
+      "nodes": [
+        {
+          "title": "查看局域网地址",
+          "detail": "确认本机和机器人 IP"
+        },
+        {
+          "title": "登录远端",
+          "detail": "使用课程分配的账号"
+        },
+        {
+          "title": "创建个人目录",
+          "detail": "在自己的路径内管理文件"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "终端登录与文件操作",
+        "action": "在模拟主机的个人目录写入、复制、改名、设权限并删除测试文件。",
+        "expected": "终端和远端文件树显示同一个个人目录和文件。"
+      }
+    ],
+    "checklist": [
+      "看清本机或远端的提示符",
+      "只修改自己的远端文件"
+    ],
+    "deliverable": ""
+  },
+  "vpn": {
+    "summary": "比较同一个课程页面在接入前、接入时和断开后的状态。",
+    "diagram": {
+      "title": "授权网络接入与结果核验",
+      "caption": "同一目标、同一浏览器与可重复的观察条件，让接入前后对照具备解释力。",
+      "layout": "compare",
+      "kind": "network",
+      "src": "/assets/lessons/vpn.png",
+      "alt": "授权网络接入与结果核验。接入前、课程授权接入、接入后、结果记录。",
+      "nodes": [
+        {
+          "title": "接入前",
+          "detail": "访问课程指定页面"
+        },
+        {
+          "title": "课程授权接入",
+          "detail": "用学校给定的配置"
+        },
+        {
+          "title": "接入后",
+          "detail": "重试同一页面"
+        },
+        {
+          "title": "结果记录",
+          "detail": "描述状态与时间"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "在模拟终端访问课程核验页。先观察接入前的结果。接入后重试并核对 HTTP 状态与正文标记。断开后再访问同一页。",
+        "expected": "记录三个阶段各自的客户端连接状态、页面是否可达和账号是否有权限。两个 HTTP 200 页面仍需按标题和标记区分。收到 403 时应向课程联系人核对资源权限。"
+      }
+    ],
+    "checklist": [
+      "三个阶段的观察使用同一个课程目标",
+      "记录不包含配置文件和接入凭据"
+    ],
+    "deliverable": "由站内终端生成的三阶段连接状态和课程页面输出"
+  },
+  "python": {
+    "summary": "用列表保持动作顺序，用循环计算每段变化，再判断末段是否请求停车。",
+    "diagram": {
+      "title": "从速度和时间计算位移",
+      "caption": "用速度乘时长得到逐段位移。净位移保留符号，总路程累计每段的绝对值。",
+      "layout": "flow",
+      "kind": "travel",
+      "src": "/assets/lessons/python.png",
+      "alt": "从速度和时间计算位移。速度 v、时长 t、位移 s、检查结果。",
+      "nodes": [
+        {
+          "title": "速度 v",
+          "detail": "单位 m/s，有方向"
+        },
+        {
+          "title": "时长 t",
+          "detail": "单位 s"
+        },
+        {
+          "title": "位移 s",
+          "detail": "计算 v × t"
+        },
+        {
+          "title": "检查结果",
+          "detail": "数值、单位和方向"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "先用网页预测",
+        "action": "加载「前进后退」，比较净位移与总路程。再添加 vx、wz 都为零的一段。",
+        "expected": "两段反向位移可相互抵消。总路程有值，添加末段零速后停车状态显示为是。"
+      },
+      {
+        "title": "本机验证你的函数",
+        "action": "运行课包的 scripts/check_plan.py，观察三组公开输入得到的四个字段。",
+        "expected": "覆盖普通计划、往返和空输入，并检验布尔值与数值类型。"
+      }
+    ],
+    "checklist": [
+      "前向速度用 m/s、角速度用 rad/s、时长用秒",
+      "函数返回四个字段，运动量保留计算精度"
+    ]
+  },
+  "python-function": {
+    "summary": "一个函数接收清晰的输入，返回一个可供程序继续计算的数值。",
+    "diagram": {
+      "title": "从公开自测到站内验收",
+      "caption": "同一份 travel.py 先在本机用公开输入验证，再上传到平台。网站单独检查返回值并保存结果。",
+      "layout": "flow",
+      "kind": "travel-check",
+      "src": "/assets/lessons/python-function.png",
+      "alt": "同一份 travel.py 依次经过编辑、公开用例自测、上传与站内独立验收。",
+      "nodes": [
+        {
+          "title": "测试入参",
+          "detail": "速度与持续时间"
+        },
+        {
+          "title": "函数调用",
+          "detail": "travel(speed, duration)"
+        },
+        {
+          "title": "数值返回",
+          "detail": "供判题程序读取"
+        },
+        {
+          "title": "上传文件",
+          "detail": "交回自测过的源码"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "手算并运行教师示例",
+        "action": "运行 lab.py python-function。手算每段位移、净位移和总路程。再加入一段让净位移为零。",
+        "expected": "第三段抵消净位移后，总路程仍为 0.12 m。"
+      },
+      {
+        "title": "查看自己函数的逐项自测",
+        "action": "保存 exercises/travel.py。用新版包中的 check_travel.py 测试该文件，故意比较固定返回 0 或过早舍入。旧包可手工调用这些输入。",
+        "expected": "报告指出非零和小数用例的区别。原样起步文件报告 0/5，完成后公开用例报告 5/5。"
+      },
+      {
+        "title": "验证并上传同一文件",
+        "action": "还原并保存实现，在「提交与验收」上传自测过的 .py 文件，也可粘贴同一份代码。",
+        "expected": "查看平台独立运行结果；失败时按反馈修订后补交。"
+      }
+    ],
+    "checklist": [
+      "按照函数签名提交",
+      "测试包含负速度和零时长"
+    ],
+    "deliverable": "包含 travel 的 Python 源码"
+  },
+  "git": {
+    "summary": "用两个差异命令区分同一文件的三份内容，再用提交号复查历史。",
+    "diagram": {
+      "title": "同一个 README 的三份内容",
+      "caption": "暂存后又编辑时，HEAD、暂存区和工作区可以同时不同。提交记录的是当时暂存的版本。",
+      "layout": "flow",
+      "kind": "git-snapshots",
+      "src": "/assets/lessons/git.png",
+      "alt": "HEAD 保存 20 Hz，暂存区保存 10 Hz，工作区为 5 Hz。git diff --cached 比较前两处，git diff 比较后两处。",
+      "nodes": [
+        {
+          "title": "提交基线",
+          "detail": "HEAD 保存 20 Hz"
+        },
+        {
+          "title": "暂存后再编辑",
+          "detail": "10 Hz 暂存，5 Hz 待暂存"
+        },
+        {
+          "title": "提交暂存版本",
+          "detail": "查看 HEAD 中的 10 Hz"
+        },
+        {
+          "title": "独立检出",
+          "detail": "用完整提交号复核 10 Hz"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "分别观察三份内容",
+        "action": "按讲义建立真实 Git 仓库。已有 20 Hz 提交时，暂存 10 Hz，再把同一文件改成 5 Hz。先预测，再对照 git diff --cached、git diff 和 git status --short。",
+        "expected": "两段差异分别是 20→10 和 10→5，README 的短状态是 MM。"
+      },
+      {
+        "title": "完成提交并验证",
+        "action": "用普通 git commit -m 保存暂存区，用 git show HEAD:README.md 检查内容，保留完整提交号。选择性暂存时核对未跟踪笔记没有被提交。",
+        "expected": "HEAD 为 10 Hz，工作区仍为 5 Hz。只修改并提交已选择的 README。"
+      },
+      {
+        "title": "检出确切提交",
+        "action": "把 5 Hz 另存为新提交。在第二个本地仓库检出先前记录的 10 Hz 提交号，确认文件与状态。独立练习改用 30、15、8 Hz，提交 15 Hz 后，用 git rev-parse HEAD 和 git show HEAD -- README.md 留下提交号与差异，再记录队友执行的 git checkout --detach 命令。",
+        "expected": "两个仓库可分别指向 5 Hz 和 10 Hz。独立练习的新目录应读到 15 Hz，状态为空。把提交号、提交差异和复跑命令放在同一份记录，然后完成站内情境题。"
+      }
+    ],
+    "checklist": [
+      "使用个人练习仓库和中性的参数示例",
+      "说明两个差异命令对应的快照并核对提交内容",
+      "记录完整提交号并在新仓库验证实际结果"
+    ],
+    "deliverable": "两段差异、一次选择性提交的完整提交号、该提交的差异、队友复跑命令与检出结果"
+  },
+  "docker": {
+    "summary": "用原始字节复查镜像内容，再看引擎如何创建及清理实际容器。",
+    "diagram": {
+      "title": "从标签追到镜像里的实际字节",
+      "caption": "镜像索引按平台指向清单，清单再指向配置与压缩层。配置中的 DiffID 对应解压后的层。",
+      "layout": "flow",
+      "kind": "oci-layout",
+      "src": "/assets/lessons/docker.png",
+      "alt": "按标签和平台读取 OCI 索引，核对清单、配置和压缩层摘要，再用解压后的层核对 DiffID。",
+      "nodes": [
+        {
+          "title": "选择标签与平台",
+          "detail": "同一标签可指不同内容"
+        },
+        {
+          "title": "核对镜像清单",
+          "detail": "读取长度与完整摘要"
+        },
+        {
+          "title": "核对层与配置",
+          "detail": "分别检查压缩层和 DiffID"
+        },
+        {
+          "title": "区分运行证据",
+          "detail": "容器由引擎另行创建"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "本机 · 比较真实归档",
+        "action": "在含 oci_lab.py 的课程包中运行 py -3 -B oci_lab.py compare。核对两份归档的标签、平台、文件文本和摘要链。",
+        "expected": "标签与平台相同，一字节内容变化使清单、配置、压缩层摘要和 DiffID 一起变化。"
+      },
+      {
+        "title": "本机 · 重建与辨认平台",
+        "action": "按讲义从短文本重建第一份归档，再只换一行文字。尝试按 Linux/arm64 检查课程 Linux/amd64 样例并阅读提示。",
+        "expected": "相同输入可复现相同 tar 摘要。指定错误平台时应停在只读检查。"
+      },
+      {
+        "title": "训练机 · 可选运行",
+        "action": "只有教师分配的引擎才运行获准的官方练习镜像。记录实际摘要、平台、一次运行的输出与退出码，再单独检查容器与镜像。",
+        "expected": "运行成功退出时，--rm 清理本次容器，镜像仍可读取。没有引擎可继续完成本机练习与情境题。"
+      }
+    ],
+    "checklist": [
+      "同一标签下核对完整的镜像摘要、平台和字节数",
+      "区分压缩层摘要、解压层 DiffID 和实际容器退出证据"
+    ],
+    "deliverable": "OCI 归档摘要对照与情境验收；训练机运行结果可另行记录"
+  },
+  "ros": {
+    "summary": "从同一个回环 Master 上发现发布端和订阅端，在接收端核对 Twist 的类型、单位和数值。",
+    "diagram": {
+      "title": "ROS 话题与 Twist 的传递",
+      "caption": "发布节点把消息放到约定话题，订阅节点按消息类型接收。不同项目对话题名和坐标系可能有各自约定。",
+      "layout": "flow",
+      "kind": "ros",
+      "src": "/assets/lessons/ros.png",
+      "alt": "ROS 话题与 Twist 的传递。发布节点、Twist 话题、订阅节点、离线核查。",
+      "nodes": [
+        {
+          "title": "发布节点",
+          "detail": "准备消息"
+        },
+        {
+          "title": "Twist 话题",
+          "detail": "约定线速度、角速度"
+        },
+        {
+          "title": "订阅节点",
+          "detail": "核对字段和单位"
+        },
+        {
+          "title": "离线核查",
+          "detail": "用监听观察结果"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "课堂复测",
+        "action": "按六步讲义在同一台 Noetic 训练机打开 A、B、C，记录 B 的接收和测速输出。",
+        "expected": "收到直行、右转与零速度，零速连续发布时测得接近 10 Hz。"
+      }
+    ],
+    "checklist": [
+      "三窗使用同一个回环地址和端口",
+      "课堂消息使用 /minipi_lab/cmd_vel"
+    ]
+  },
+  "vision-hsv": {
+    "summary": "先检查哪些像素进入掩膜，再判断质心和候选是否能代表任务目标。",
+    "diagram": {
+      "title": "同一帧，三种红色掩膜",
+      "caption": "两个色相窗时有 8621 像素。只留低窗结果为空。恢复两个窗并放低 S 门槛后选中 59823 像素，背景进入掩膜，质心也发生偏移。",
+      "layout": "flow",
+      "kind": "hsv-evidence",
+      "src": "/assets/lessons/vision-hsv.png",
+      "alt": "同一截图三个对照。两个窗保留 8621 像素，只留低窗得空掩膜，降低饱和度门槛后有 59823 像素且质心进入背景。",
+      "nodes": [
+        {
+          "title": "读取彩色图",
+          "detail": "定位原图参考系"
+        },
+        {
+          "title": "转换 HSV",
+          "detail": "分别设置色调范围"
+        },
+        {
+          "title": "合并红色掩膜",
+          "detail": "固定其他条件做对照"
+        },
+        {
+          "title": "核对质心与候选",
+          "detail": "空掩膜保留 null"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "title": "同一帧的原图、掩膜、候选与中心",
+        "src": "/assets/lessons/source-hsv-ball-mask-boxes.png",
+        "alt": "四格图。左上是半圆色相不同的红球、小红点和白线。右上二值掩膜保留球和小红点。左下两个外接框。右下只留下球的轮廓与十字中心。",
+        "caption": "从左上到右下依次看原图、二值掩膜、原始候选外接框、叠加图。左上坐标为 (0,0)，x 向右，y 向下。原图 (90,96) 的 BGR 是 (25,53,235)，转成 OpenCV 8 位 HSV 后为 (4,228,235)。双窗掩膜先保留了红球和小红点，3×3 开运算去掉小干扰，十字标出筛选后球轮廓的中心 (96,96)。站内验收则以题面 RGB 像素的行优先顺序读取，求所有入选像素坐标的平均值。",
+        "source": "perception 1.0.6 合成参考图加入 2×2 干扰红点，OpenCV 4.11。H 窗 [0,10] 和 [170,179]，S≥110、V≥70。"
+      },
+      {
+        "src": "/assets/lessons/source-task-mask.png",
+        "alt": "颜色标定工具的二值掩膜与摄像画面并列",
+        "caption": "标定软件同时显示掩膜和原图。资料使用 Lab 色彩空间，可用来对照颜色二值化的观察方法。",
+        "source": "本地资料 · 人工智能大赛《具身智能任务赛实现引导手册》"
+      },
+      {
+        "src": "/assets/lessons/source-hsv-camera-comparison.png",
+        "alt": "同一红柱摄像截图从左到右是两个色相窗、空的单低窗、以及误选大片背景的低饱和度门槛。",
+        "caption": "左侧是基线，中间只关闭高色相窗，右侧恢复双窗并把 S 下限改为 30。橙色为选中区域，粉色十字为栅格质心。",
+        "source": "本地具身任务手册的 Lab 摄像面板裁片，由课内 OpenCV 工程实算。截图用于像素对照。"
+      },
+      {
+        "src": "/assets/lessons/source-hsv-arena-overlay.png",
+        "alt": "场地照片中完整红柱的侧面被颜色掩膜选中，蓝柱具有明显不同的色相。",
+        "caption": "完整红柱的颜色掩膜有 16702 个像素，仍没有通过旧球形候选规则。检查形状需要颜色之外的线索。",
+        "source": "同一手册的场地照片；裁片与叠加图的 SHA 见源码包。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "从合成红球认识两段色相",
+        "action": "先预测只保留低 H 窗会漏哪一面，再验证并核对六张像素卡。只提高 V 下限至 100%，观察掩膜及质心。恢复初始阈值后，可单独改变 H 或 S 查看选中区域。",
+        "expected": "红球样例与站内公开数据继续使用原坐标和量化约定。"
+      },
+      {
+        "title": "在真实截图上逐次只改一个条件",
+        "action": "用带裁片的源码包运行 hsv_photo.py --out-dir hsv-review。按左、中、右对照双窗、单低窗与双窗加较低的 S 门槛。",
+        "expected": "掩膜为 8621、0、59823 像素。最后一项质心移向误纳入的背景。"
+      },
+      {
+        "title": "核对形状，再完成站内数据验收",
+        "action": "查看完整红柱照片，区分颜色区域、栅格质心和球形候选。用 --camera-min-s 80 独立测试，再由 lab.py 对题面 RGB 小图分别计算答案。",
+        "expected": "能解释为什么有掩膜仍可能没有球形候选。提交的 JSON 按题面案例 ID 确认选中像素和坐标。"
+      }
+    ],
+    "checklist": [
+      "交付中说明坐标原点",
+      "保存调整前、空掩膜和背景误检三种证据"
+    ],
+    "deliverable": "完成公开 RGB 案例 JSON，并能解释截图中的空掩膜、误检和质心偏移。"
+  },
+  "vision-line": {
+    "summary": "真实照片保持不变，只扩大纵向选区。比较支撑点、残差和是否可以给出方向。",
+    "diagram": {
+      "title": "同一张照片扩大选区，支撑更多也可能拒绝",
+      "caption": "局部的 39 行支持约 82.053°。扩大后有 82 行，残差升至 17.062 px，方向留空。两次沿用同一图像、阈值与横向边界。",
+      "layout": "flow",
+      "kind": "photo-line-roi",
+      "src": "/assets/lessons/vision-line.png",
+      "alt": "同一场地照片的两种纵向选区。左侧窄选区得到 39 行、82.053 度和 1.484 像素残差，右侧宽选区有 82 行，残差 17.062 像素，方向留空。",
+      "nodes": [
+        {
+          "title": "划定图像区域",
+          "detail": "固定图像和横向边界"
+        },
+        {
+          "title": "生成白线掩膜",
+          "detail": "分离低饱和亮色像素"
+        },
+        {
+          "title": "拟合方向向量",
+          "detail": "统一方向与经过点"
+        },
+        {
+          "title": "检查拟合质量",
+          "detail": "一起看支撑行和残差"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-line-photo-crop.png",
+        "alt": "历史场地照片裁片，灰色地垫上有弯曲白色虚线和蓝色横梁。",
+        "caption": "历史场地照片的固定裁片。保留可复算的缩放和坐标，拍摄机位、曝光与物理尺度未留档。",
+        "source": "实验中心本地睿抗视频图片素材，原始 JPEG 摘要及处理参数见白线源码包的 photo-provenance.json"
+      },
+      {
+        "src": "/assets/lessons/source-line-photo-comparison.png",
+        "alt": "左：绿点和紫色拟合线集中在小选区。右：扩大后的橙色窗口包含弯曲白线、多个绿色中心点，未画紫线。",
+        "caption": "橙色框为选区，绿点是扫描行中心，紫色只标有效拟合方向。左侧保留方向。右侧只增加了纵向范围，方向因高残差留空。",
+        "source": "用课程 line_photo.py 和固定裁片实算的 OpenCV 4.11 叠加图"
+      }
+    ],
+    "steps": [
+      {
+        "title": "先会读方向向量",
+        "action": "运行 lab.py vision-line。用同 x 坐标的三个点解释为什么不必计算无限斜率。",
+        "expected": "数学基线得到 90°，方向由一个向量和经过点表示。"
+      },
+      {
+        "title": "复现真实照片的两种拟合",
+        "action": "在带照片的源码包内，使用锁定视觉依赖运行 line_photo.py --out-dir venue-review。固定横向范围并对照两个纵向窗口的掩膜与叠加图。",
+        "expected": "局部 39 行、82.053°、1.484 px；扩大后 82 行、17.062 px，并保留空方向。"
+      },
+      {
+        "title": "只改窗口并解释质量差异",
+        "action": "复制一份练习设置，只改局部矩形的 y 和高度。保留阈值、原图和所有产物，比较行中心、残差和角度后完成站内情境验收。旧包可用合成图练习同样的对照方法。",
+        "expected": "能指出哪些白色区域改变了拟合。解释照片像素方向与实际设备方向还需要的标定信息。"
+      },
+      {
+        "title": "在网页分辨选区与阈值问题",
+        "action": "选两条等亮白线，只把右边界收到 x=55。恢复初始参数，再选单条偏暗白线，只把亮度下限从 180 降到 150。最后把下边界滑到 y=10。",
+        "expected": "第一份图靠选区排除右边白线，第二份图靠阈值恢复左线。y=10 时没有入选点，应记录方向缺失。网页教学算法需要至少 5 个支撑行，横向残差均方根不得超过 5 px。课包 perception 1.0.5 的合成图使用 OpenCV 拟合，要求至少 12 行、纵向跨距至少 20 px、点到直线残差不超过 4 px。实拍裁片使用课包 line_photo.py 及其独立配置。"
+      }
+    ],
+    "checklist": [
+      "注明方向向量的分量和坐标系",
+      "对照掩膜、支撑行、残差和方向是否留空"
+    ],
+    "deliverable": "保存两组选区的掩膜和拟合结果，完成方向表示、遮挡和单因素对照三题。"
+  },
+  "vision-yolo": {
+    "summary": "先看模型输出的候选框和分数，再分别理解置信度过滤与重叠抑制。",
+    "diagram": {
+      "title": "检测框、分数和结果筛选",
+      "caption": "调高置信度阈值会去掉较弱候选框。框的重叠另由抑制条件处理。对照时只改一个条件。",
+      "layout": "flow",
+      "kind": "yolo",
+      "src": "/assets/lessons/vision-yolo.png",
+      "alt": "检测框、分数和结果筛选。输入图片、生成候选框、按分数筛选、按重叠处理。",
+      "nodes": [
+        {
+          "title": "输入图片",
+          "detail": "固定同一份图像"
+        },
+        {
+          "title": "生成候选框",
+          "detail": "类别与置信度"
+        },
+        {
+          "title": "按分数筛选",
+          "detail": "清除低分候选"
+        },
+        {
+          "title": "按重叠处理",
+          "detail": "核对剩余结果"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-yolo-two-markers-input.png",
+        "alt": "合成教学样图，含红锥与蓝色方标，原图为 120×96 像素",
+        "caption": "CPU 推理输入 two-markers.png。原图与权重保持固定。",
+        "source": "perception 1.0.2 · fixtures/demo/frames/two-markers.png"
+      },
+      {
+        "src": "/assets/lessons/source-yolo-two-markers-overlay.png",
+        "alt": "CPU 推理后红锥和蓝方标各有一个检测框",
+        "caption": "同一图像的 CPU 推理结果。置信度下限 0.60 取得 4 个候选，使用同类 IoU 阈值 0.45 后保留 2 个框。",
+        "source": "perception 1.0.2 · infer.py 与 synthetic-grid.npz"
+      },
+      {
+        "src": "/assets/lessons/source-yolo-two-markers-color.png",
+        "alt": "同一张样图的色相掩膜，红锥区域 210 个像素，蓝色方标区域 361 个像素",
+        "caption": "同一输入的 OpenCV HSV 阈值结果。红色保留 210 像素，蓝色保留 361 像素。掩膜按颜色逐像素筛选，模型输出的是带类别和置信度的框。若把红锥换成同样大小的红色方标，单看红色掩膜还能确认它是锥体吗？",
+        "source": "perception 1.0.2 · two-markers.png，OpenCV 4.11，8 位 H 红 [0,10]∪[170,179]、H 蓝 [98,135]，S≥110、V≥70"
+      },
+      {
+        "src": "/assets/lessons/source-task-arena.png",
+        "alt": "六足机器人位于红蓝色柱前方，场地标有白色边界",
+        "caption": "具身任务布置。用同一视角记录机器人、颜色参照物和起始位置。",
+        "source": "本地资料 · 人工智能大赛《具身智能任务赛实现引导手册》"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "在 perception 1.0.2 解压目录用 PowerShell 安装 requirements-yolo.lock 的依赖，运行 py -3 -B infer.py fixtures/demo/frames/two-markers.png --out-dir first-output。再加 --confidence 0.99，将输出目录改为 high-score-output。Linux 用 python3 替代 py -3。",
+        "expected": "默认设置保留红锥和蓝方标共 2 框。0.99 阈值使两个框都未达置信度下限。查看 report.json 和 annotated.png 核对权重摘要、输入及结果。"
+      }
+    ],
+    "checklist": [
+      "记录模型与实际输入图片",
+      "将低分过滤与重叠抑制分开解释"
+    ],
+    "deliverable": "给定分数下保留框数的 JSON"
+  },
+  "ai-tools": {
+    "summary": "用可以复现的证据向 AI 描述问题，再用同一输入验明改动结果。",
+    "diagram": {
+      "title": "验证 AI 给出的代码改动",
+      "caption": "现象、假设、单点修改、对照结果构成排错循环。把验证责任保留在提交人。",
+      "layout": "loop",
+      "kind": "experiment",
+      "src": "/assets/lessons/ai-tools.png",
+      "alt": "验证 AI 给出的代码改动。陈述问题、提出假设、实施小改动、重复同一用例。",
+      "nodes": [
+        {
+          "title": "陈述问题",
+          "detail": "输入、预期和实际输出"
+        },
+        {
+          "title": "提出假设",
+          "detail": "解释可能出错的位置"
+        },
+        {
+          "title": "实施小改动",
+          "detail": "一次只改一个变量"
+        },
+        {
+          "title": "重复同一用例",
+          "detail": "记录前后可见差异"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "选一处课程示例错误，整理能复现的最小输入。根据建议只修一个点，然后用原输入复查。",
+        "expected": "结果能和修改前直接对照，可以回答改动是否真的解决问题。"
+      }
+    ],
+    "checklist": [
+      "清理提示词和日志中的认证信息",
+      "说明如何验证 AI 解释及其代码"
+    ],
+    "deliverable": "最小复现、修改点和对照结果"
+  },
+  "project-repro": {
+    "summary": "从真实的 GitHub 固定提交运行最小示例，把唯一改动、原始输出和版本信息交给队友复跑。",
+    "diagram": {
+      "title": "从固定小派示例到独立复跑",
+      "caption": "先核对完整提交与入口摘要。只把时长从 0.8 秒改为 1.0 秒，比较原始输出，再由队友独立检出验证。",
+      "layout": "flow",
+      "kind": "reproduction",
+      "src": "/assets/lessons/project-repro.png",
+      "alt": "小派桌面项目的四步复现。固定提交和入口，运行 0.8 秒基线，只把时长改成 1.0 秒，队友重检出比较原始输出。",
+      "nodes": [
+        {
+          "title": "固定提交与入口",
+          "detail": "记录完整 commit 和文件摘要"
+        },
+        {
+          "title": "运行基线",
+          "detail": "0.8 秒，前向 0.040 m"
+        },
+        {
+          "title": "改变一个参数",
+          "detail": "1.0 秒，前向 0.050 m"
+        },
+        {
+          "title": "队友独立复跑",
+          "detail": "重新检出并逐行核对"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "检出固定版本",
+        "action": "在自己的课件目录逐行运行。\n\ngit init minipi-guide\n\ngit -C minipi-guide config core.autocrlf false\n\ngit -C minipi-guide remote add origin https://github.com/ghbagt/minipi-guide.git\n\ngit -C minipi-guide fetch --no-tags --depth 1 origin 2dc469a5f22b55d5a193621ebd8ef74b6e64c1b8\n\ngit -C minipi-guide checkout --detach FETCH_HEAD\n\n在「原理与资料」查看已锁定入口源码。",
+        "expected": "git -C minipi-guide rev-parse HEAD 打印同一完整提交。"
+      },
+      {
+        "title": "跑通基线并只改时长",
+        "action": "Windows 运行 py -3 -I -S -B minipi-guide/examples/basics/motion_values.py --turn left --seconds 0.8，macOS 或 Linux 将 py -3 换成 python3。第二次只将 --seconds 的值换为 1.0。保存两次命令和原始输出。",
+        "expected": "前向位移为 0.040 m 和 0.050 m，左转角度为 0.120 rad 和 0.150 rad，停止行均为零。"
+      },
+      {
+        "title": "队友独立复跑",
+        "action": "交付实际 Git 提交、Python 与 Git 版本、两次命令和原始输出。让队友在新目录检出后按原命令执行，再按本关网页要求整理结果。",
+        "expected": "队友核对同一提交、入口、输入和三行结果。能说清桌面计算与真实机身运动需要分别记录。"
+      }
+    ],
+    "checklist": [
+      "记录仓库版本和依赖来源",
+      "记录基线，再记录一次变化"
+    ],
+    "deliverable": "站内终端生成的版本、两次运行、独立复跑及对照记录"
+  },
+  "device-motion": {
+    "summary": "先判断机械结构如何执行动作，再判断动作命令如何产生。",
+    "diagram": {
+      "title": "硬件驱动与软件方式两条轴",
+      "caption": "同一台机器人可以支持多种控制方式。轴一看执行器，轴二看动作来源，避免把舵机、示教和自主任务混为同一个分类。",
+      "layout": "compare",
+      "kind": "robot",
+      "src": "/assets/lessons/device-motion.png",
+      "alt": "硬件驱动与软件方式两条轴。硬件驱动、示教控制、协作控制、自主策略。",
+      "nodes": [
+        {
+          "title": "硬件驱动",
+          "detail": "舵机或其他电机驱动"
+        },
+        {
+          "title": "示教控制",
+          "detail": "记录并回放动作姿态"
+        },
+        {
+          "title": "协作控制",
+          "detail": "由人或外部系统协调"
+        },
+        {
+          "title": "自主策略",
+          "detail": "由感知与规则决定动作"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-tonypi.jpg",
+        "alt": "TonyPi Pro 正面结构图，关节位置以虚线引出",
+        "caption": "TonyPi Pro 开发套件的关节和相机布局。调试动作时先对照实机版本和关节定义。",
+        "source": "本地资料 · 实验教学大赛 · TonyPi Pro 开发套件（2025 版）源码资源"
+      },
+      {
+        "src": "/assets/lessons/source-rosman-joints.png",
+        "alt": "双足人形机器人侧视图，标注髋、膝、踝三个关节",
+        "caption": "ROSMan 双足步态的关键关节。动作回放前核对髋、膝、踝及结束时的支撑状态。",
+        "source": "本地资料 · 实验教学大赛 · ROSMan《3.1 双足步态分析》第 3 页"
+      },
+      {
+        "src": "/assets/lessons/source-rospider-legs.png",
+        "alt": "ROSpider 俯视，六条腿按 1 至 6 编号",
+        "caption": "ROSpider 腿部编号。按对应机型资料和观察视角识别交替支撑的腿组。",
+        "source": "本地资料 · 实验教学大赛 · ROSpider《2.1 基础运动控制》第 3 页"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "按本实验室提供的名牌和机型资料确认执行器，再选择一种软件方式记录命令如何传到关节。",
+        "expected": "能够用各自证据解释硬件类型与软件控制类型。"
+      }
+    ],
+    "checklist": [
+      "列出手册、界面或实机上的判定证据",
+      "只在指定型号和安全区域执行低幅动作"
+    ],
+    "deliverable": "机型辨认、控制方式与单动作测试记录"
+  },
+  "image-setup": {
+    "summary": "用实际字节验证镜像，按主控区分 microSD 和 NVMe。写入和首次冷启动由工位老师安排。",
+    "diagram": {
+      "title": "镜像写入前后的核对点",
+      "caption": "文件摘要、物理主控与介质、实机启机是三个独立的核对点。写入会覆盖目标介质。",
+      "layout": "flow",
+      "kind": "media-check",
+      "src": "/assets/lessons/image-setup.png",
+      "alt": "镜像写入前后核对。验证镜像摘要、比对主控与目标介质、现场校验写入并观察首次冷启动。",
+      "nodes": [
+        {
+          "title": "核对镜像文件",
+          "detail": "记录版本、字节数和摘要"
+        },
+        {
+          "title": "确认主控与介质",
+          "detail": "匹配分支和备件标签"
+        },
+        {
+          "title": "监督写入与验写",
+          "detail": "保留原件，核对工具结果"
+        },
+        {
+          "title": "首次冷启动",
+          "detail": "记录实际系统与 ROS"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "本机 · 比较同尺寸文件",
+        "action": "用完整源码的只读预检样例查看实际 SHA-256。保持批准参考和观察不变，只换成同尺寸的修改文件。Windows 也可分别用 Get-FileHash 对两个普通文件计算摘要。",
+        "expected": "字节数完全相同，两个实际摘要不同。预检报告只在 SHA-256 项标出不一致。"
+      },
+      {
+        "title": "本机 · 练习目标识别",
+        "action": "分别判断两台 ROSpider 启动介质。厂商的 Raspberry Pi 5 说明对应 microSD，Jetson Orin Nano 说明对应 M.2 NVMe SSD。比较批准标签、实际目标标签与保留原件。",
+        "expected": "说清介质分支和标签如何共同确定目标。发现控制板、标签或系统盘标记不一致时停止。"
+      },
+      {
+        "title": "现场 · 监督写入和冷启动",
+        "action": "指导员核对角色、机型、主控、批准镜像、空白备件和原件回退。完成实际写入和工具验写后，在安全状态下冷启动。",
+        "expected": "留下工具验证结果、实机启动状态、实测系统与 ROS 读数。异常保留记录并按工位要求回退。"
+      }
+    ],
+    "checklist": [
+      "用独立的可信参考核对文件实际 SHA-256",
+      "主控分支、介质类型和台账标签分别核对",
+      "原始介质单独保留，实际冷启动另立记录"
+    ],
+    "deliverable": "同尺寸文件的摘要差异、主控与介质判断、首次冷启动记录要求"
+  },
+  "rosman-actions": {
+    "summary": "把待执行帧、控制模式与结束姿态预先核对，再执行短动作。",
+    "diagram": {
+      "title": "动作组播放与安全复位",
+      "caption": "步态控制和动作组模式会产生不同的控制请求。切换前应由助教确认当前状态和机型对应的停止方式。",
+      "layout": "flow",
+      "kind": "robot",
+      "src": "/assets/lessons/rosman-actions.png",
+      "alt": "动作组播放与安全复位。准备动作组、确认控制模式、低幅动作检查、恢复初姿。",
+      "nodes": [
+        {
+          "title": "准备动作组",
+          "detail": "预览起始和结束帧"
+        },
+        {
+          "title": "确认控制模式",
+          "detail": "核对当前步态状态"
+        },
+        {
+          "title": "低幅动作检查",
+          "detail": "观察实机姿态"
+        },
+        {
+          "title": "恢复初姿",
+          "detail": "确认动作已完成或停止"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-rosman-joints.png",
+        "alt": "双足人形机器人侧视图，标注髋、膝、踝三个关节",
+        "caption": "ROSMan 双足步态的关键关节。动作回放前核对髋、膝、踝及结束时的支撑状态。",
+        "source": "本地资料 · 实验教学大赛 · ROSMan《3.1 双足步态分析》第 3 页"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "选择资料中的已批准短动作，预览各帧并让助教核对结束姿态。具备停止条件后再运行。",
+        "expected": "能够指出发生越界时应回到哪个预检环节。"
+      }
+    ],
+    "checklist": [
+      "在机型范围内核对动作前后姿态",
+      "检查停止和恢复是否实际完成"
+    ],
+    "deliverable": "一次预览、执行与恢复初姿的记录"
+  },
+  "tonypi-actions": {
+    "summary": "把动作组的复位过程与颜色调试分开检查。",
+    "diagram": {
+      "title": "动作回放与亮度对照",
+      "caption": "在视觉对照中只改照明一个条件，保持目标、视角、动作和检测配置不变。分别记录恢复初姿与检测结果。",
+      "layout": "compare",
+      "kind": "robot",
+      "src": "/assets/lessons/tonypi-actions.png",
+      "alt": "动作回放与亮度对照。动作组基线、固定测试目标、只改光照、比较检测结果。",
+      "nodes": [
+        {
+          "title": "动作组基线",
+          "detail": "固定动作与开始姿态"
+        },
+        {
+          "title": "固定测试目标",
+          "detail": "目标位置和视角一致"
+        },
+        {
+          "title": "只改光照",
+          "detail": "用两种亮度对照"
+        },
+        {
+          "title": "比较检测结果",
+          "detail": "查看阈值与误差"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-tonypi.jpg",
+        "alt": "TonyPi Pro 正面结构图，关节位置以虚线引出",
+        "caption": "TonyPi Pro 开发套件的关节和相机布局。调试动作时先对照实机版本和关节定义。",
+        "source": "本地资料 · 实验教学大赛 · TonyPi Pro 开发套件（2025 版）源码资源"
+      },
+      {
+        "src": "/assets/lessons/source-task-mask.png",
+        "alt": "颜色标定工具的二值掩膜与摄像画面并列",
+        "caption": "标定软件同时显示掩膜和原图。资料使用 Lab 色彩空间，可用来对照颜色二值化的观察方法。",
+        "source": "本地资料 · 人工智能大赛《具身智能任务赛实现引导手册》"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "先用固定动作组验证恢复初姿，再在固定相机视角下改变光照并做两次检测。",
+        "expected": "能说明漏检变化是否与亮度对应，以及还有哪些环境变量需要控制。"
+      }
+    ],
+    "checklist": [
+      "记录动作结束姿态",
+      "保留相同目标和视角下的检测证据"
+    ],
+    "deliverable": "动作组回放和两次照明对照"
+  },
+  "sixleg-walk": {
+    "summary": "三只脚能围出支撑区域。先用离线坐标判断投影在哪一侧，再到工位观察真实触地与停止。",
+    "diagram": {
+      "title": "六足接触点与支撑多边形",
+      "caption": "实心点是触地点，空圈是摆动脚，十字是质心投影。三脚可围住投影，也可能全在投影一侧。临边样例离边 2 mm，落在课堂的 ±4 mm 观察带内。场地、载荷与运动条件须现场核对。",
+      "layout": "flow",
+      "kind": "support-polygon",
+      "src": "/assets/lessons/sixleg-walk.png",
+      "alt": "足端的平面俯视示意。三幅图同尺度，投影点分别位于跨两侧三角形内、同侧三角形外及三角形左边的观察带内。",
+      "nodes": [
+        {
+          "title": "标出触地点",
+          "detail": "摆动和遮挡分开记录"
+        },
+        {
+          "title": "连成支撑多边形",
+          "detail": "保留最外侧触地点"
+        },
+        {
+          "title": "比较投影位置",
+          "detail": "量取到最近边的距离"
+        },
+        {
+          "title": "保留观察误差",
+          "detail": "临边与遮挡继续核对"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-rospider-legs.png",
+        "alt": "ROSpider 俯视，六条腿按 1 至 6 编号",
+        "caption": "按这张 ROSpider 原图看，左列自上而下为 4、5、6，右列为 3、2、1。厂商手册 2.2.1 的支撑节拍是 2、4、6 → 六足 → 1、3、5 → 六足。课程字母只代表实验俯视图位置。",
+        "source": "本地资料 · 实验教学大赛 · ROSpider《2.1 基础运动控制》第 3 页"
+      },
+      {
+        "src": "/assets/lessons/source-task-arena.png",
+        "alt": "六足机器人位于红蓝色柱前方，场地标有白色边界",
+        "caption": "具身任务布置。用同一视角记录机器人、颜色参照物和起始位置。",
+        "source": "本地资料 · 人工智能大赛《具身智能任务赛实现引导手册》"
+      }
+    ],
+    "steps": [
+      {
+        "title": "运行两种桌面检查",
+        "action": "解压后先运行 lab.py。若源码包中有 support_geometry.py，再运行它并找出两组三角支撑和两次六足过渡。旧版可先沿用步态检查，结合本页图理解几何原理。",
+        "expected": "步态检查仍报告越界步号 2。几何报告中三角相位约 +25.63 mm、六足过渡 +52 mm。"
+      },
+      {
+        "title": "改变支撑与可见性",
+        "action": "在含支撑几何样例的源码包中分别加载同侧、临边、遮挡样例。先在纸上判断正负，再看程序分类。对照接地点、投影和最近边解释差别。",
+        "expected": "同侧样例为 −45 mm。临边样例的 +2、0、−2 mm 均在课堂观察带。遮挡帧保留未知距离。"
+      },
+      {
+        "title": "在工位采集接触与停车原始记录",
+        "action": "核对资产、控制分支和停止入口。由指导人员执行批准的短程动作。记录真实足端编号、机身方向、视频时间、落足与停车，填写独立观察表。",
+        "expected": "录像与表格可按时间对应。记录实际看见的接触，标明遮挡与尺度未知，并可复核开始、结束和停止结果。"
+      }
+    ],
+    "checklist": [
+      "在厂商原图和当前资产上分别确认腿号与观察方向",
+      "区分同侧、临边、遮挡和正常桌面样例",
+      "在现场记录真实触地、停止与复位"
+    ],
+    "deliverable": "离线样例对照与现有情境验收。现场另留足端接触和停车记录。"
+  },
+  "minipi-motion": {
+    "summary": "先看收到的消息，再到现场观察动作是否和坐标方向一致。",
+    "diagram": {
+      "title": "从监听验证到实机停车",
+      "caption": "前向线速度与偏航角速度是不同字段。发停止命令后需要现场确认运动确已结束。",
+      "layout": "flow",
+      "kind": "ros",
+      "src": "/assets/lessons/minipi-motion.png",
+      "alt": "从监听验证到实机停车。本地消息、核对监听值、助教确认场地、发送停止。",
+      "nodes": [
+        {
+          "title": "本地消息",
+          "detail": "固定坐标与话题"
+        },
+        {
+          "title": "核对监听值",
+          "detail": "确认速度字段和符号"
+        },
+        {
+          "title": "助教确认场地",
+          "detail": "低速执行一次短动作"
+        },
+        {
+          "title": "发送停止",
+          "detail": "观察设备静止"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "先向练习话题发送低幅值消息和停止消息，核对监听输出后由助教安排实机演示。",
+        "expected": "能清楚区分“终端收到全零消息”和“机身实际停止”两条证据。"
+      }
+    ],
+    "checklist": [
+      "核对速度字段与坐标定义",
+      "现场观察明确停止时刻"
+    ],
+    "deliverable": "用于停车的 JSON 控制量与现场观察记录"
+  },
+  "minipi-rl": {
+    "summary": "比较三份实际仿真日志，在自己的时间窗复算位移与姿态。已有依赖时可独立重跑。",
+    "diagram": {
+      "title": "强化学习仿真的闭环复现",
+      "caption": "策略根据观测产生动作，仿真更新模型状态并返回新观测。步骤和观测量可复核时才具备可迁移的依据。",
+      "layout": "loop",
+      "kind": "sim",
+      "src": "/assets/lessons/minipi-rl.png",
+      "alt": "强化学习仿真的闭环复现。仿真初始条件、观测进入策略、策略输出动作、记录两项指标。",
+      "nodes": [
+        {
+          "title": "仿真初始条件",
+          "detail": "记录机型、版本和场景"
+        },
+        {
+          "title": "观测进入策略",
+          "detail": "关注位姿等状态量"
+        },
+        {
+          "title": "策略输出动作",
+          "detail": "在物理仿真中作用"
+        },
+        {
+          "title": "记录两项指标",
+          "detail": "分析终止或表现变化"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "title": "Mini Pi+ AMP 策略的三组仿真记录",
+        "src": "/assets/lessons/source-minipi-amp-three-speeds.png",
+        "alt": "0、0.25 和 0.5 m/s 速度指令的五秒仿真。上图为 X 向位置，单位米。下图为机身倾角，单位度。",
+        "caption": "三个速度指令分别产生 0.0014、1.1126、2.4138 m 的净位移和 1.07°、8.73°、11.39° 的峰值倾角。两组行走在起步时出现较大倾角。",
+        "source": "课程工程 deployment 1.0.4 的 amp-hold.json、amp-middle.json、amp-forward.json。Windows CPU、MuJoCo 3.3.2，厂商 Mini-Pi-Plus_AMP 固定提交 6a71f08。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "归档复算 · 先看全程",
+        "action": "在完整源码下载含有 analyze_amp.py 的课程版。解压后运行 py -3 -B analyze_amp.py。对照三组的 X 向净位移、机身倾角与帧数。",
+        "expected": "scope 是 archived_simulation_analysis。全程为 0–5 秒，每组 250 个控制周期，三组指令和原件摘要可核对。"
+      },
+      {
+        "title": "归档复算 · 自选时间窗",
+        "action": "先用 --start-s 1 --end-s 4 练习，再在 0–5 秒内自选与 0.02 秒对齐的起止时刻。保持三组窗口相同，解释才便于对照。记录命令与两项指标。",
+        "expected": "示例窗口有 150 个控制周期。自选窗口的结论能与全程核对，指出起步是否改变速度或最大倾角。"
+      },
+      {
+        "title": "独立重跑 · 可选验收路径",
+        "action": "按讲义核对固定厂商资产并安装锁定的 CPU 仿真依赖。只改速度指令，保存两组自己的原始 JSON 和对照摘要。",
+        "expected": "报告注明你的运行环境和控制周期，记录至少两项对照指标并说明差别。两种验收路径任选一项提交。"
+      }
+    ],
+    "checklist": [
+      "注明归档复算或独立重跑、厂商版本和实际参数",
+      "用真实仿真帧支持至少两项带单位的指标",
+      "说明窗口或速度指令为何影响结果"
+    ],
+    "deliverable": "验收码、所选路径、官方提交、复算或仿真命令、带单位的两项指标与可复查输出"
+  },
+  "raicom-scene": {
+    "summary": "先写出检测、动作和等待上限，再安排失败后如何回到安全状态。",
+    "diagram": {
+      "title": "场景任务的状态迁移",
+      "caption": "每个动作只在满足当前条件时触发。持续丢失或达到时间上限时，通过明确分支返回安全状态。",
+      "layout": "decision",
+      "kind": "course",
+      "src": "/assets/lessons/raicom-scene.png",
+      "alt": "场景任务的状态迁移。等待目标、检查场景条件、动作执行、成功确认、超时回退。",
+      "nodes": [
+        {
+          "title": "等待目标",
+          "detail": "持续读取可信观察值"
+        },
+        {
+          "title": "检查场景条件",
+          "detail": "匹配目标与范围"
+        },
+        {
+          "title": "动作执行",
+          "detail": "按已验证的短流程"
+        },
+        {
+          "title": "成功确认",
+          "detail": "记录完成条件"
+        },
+        {
+          "title": "超时回退",
+          "detail": "停机或恢复到安全状态"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-raicom-lane.jpg",
+        "alt": "人形机器人和场地上的白色引导线、蓝色障碍及红色物件",
+        "caption": "训练场的引导线、障碍与识别物件。参考它们的相对位置，定位识别和动作的触发时刻。",
+        "source": "本地资料 · 睿抗视频图片素材"
+      },
+      {
+        "src": "/assets/lessons/source-raicom-layout.jpg",
+        "alt": "人形机器人旁的测试区域、颜色标记和边界线",
+        "caption": "场景实拍。边界线和物件位置可作为复查感知、动作与结果的参照。",
+        "source": "本地资料 · 睿抗视频图片素材"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "在同一场景分别演练目标正常和目标消失两种输入，记录状态从哪里切换。",
+        "expected": "能定位回退发生的时点，并保持安全状态直到人工确认。"
+      }
+    ],
+    "checklist": [
+      "两个条件均有可观察结果",
+      "明确注明开始、结束与安全回退状态"
+    ],
+    "deliverable": "任务状态表、超时条件与回退记录"
+  },
+  "penalty-prepare": {
+    "summary": "用统一图像坐标计算横向偏差，再决定对正过程。",
+    "diagram": {
+      "title": "球心偏差与对正方向",
+      "caption": "画面中心作为参考。球心在参考右侧时偏差为正，在左侧时为负。像素偏差用于判断方向，需要实机标定才可关联到角度。",
+      "layout": "flow",
+      "kind": "penalty",
+      "src": "/assets/lessons/penalty-prepare.png",
+      "alt": "球心偏差与对正方向。取球心横坐标、确定画面中心、计算有符号偏差、检查对正条件。",
+      "nodes": [
+        {
+          "title": "取球心横坐标",
+          "detail": "选择同一幅图"
+        },
+        {
+          "title": "确定画面中心",
+          "detail": "固定坐标原点"
+        },
+        {
+          "title": "计算有符号偏差",
+          "detail": "球心横坐标减中心"
+        },
+        {
+          "title": "检查对正条件",
+          "detail": "分段对正后再执行"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "在两张课程样图分别点出球心和画面中心，并画箭头说明左右方向。",
+        "expected": "左右样图得到相反的偏差符号，同一画幅的参考中心一致。"
+      }
+    ],
+    "checklist": [
+      "说明原点和正方向",
+      "先验明对正和停止条件再进入实机"
+    ],
+    "deliverable": "指定字段的偏差数值 JSON"
+  },
+  "slalom-prepare": {
+    "summary": "分段记录何时观察到桩、何时开始转、何时回到预期路径。",
+    "diagram": {
+      "title": "绕桩从识别到转向",
+      "caption": "相同位置重复测试可区分偶发与稳定偏差。优先核查触发转向的观测量和判据，再改变动作。",
+      "layout": "loop",
+      "kind": "slalom",
+      "src": "/assets/lessons/slalom-prepare.png",
+      "alt": "绕桩从识别到转向。识别标线和障碍、触发第一次转向、通过并回归路径、复查失败位置。",
+      "nodes": [
+        {
+          "title": "识别标线和障碍",
+          "detail": "确认目标的可见范围"
+        },
+        {
+          "title": "触发第一次转向",
+          "detail": "记录触发位置"
+        },
+        {
+          "title": "通过并回归路径",
+          "detail": "检查下一段起点"
+        },
+        {
+          "title": "复查失败位置",
+          "detail": "比较五次记录"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "title": "小派绕桩测距与转向确认",
+        "src": "/assets/lessons/source-slalom-camera-trace.png",
+        "alt": "红蓝桩的相机原始及滤波距离、拒绝样本与三次转向确认窗口。",
+        "caption": "测距滤波接受 48 帧中的 41 帧。第一次红桩转向确认中，样本最大值 127.03 cm 超过当时 100 cm 的上限。后两次窗口满足当时的判据。",
+        "source": "用户提供的 2026-05-31 实训归档，课程工程 competition 1.0.2 中 distances.csv 与 events.jsonl。相机前向距离用于核对软件触发，现场净空另行测量。"
+      },
+      {
+        "src": "/assets/lessons/source-raicom-lane.jpg",
+        "alt": "人形机器人和场地上的白色引导线、蓝色障碍及红色物件",
+        "caption": "训练场的引导线、障碍与识别物件。参考它们的相对位置，定位识别和动作的触发时刻。",
+        "source": "本地资料 · 睿抗视频图片素材"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "固定起点与桩距，从同一位置做五次短段试走，逐次记下转向开始处。",
+        "expected": "能够判断偏晚是否稳定出现，并找到下一步最先查的变量。"
+      }
+    ],
+    "checklist": [
+      "桩位、灯光与起点保持一致",
+      "明确记录发生错误的阶段"
+    ],
+    "deliverable": "触发点与五次对照记录"
+  },
+  "sprint-prepare": {
+    "summary": "先按画面确认起线和终线，再用与原件对应的帧时间计算用时。",
+    "diagram": {
+      "title": "起线到终线，按帧开始时间计时",
+      "caption": "这份课堂动画的帧间隔不同。第 1 帧从 0.08 秒显示，第 5 帧从 0.66 秒显示，区间为 0.58 秒。停车时刻单独标记。",
+      "layout": "flow",
+      "kind": "sprint-timing",
+      "src": "/assets/lessons/sprint-prepare.png",
+      "alt": "不等帧间隔时间线，从第 1 帧 0.08 秒到第 5 帧 0.66 秒，计时是 0.58 秒。",
+      "nodes": [
+        {
+          "title": "确定计时起点",
+          "detail": "统一过线参考部位"
+        },
+        {
+          "title": "定位起点帧",
+          "detail": "记帧号与开始时刻"
+        },
+        {
+          "title": "定位终点帧",
+          "detail": "同一参考点与时钟"
+        },
+        {
+          "title": "由时间戳算用时",
+          "detail": "停稳时刻另行标注"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-sprint-timing-start.png",
+        "alt": "第 1 帧的课堂标记中心经过左侧白色起线",
+        "caption": "第 1 帧 · 起线，开始显示时间 0.08 秒。",
+        "source": "competition 1.0.8 课堂 APNG 原始帧，由课程生成。"
+      },
+      {
+        "src": "/assets/lessons/source-sprint-timing-finish.png",
+        "alt": "第 5 帧的课堂标记中心经过右侧白色终线",
+        "caption": "第 5 帧 · 终线，开始显示时间 0.66 秒。",
+        "source": "competition 1.0.8 课堂 APNG 原始帧，由课程生成。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "本机 · 从起终帧读原件时间",
+        "action": "下载包含 frame_clock.py 的课程包。用图样找到同一标记中心经过起线和终线的帧，运行 py -3 -B frame_clock.py --start 1 --finish 5。",
+        "expected": "两帧开始显示时间为 0.08 和 0.66 秒，相差 0.58 秒。直接采用全片平均帧间隔会得到 0.515 秒。"
+      },
+      {
+        "title": "本机 · 只改一次显示间隔",
+        "action": "用讲义提供的脚本重建动画。分别只把起终帧范围内的一帧和终线后一帧的显示时间延长 100 ms。对照两次计时输出。",
+        "expected": "区间内改变影响用时，区间外改变只影响片段总时长。题目中明确给定 fps 的恒帧率样例仍用帧差公式。"
+      },
+      {
+        "title": "现场 · 原片标注与独立停车",
+        "action": "由指导员固定机位和起终判据，保留实训原片。核对画面经过的起终帧及该帧原始呈现时间。另记停稳时刻、遮挡和帧间隔。",
+        "expected": "学生能说明起止时间的实际依据与测量限制，教师通过原片和当期规则复核。"
+      }
+    ],
+    "checklist": [
+      "区分恒帧率公式与原件呈现时刻",
+      "说明参考部位、终线和独立停稳时刻"
+    ],
+    "deliverable": "恒帧率题的持续时间 JSON，以及本机不等间隔原件的起终帧分析"
+  },
+  "embodied-task": {
+    "summary": "从一个最小情景开始验明每个环节，再加入缺失或错误输入。",
+    "diagram": {
+      "title": "感知、判断、动作与反馈",
+      "caption": "闭环中的每个状态都要有触发条件与可观察结果。失败分支也要说明何时停车、回退和等待人工处理。",
+      "layout": "loop",
+      "kind": "embodied",
+      "src": "/assets/lessons/embodied-task.png",
+      "alt": "感知、判断、动作与反馈。感知输入、任务状态、执行动作、复核状态。",
+      "nodes": [
+        {
+          "title": "感知输入",
+          "detail": "核对传感器输出"
+        },
+        {
+          "title": "任务状态",
+          "detail": "明确成功与不满足判据"
+        },
+        {
+          "title": "执行动作",
+          "detail": "使用已验证动作"
+        },
+        {
+          "title": "复核状态",
+          "detail": "继续任务或安全回退"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-task-arena.png",
+        "alt": "六足机器人位于红蓝色柱前方，场地标有白色边界",
+        "caption": "具身任务布置。用同一视角记录机器人、颜色参照物和起始位置。",
+        "source": "本地资料 · 人工智能大赛《具身智能任务赛实现引导手册》"
+      },
+      {
+        "src": "/assets/lessons/source-task-route.png",
+        "alt": "六足机器人离开红蓝色柱，位于具有白色线条的测试场地内",
+        "caption": "具身任务中间状态。边界线、起点和目标可用来复核中间动作与停止位置。",
+        "source": "本地资料 · 人工智能大赛《具身智能任务赛实现引导手册》"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "用实训引导手册所示的方法拆解一个短任务，以相同起点分别演练正常输入和缺失输入。",
+        "expected": "正常输入完成动作，缺失输入触发已定义的安全分支。"
+      }
+    ],
+    "checklist": [
+      "正常和失败路径均可重复观察",
+      "能说明安全回退的触发证据"
+    ],
+    "deliverable": "状态与输入输出对应表"
+  },
+  "hardware-video": {
+    "summary": "从设备整体到用前检查、低速检验和停止，保留一段可复核的连续证据。",
+    "diagram": {
+      "title": "用一次连续镜头证明安全启停",
+      "caption": "验收视频应能看清设备、试验场地和结束后设备状态。实际动作在助教授权下完成。",
+      "layout": "flow",
+      "kind": "evidence",
+      "src": "/assets/lessons/hardware-video.png",
+      "alt": "用一次连续镜头证明安全启停。机型与条件、用前检查、低风险短动作、停机与现场确认。",
+      "nodes": [
+        {
+          "title": "机型与条件",
+          "detail": "先读设备编号或机型"
+        },
+        {
+          "title": "用前检查",
+          "detail": "展示可见检查点"
+        },
+        {
+          "title": "低风险短动作",
+          "detail": "让动作完整入镜"
+        },
+        {
+          "title": "停机与现场确认",
+          "detail": "保留结束状态"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-humanoid.jpg",
+        "alt": "人形机器人机身、线缆和双腿的实物正面",
+        "caption": "人形机器人实物。观察线缆、关节、脚底和机身的用前检查部位。",
+        "source": "本地资料 · 睿抗视频图片素材"
+      },
+      {
+        "src": "/assets/lessons/source-tonypi.jpg",
+        "alt": "TonyPi Pro 正面结构图，关节位置以虚线引出",
+        "caption": "TonyPi Pro 开发套件的关节和相机布局。调试动作时先对照实机版本和关节定义。",
+        "source": "本地资料 · 实验教学大赛 · TonyPi Pro 开发套件（2025 版）源码资源"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "让同伴用固定机位录制一次完整过程。开头口述机型和试验条件，再展示检查、执行和停止。",
+        "expected": "审核者无需猜测设备型号，也能从同一段视频定位停止的发生时刻。"
+      }
+    ],
+    "checklist": [
+      "动作全过程入镜",
+      "视频避开旁人正脸和可识别账号"
+    ],
+    "deliverable": "连续实机视频与机型、试验条件说明"
+  },
+  "raicom-video": {
+    "summary": "让镜头同时呈现任务物件、识别依据、动作过程和结束状态。",
+    "diagram": {
+      "title": "场景视频如何证明任务完成",
+      "caption": "剪辑片段难以比对状态转换。用持续画面说明从触发条件到完成的对应关系，必要时分段口述。",
+      "layout": "flow",
+      "kind": "evidence",
+      "src": "/assets/lessons/raicom-video.png",
+      "alt": "场景视频如何证明任务完成。布置与任务目标、检测证据、动作过程、结果停稳。",
+      "nodes": [
+        {
+          "title": "布置与任务目标",
+          "detail": "先拍工作区和参照物"
+        },
+        {
+          "title": "检测证据",
+          "detail": "交代目标何时出现"
+        },
+        {
+          "title": "动作过程",
+          "detail": "保留关键状态切换"
+        },
+        {
+          "title": "结果停稳",
+          "detail": "可判断完成与回退"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-raicom-lane.jpg",
+        "alt": "人形机器人和场地上的白色引导线、蓝色障碍及红色物件",
+        "caption": "训练场的引导线、障碍与识别物件。参考它们的相对位置，定位识别和动作的触发时刻。",
+        "source": "本地资料 · 睿抗视频图片素材"
+      },
+      {
+        "src": "/assets/lessons/source-raicom-layout.jpg",
+        "alt": "人形机器人旁的测试区域、颜色标记和边界线",
+        "caption": "场景实拍。边界线和物件位置可作为复查感知、动作与结果的参照。",
+        "source": "本地资料 · 睿抗视频图片素材"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "选择课程批准的常规场景，用固定视角录制一遍。出现失败时保留回退，不补剪为成功。",
+        "expected": "审核者可从视频中对照识别、动作、结束状态三个观察点。"
+      }
+    ],
+    "checklist": [
+      "结果与口述目标相符",
+      "可见停稳或安全回退的证据"
+    ],
+    "deliverable": "一段睿抗场景连续录像和试验条件"
+  },
+  "penalty-video": {
+    "summary": "把找球对正、独立结果和停止放在同一次连续录像中，明确证据中断的位置。",
+    "diagram": {
+      "title": "触球前对正与触球后的结果证据",
+      "caption": "课堂示意中，球心先越线，球体轮廓随后才完全到参考线之后。真实动作、球与门区的视角和停机另由老师核对。",
+      "layout": "flow",
+      "kind": "penalty-outcome",
+      "src": "/assets/lessons/penalty-video.png",
+      "alt": "点球录像说明。对白线时序核对后，检查球心、球尾缘与参考线接触以及球体完全进入课堂门区的不同状态。",
+      "nodes": [
+        {
+          "title": "全景布置",
+          "detail": "交代球和目标方向"
+        },
+        {
+          "title": "找到目标",
+          "detail": "可见观察与找球过程"
+        },
+        {
+          "title": "分别核对结果",
+          "detail": "录像标明球与参考线"
+        },
+        {
+          "title": "安全停止",
+          "detail": "保留任务后的状态"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-penalty-result-overlap.png",
+        "alt": "紫球球心在白色参考线右侧，球体仍与参考线相交",
+        "caption": "课堂第 9 帧，球心越线和球体完全越线是两种观察。",
+        "source": "competition 1.0.9 自绘课堂投影 · 550 ms。"
+      },
+      {
+        "src": "/assets/lessons/source-penalty-result-clear.png",
+        "alt": "紫球完整轮廓在白色参考线右侧并位于门区中",
+        "caption": "课堂第 10 帧，可以同时观察球尾缘、参考线、门区。",
+        "source": "competition 1.0.9 自绘课堂投影 · 600 ms。"
+      },
+      {
+        "src": "/assets/lessons/source-penalty-result-occluded.png",
+        "alt": "斜纹遮挡覆盖了白色参考线及预期的球位置",
+        "caption": "遮挡时记为结果待核对，保留原片时间。",
+        "source": "competition 1.0.9 自绘课堂遮挡对照 · 600 ms。"
+      }
+    ],
+    "steps": [
+      {
+        "title": "本机 · 分开核对对正与结果",
+        "action": "在含 goal_review.py 的课程包运行两份样例。对正报告相同时，从投影图例检查球尾缘、参考线、门区和遮挡。",
+        "expected": "对正可以完整而实际结果仍未能确认。清晰样例的第 10 和第 11 帧共同支持课堂观察。"
+      },
+      {
+        "title": "本机 · 改变一条证据",
+        "action": "先只给终局样例增加遮挡，再比较球尾仍在线前或球偏出门区的原件。对照输出所列的原因。",
+        "expected": "任一条件缺少就注明待核对，不凭球心、结果猜测或控制日志填写通过。"
+      },
+      {
+        "title": "现场 · 保留原片和标注",
+        "action": "选择能同时看清球、机器和门区的固定机位。从初始状态录到终止，用同一原片或对齐的补充机位标出接触、实际结果与停止。",
+        "expected": "审核者可根据原片、帧时、实际规则和记录分辨找球、对正、结果、不确定处与停机。"
+      }
+    ],
+    "checklist": [
+      "机器人、球和目标方向同框",
+      "开头交代机型与初始条件"
+    ],
+    "deliverable": "点球实训连续录像"
+  },
+  "slalom-video": {
+    "summary": "先拍桩位和规定绕行顺序，再保持有参照的机位记录整段轨迹。",
+    "diagram": {
+      "title": "绕桩验收的一致参照",
+      "caption": "稳定视角能帮助核对是否按序绕行、有无碰撞、是否回到终点并停车。",
+      "layout": "flow",
+      "kind": "slalom",
+      "src": "/assets/lessons/slalom-video.png",
+      "alt": "绕桩验收的一致参照。场地与编号、按序绕行、通过情况、返回终点。",
+      "nodes": [
+        {
+          "title": "场地与编号",
+          "detail": "交代起点、桩和终点"
+        },
+        {
+          "title": "按序绕行",
+          "detail": "保留各桩相对位置"
+        },
+        {
+          "title": "通过情况",
+          "detail": "可辨转向和触碰"
+        },
+        {
+          "title": "返回终点",
+          "detail": "在镜头中停稳"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-raicom-lane.jpg",
+        "alt": "人形机器人和场地上的白色引导线、蓝色障碍及红色物件",
+        "caption": "训练场的引导线、障碍与识别物件。参考它们的相对位置，定位识别和动作的触发时刻。",
+        "source": "本地资料 · 睿抗视频图片素材"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "固定相机拍到所有桩位。若场地不能一次入镜，提前选合适的高视角或平顺跟拍方案。",
+        "expected": "受审画面可按桩的位置复述通过顺序，也能看到最终停止。"
+      }
+    ],
+    "checklist": [
+      "标明桩序和起止点",
+      "镜头能辨认相邻两桩及机器人位置"
+    ],
+    "deliverable": "绕桩实训全程录像和场地说明"
+  },
+  "sprint-video": {
+    "summary": "记录全程、摄像帧率、同一部位过线的帧号，并保留停车画面。",
+    "diagram": {
+      "title": "赛跑验收的帧号证据",
+      "caption": "在一次录像中核对起线、终线与时间。起点和终点使用同一过线判据才便于复算。",
+      "layout": "flow",
+      "kind": "sprint",
+      "src": "/assets/lessons/sprint-video.png",
+      "alt": "赛跑验收的帧号证据。起点与终点、全程通过、记录两处帧号、终点停稳。",
+      "nodes": [
+        {
+          "title": "起点与终点",
+          "detail": "明确两条参照线"
+        },
+        {
+          "title": "全程通过",
+          "detail": "尽量无明显遮挡"
+        },
+        {
+          "title": "记录两处帧号",
+          "detail": "交代帧率和计时公式"
+        },
+        {
+          "title": "终点停稳",
+          "detail": "保留完整安全动作"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "从同一次实机试跑视频截记起终点帧号。复查和交付使用同一份未剪切录像。",
+        "expected": "他人可以从提交视频找到两个时点，并按帧率复算用时。"
+      }
+    ],
+    "checklist": [
+      "明确采用的过线参考部位",
+      "视频覆盖停止阶段"
+    ],
+    "deliverable": "短程赛跑视频、帧率与帧号记录"
+  },
+  "embodied-video": {
+    "summary": "逐段展示输入、状态、动作、结果和失败处理，它们应属于同一个运行过程。",
+    "diagram": {
+      "title": "闭环任务的过程证据",
+      "caption": "录制既能说明一次成功，还要让审核人看到受控异常的回退。将操作、观察与时间顺序对齐。",
+      "layout": "loop",
+      "kind": "embodied",
+      "src": "/assets/lessons/embodied-video.png",
+      "alt": "闭环任务的过程证据。输入可见、状态判断、动作和结果、失败处理。",
+      "nodes": [
+        {
+          "title": "输入可见",
+          "detail": "拍到影响感知的场景"
+        },
+        {
+          "title": "状态判断",
+          "detail": "记录可观察的选择依据"
+        },
+        {
+          "title": "动作和结果",
+          "detail": "对照任务的完成判据"
+        },
+        {
+          "title": "失败处理",
+          "detail": "展示回退或人工接管"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-task-arena.png",
+        "alt": "六足机器人位于红蓝色柱前方，场地标有白色边界",
+        "caption": "具身任务布置。用同一视角记录机器人、颜色参照物和起始位置。",
+        "source": "本地资料 · 人工智能大赛《具身智能任务赛实现引导手册》"
+      },
+      {
+        "src": "/assets/lessons/source-task-route.png",
+        "alt": "六足机器人离开红蓝色柱，位于具有白色线条的测试场地内",
+        "caption": "具身任务中间状态。边界线、起点和目标可用来复核中间动作与停止位置。",
+        "source": "本地资料 · 人工智能大赛《具身智能任务赛实现引导手册》"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "在同一安全场地先按正常输入录制，再按课程允许的方法演练一次异常场景，保留回退时刻。",
+        "expected": "能为每次状态选择指出视频中的证据片段，并解释何时停止。"
+      }
+    ],
+    "checklist": [
+      "观察结果和实际动作按顺序对齐",
+      "安全回退过程清楚可见"
+    ],
+    "deliverable": "具身任务录像与正常、异常两次条件记录"
+  },
+  "rookie-first": {
+    "summary": "用普通电脑做一次最短的代码运行，建立从保存文件到看到输出的直觉。",
+    "diagram": {
+      "title": "终端、文件与程序输出",
+      "caption": "终端运行的命令需要找到对应文件。先核对工作目录和文件，再由 Python 解释后打印结果。",
+      "layout": "flow",
+      "kind": "terminal",
+      "src": "/assets/lessons/rookie-first.png",
+      "alt": "终端、文件与程序输出。打开终端、保存 hello.py、运行解释器、核对输出。",
+      "nodes": [
+        {
+          "title": "打开终端",
+          "detail": "找到练习文件夹"
+        },
+        {
+          "title": "保存 hello.py",
+          "detail": "检查名称与扩展名"
+        },
+        {
+          "title": "运行解释器",
+          "detail": "以课程命令打开文件"
+        },
+        {
+          "title": "核对输出",
+          "detail": "看到程序打印的文字"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "title": "把文件、目录、命令和输出分开看",
+        "src": "/assets/lessons/source-rookie-terminal-editor.png",
+        "alt": "浏览器实操截图。左侧编辑器的文件为 robot-lab/hello.py，右侧当前目录为 robot-lab。底部 PowerShell 区显示运行命令，随后输出 hello, Ada 和 3。",
+        "caption": "编辑区里改了名字并保存。终端当前目录是 robot-lab。底部命令行中 > 左侧是提示符，右侧的 py -3 hello.py 才是输入。下方两行是运行结果。",
+        "source": "本关浏览器模拟 · foundations 1.0.7 的 hello.py 示例"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "先运行课包中的 hello.py，记录问候语与姓名字符数，再只把名字改为 Ada，保存后用同一条命令重跑。",
+        "expected": "基线两行是 hello, robot team 和 10。保存变体后，两行变为 hello, Ada 和 3。"
+      }
+    ],
+    "checklist": [
+      "终端能看到正确的工作目录",
+      "输出与脚本最后保存的内容一致"
+    ],
+    "deliverable": "hello.py 与一次包含命令和输出的记录"
+  },
+  "rookie-route": {
+    "summary": "先画路线，再把面朝方向、格数和转向写成一串机器人能执行的动作。",
+    "diagram": {
+      "title": "离散格子中的规划与停车",
+      "caption": "图中是示意路线。正式练习使用本关交互地图。机器人从给定格子和朝向出发，转向会改变下一段的移动方向，墙与边界均参与碰撞检查。",
+      "layout": "flow",
+      "kind": "grid",
+      "src": "/assets/lessons/rookie-route.png",
+      "alt": "离散格子中的规划与停车。标记起点和目标、先在纸上走一遍、组成 JSON 动作、在线回放。",
+      "nodes": [
+        {
+          "title": "标记起点和目标",
+          "detail": "读图并记录初始朝向"
+        },
+        {
+          "title": "先在纸上走一遍",
+          "detail": "判断相邻格是否可走"
+        },
+        {
+          "title": "组成 JSON 动作",
+          "detail": "用格数和转角表示"
+        },
+        {
+          "title": "在线回放",
+          "detail": "核对轨迹和停止点"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "按教学地图先顺序经过前两个目标，逐个记录转向后的朝向。继续前往最后一个目标并以 stop 结束。",
+        "expected": "网页回放中的每一段移动都与纸面预测一致，且可从同一初始状态重复执行。"
+      }
+    ],
+    "checklist": [
+      "按题目顺序经过目标",
+      "避免撞墙、越界和遗漏停车"
+    ],
+    "deliverable": "一段符合格式且可回放的 JSON 路线"
+  },
+  "rookie-python-travel": {
+    "summary": "把速度和时间作为两个独立输入，用已知答案去找符号、单位或边界错误。",
+    "diagram": {
+      "title": "编辑、公开自测与上传位移函数",
+      "caption": "先编写 travel.py，再用可检查输入和输出的自测定位错误。通过公开用例后，上传同一份文件做独立评测。",
+      "layout": "flow",
+      "kind": "travel-check",
+      "src": "/assets/lessons/rookie-python-travel.png",
+      "alt": "先编写 travel.py，再运行五项公开自测，最后上传同一份源文件参加独立评测。",
+      "nodes": [
+        {
+          "title": "读速度和时长",
+          "detail": "留意正负与单位"
+        },
+        {
+          "title": "按签名定义函数",
+          "detail": "接收两个数字输入"
+        },
+        {
+          "title": "返回位移数值",
+          "detail": "供自动验收调用"
+        },
+        {
+          "title": "提交同一源码",
+          "detail": "确认本站评测反馈"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "先手算一组与参考示例不同的速度和时间，在本机调用 travel 检查。加上反向和零时长两组。",
+        "expected": "三个结果的符号、数量级和零值均符合预测。"
+      }
+    ],
+    "checklist": [
+      "使用返回值表达结果",
+      "保留至少一个不在题目示例中的检查用例"
+    ],
+    "deliverable": "可被自动验收调用的 travel 函数"
+  },
+  "rookie-message": {
+    "summary": "线速度为零时仍能转向。先收一条真实本机练习消息，再查归零证据。",
+    "diagram": {
+      "title": "线速度为零，消息还可能要求转向",
+      "caption": "先比较 linear.x 与 angular.z。收到六项全零和因缺少消息本机自动清零有不同记录。所有帧来自 Python 回环对照。",
+      "layout": "flow",
+      "kind": "twist-evidence",
+      "src": "/assets/lessons/rookie-message.png",
+      "alt": "对照仅转向时的 0 m/s 和 0.18 rad/s、收到六项全零、以及未收到全零但本机清零。",
+      "nodes": [
+        {
+          "title": "展开六个分量",
+          "detail": "分别使用 m/s 和 rad/s"
+        },
+        {
+          "title": "发送练习报文",
+          "detail": "只用本机回环"
+        },
+        {
+          "title": "检查接收原件",
+          "detail": "核对话题和字段"
+        },
+        {
+          "title": "区分两种停止证据",
+          "detail": "收到全零与模拟器清零"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "核对接收事件",
+        "action": "在本机查看转向后归零、缺少归零与没有发端：按讲义比较原件和报告。",
+        "expected": "能根据收到的帧和状态解释每一种结果。"
+      }
+    ],
+    "checklist": [
+      "按两个速度向量解释转向与全零",
+      "能辨认本机清零来自有效全零或缺少报文"
+    ],
+    "deliverable": "消息发送、监听与归零记录"
+  },
+  "rookie-vision-record": {
+    "summary": "同一条处理流水线依次处理工具给出的三张图，再只改变一个参数说明误差来源。",
+    "diagram": {
+      "title": "视觉检测的三图对照实验",
+      "caption": "同时看输入、掩膜和结果图，能判断错误来自颜色筛选、线条拟合还是后续判断。用统一规则评判三张图。",
+      "layout": "compare",
+      "kind": "vision",
+      "src": "/assets/lessons/rookie-vision-record.png",
+      "alt": "视觉检测的三图对照实验。选择三张测试图、执行同一流程、只改一个阈值、给出各图结果。",
+      "nodes": [
+        {
+          "title": "选择三张测试图",
+          "detail": "变化光照或位置"
+        },
+        {
+          "title": "执行同一流程",
+          "detail": "保留掩膜和检测图"
+        },
+        {
+          "title": "只改一个阈值",
+          "detail": "记录变化前后"
+        },
+        {
+          "title": "给出各图结果",
+          "detail": "注明坐标或未检出"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-task-mask.png",
+        "alt": "颜色标定工具的二值掩膜与摄像画面并列",
+        "caption": "标定软件同时显示掩膜和原图。资料使用 Lab 色彩空间，可用来对照颜色二值化的观察方法。",
+        "source": "本地资料 · 人工智能大赛《具身智能任务赛实现引导手册》"
+      },
+      {
+        "src": "/assets/lessons/source-raicom-lane.jpg",
+        "alt": "人形机器人和场地上的白色引导线、蓝色障碍及红色物件",
+        "caption": "训练场的引导线、障碍与识别物件。参考它们的相对位置，定位识别和动作的触发时刻。",
+        "source": "本地资料 · 睿抗视频图片素材"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "在固定方法下运行三张测试图。至少对其中一张保存阈值调整前后各一张结果图。",
+        "expected": "同伴可以同时看到输入、输出和调整结果，知道未检出是明确结果。"
+      }
+    ],
+    "checklist": [
+      "结果包含坐标或明确未检出",
+      "至少有一组调整前后直接可比较"
+    ],
+    "deliverable": "三张测试图结果和一次单变量调整的录像"
+  },
+  "rookie-reproduce": {
+    "summary": "找到最短启动路径，把仓库版本、输入与依赖记录成别人能再执行的一组证据。",
+    "diagram": {
+      "title": "让队友从同一版本复跑",
+      "caption": "复现包含版本、环境、数据与命令。只有基线重复成功后，改变一个独立变量才看得出影响。",
+      "layout": "flow",
+      "kind": "git",
+      "src": "/assets/lessons/rookie-reproduce.png",
+      "alt": "让队友从同一版本复跑。固定仓库提交、整理依赖与数据、跑通最小基线、重复或单点改动。",
+      "nodes": [
+        {
+          "title": "固定仓库提交",
+          "detail": "引用可查的版本"
+        },
+        {
+          "title": "整理依赖与数据",
+          "detail": "确定来源和编号"
+        },
+        {
+          "title": "跑通最小基线",
+          "detail": "保存命令和输出"
+        },
+        {
+          "title": "重复或单点改动",
+          "detail": "检查结果变化"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "挑一个课程示例，从 README 找可执行入口。在自己目录跑通，录制基线和一次最小改动。",
+        "expected": "同伴仅凭记录能找到仓库提交、输入和命令，并判断输出是否符合预期。"
+      }
+    ],
+    "checklist": [
+      "记录命令及所需输入文件",
+      "确认版本号与录像中程序一致"
+    ],
+    "deliverable": "项目基线、最小修改和复现说明录像"
+  },
+  "rookie-decision": {
+    "summary": "先用观测量写出各动作的进入条件，再覆盖阈值前后与未见目标的分支。",
+    "diagram": {
+      "title": "观察值到比赛动作的判定",
+      "caption": "判断顺序会影响相同输入命中的分支。测试时至少覆盖找球、左右转向、前进以及停止。",
+      "layout": "decision",
+      "kind": "decision",
+      "src": "/assets/lessons/rookie-decision.png",
+      "alt": "观察值到比赛动作的判定。读三项观测、不可见、偏差在范围外、对正仍未到达、达到终止条件。",
+      "nodes": [
+        {
+          "title": "读三项观测",
+          "detail": "是否可见、偏差、距离"
+        },
+        {
+          "title": "不可见",
+          "detail": "进入找球状态"
+        },
+        {
+          "title": "偏差在范围外",
+          "detail": "按符号选择转向"
+        },
+        {
+          "title": "对正仍未到达",
+          "detail": "前进并继续确认"
+        },
+        {
+          "title": "达到终止条件",
+          "detail": "停止"
+        }
+      ]
+    },
+    "figures": [],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "列出五种动作各一组输入，再在每条阈值两侧补一组。逐条预测返回字符串后运行。",
+        "expected": "能解释阈值边界应归到哪条分支，使用相同输入总会返回相同动作。"
+      }
+    ],
+    "checklist": [
+      "输入缺失分支可预测",
+      "覆盖阈值相等或前后变化"
+    ],
+    "deliverable": "decide 函数与自拟的边界用例"
+  },
+  "rookie-physical": {
+    "summary": "同时记录停车请求和外部观察，只有条件一致、标注齐全的两轮才适合比较。",
+    "diagram": {
+      "title": "从发出停止到画面确认停稳",
+      "caption": "控制回执与外部观察可相隔一段时间。图中数字来自课堂样例，机型和场地要求由现场老师核定。",
+      "layout": "flow",
+      "kind": "stop-evidence",
+      "src": "/assets/lessons/rookie-physical.png",
+      "alt": "课堂时间线。400 毫秒请求停止，450 毫秒收到回执，外部画面从 600 毫秒持续观察至 800 毫秒后确认停稳。",
+      "nodes": [
+        {
+          "title": "检查设备和场地",
+          "detail": "明确人员安全位置"
+        },
+        {
+          "title": "发出停止请求",
+          "detail": "记录时刻与可见回执"
+        },
+        {
+          "title": "连续观察停稳",
+          "detail": "标尺、画面、时间连续"
+        },
+        {
+          "title": "比较两次结果",
+          "detail": "同工位同条件再测"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-humanoid.jpg",
+        "alt": "人形机器人机身、线缆和双腿的实物正面",
+        "caption": "人形机器人实物。观察线缆、关节、脚底和机身的用前检查部位。",
+        "source": "本地资料 · 睿抗视频图片素材"
+      },
+      {
+        "src": "/assets/lessons/source-rosman-joints.png",
+        "alt": "双足人形机器人侧视图，标注髋、膝、踝三个关节",
+        "caption": "ROSMan 双足步态的关键关节。动作回放前核对髋、膝、踝及结束时的支撑状态。",
+        "source": "本地资料 · 实验教学大赛 · ROSMan《3.1 双足步态分析》第 3 页"
+      }
+    ],
+    "steps": [
+      {
+        "title": "用外部证据确认",
+        "action": "本机用标注样例比较两次，再由教师安排实际录像、重复以及复位。",
+        "expected": "说明发出停止、收到回执和观察停稳的区别。"
+      }
+    ],
+    "checklist": [
+      "录像保存用前检查和实际停车",
+      "使用同一条件比较两次试验"
+    ],
+    "deliverable": "两次连续实机记录与试验条件"
+  },
+  "rookie-scrimmage": {
+    "summary": "把比赛规则变成可观察检查点，记录三次基线与一次变化条件的结果。",
+    "diagram": {
+      "title": "规则、试验与验收记录",
+      "caption": "比赛准备包含版本、计分、试验条件与失败记录。观察同条件的波动后再加入一个变化条件。",
+      "layout": "loop",
+      "kind": "sprint",
+      "src": "/assets/lessons/rookie-scrimmage.png",
+      "alt": "规则、试验与验收记录。提取竞赛规则、列出验收项目、执行三次基线、加入一次变化。",
+      "nodes": [
+        {
+          "title": "提取竞赛规则",
+          "detail": "确认规则与代码版本"
+        },
+        {
+          "title": "列出验收项目",
+          "detail": "明确得分和失败判据"
+        },
+        {
+          "title": "执行三次基线",
+          "detail": "固定设备与环境"
+        },
+        {
+          "title": "加入一次变化",
+          "detail": "对照计分结果"
+        }
+      ]
+    },
+    "figures": [
+      {
+        "src": "/assets/lessons/source-raicom-lane.jpg",
+        "alt": "人形机器人和场地上的白色引导线、蓝色障碍及红色物件",
+        "caption": "训练场的引导线、障碍与识别物件。参考它们的相对位置，定位识别和动作的触发时刻。",
+        "source": "本地资料 · 睿抗视频图片素材"
+      },
+      {
+        "src": "/assets/lessons/source-raicom-layout.jpg",
+        "alt": "人形机器人旁的测试区域、颜色标记和边界线",
+        "caption": "场景实拍。边界线和物件位置可作为复查感知、动作与结果的参照。",
+        "source": "本地资料 · 睿抗视频图片素材"
+      }
+    ],
+    "steps": [
+      {
+        "title": "动手验证",
+        "action": "和队友先用同一个计分表独立给一轮基线打分，统一判据后执行另外两轮，再只变一个条件。",
+        "expected": "他人可从录像辨认规则版本、运行条件、四次分数和差异来源。"
+      }
+    ],
+    "checklist": [
+      "规则与代码版本可查",
+      "计分表能逐项追到视频证据"
+    ],
+    "deliverable": "模拟赛视频、评分表与四次试验记录"
+  }
+}

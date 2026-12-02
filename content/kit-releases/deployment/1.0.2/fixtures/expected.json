@@ -1,0 +1,4 @@
+{
+  "ssh": {"identity_match": true, "may_proceed": true},
+  "vpn": {"same_resource": true, "access_changed": true, "observed_authorized_access": true}
+}

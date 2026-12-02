@@ -1,0 +1,857 @@
+{
+  "blind-a": {
+    "blue": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "745bd9abbea178d8082e48d997f2bb7c5bad02772f089a41f94d0e9e17754c2c"
+  },
+  "blind-b": {
+    "blue": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "993e269c29b8bcf77d6e21a6308f3b07ce5ea15cca2dcacdea56d33f0c34b0c3"
+  },
+  "blind-c": {
+    "blue": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "abed14ac35dd9b15c878537eae0f05b17404355cbe270c049526ac6e818b1f65"
+  },
+  "blue-a": {
+    "blue": {
+      "area_px2": 2048.0,
+      "center_px": [
+        124,
+        88
+      ],
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "feeada6ae9264bb4f4b56f11436fcc2da45128d8283b6f4295dd2530a02f6a0c"
+  },
+  "blue-b": {
+    "blue": {
+      "area_px2": 2048.0,
+      "center_px": [
+        133,
+        92
+      ],
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "ad7c22628d2d44cee10a89443b58bbcab3d865e5ca4e57750dbe659b2c889bde"
+  },
+  "blue-border": {
+    "blue": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "ad73c12c208440d11680c40a7ec1fd66ebad7c39816e3ea47b33cab3ac22b0fd"
+  },
+  "blue-noise": {
+    "blue": {
+      "area_px2": 392.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "a60f2ee9c00cd5e65b0313fe2f892aaf56110663b436cdade4e440b03cf526bd"
+  },
+  "green-a": {
+    "blue": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 2592.0,
+      "center_px": [
+        87,
+        106
+      ],
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "2d61a8791c4ab04b7f055868590567152eb9ca513cad6d4667262ccc1ec7a521"
+  },
+  "green-b": {
+    "blue": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 2592.0,
+      "center_px": [
+        93,
+        109
+      ],
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "641f5471dfd57dafec206d5362bbcc23d19c685f462c5299f22774ae203e08f0"
+  },
+  "purple-a": {
+    "blue": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 2048.0,
+      "center_px": [
+        162,
+        116
+      ],
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "1d75db2bb1d379ada35a85d19c733d6640af68be446be21300a727780dd71293"
+  },
+  "purple-b": {
+    "blue": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 2312.0,
+      "center_px": [
+        174,
+        119
+      ],
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "3edd76f9945b910ff4171254bf33d868c9ba03c68740f63084dee2f4da1a3ea6"
+  },
+  "red-a": {
+    "blue": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 1800.0,
+      "center_px": [
+        80,
+        92
+      ],
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "774857661b184ba96c434f98b4a0524d77362a637eced3735c2d7dc2c67739ab"
+  },
+  "red-b": {
+    "blue": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 2048.0,
+      "center_px": [
+        105,
+        102
+      ],
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "48270c91b6b90225e0ba752732f057660e1246dde5919bf1a80aa84558a5705f"
+  },
+  "red-border": {
+    "blue": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 1024.0,
+      "center_px": [
+        130,
+        8
+      ],
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "45c9fa89c9ac0fe9076301511fd1a44910c03e67c350972b9ac4d4ba145710a2"
+  },
+  "red-jump": {
+    "blue": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "blue",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "green": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "green",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "purple": {
+      "area_px2": 0.0,
+      "center_px": null,
+      "color": "purple",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        18,
+        162
+      ]
+    },
+    "red": {
+      "area_px2": 2312.0,
+      "center_px": [
+        155,
+        102
+      ],
+      "color": "red",
+      "frame_wh": [
+        320,
+        180
+      ],
+      "roi_y_px": [
+        0,
+        180
+      ]
+    },
+    "sha256": "6be99c96c308a48b4319ea7d6097681b35b8355486921af13e08c56e2ee0e839"
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "id": "competition",
+  "version": "1.0.2",
+  "title": "Mini Pi+ 绕桩历史日志实验",
+  "summary": "从实际历史归档复算前向测距、转向确认和终局停止。附来源摘要和真机复测用证据工具。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "课程入口",
+      "description": "两个关联关卡和全套运行步骤"
+    },
+    {
+      "path": "lab.py",
+      "label": "命令行入口",
+      "description": "读取历史观测数据，输出可提交的 JSON 复盘"
+    },
+    {
+      "path": "telemetry.py",
+      "label": "分析源码",
+      "description": "视距汇总、确认窗和状态时序核验"
+    },
+    {
+      "path": "extract_archive.py",
+      "label": "原件核验与提取",
+      "description": "使用 SHA-256 锁定两份历史原件并生成课件数据"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "独立测试",
+      "description": "验证数据、阈值边界、失败回放和真机材料摘要"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "运行环境",
+      "description": "Python 3.11 及以上标准库"
+    },
+    {
+      "path": "guide/slalom-prepare.md",
+      "label": "绕桩准备讲义",
+      "description": "从视距滤波走到转向确认，做一次单变量对照"
+    },
+    {
+      "path": "guide/slalom-video.md",
+      "label": "现场视频验收讲义",
+      "description": "核对过程日志、缺失停止反例与本次录像要求"
+    },
+    {
+      "path": "guide/sources.md",
+      "label": "来源与边界",
+      "description": "原始归档、投影过程和适用范围"
+    },
+    {
+      "path": "fixtures/archive/events.jsonl",
+      "label": "事件轨迹",
+      "description": "18 个从开局至停止的相对时间事件"
+    },
+    {
+      "path": "fixtures/archive/distances.csv",
+      "label": "距离样本",
+      "description": "48 个估算距离与滤波结果"
+    },
+    {
+      "path": "fixtures/archive/provenance.json",
+      "label": "数据摘要",
+      "description": "原件和教学投影的 SHA-256"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "基线参考输出",
+      "description": "两关独立验证的 JSON 输出"
+    },
+    {
+      "path": "hardware/README.md",
+      "label": "工位复测手册",
+      "description": "包含测量、停止、视频和审核步骤",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/capture.py",
+      "label": "原件绑定工具",
+      "description": "核对关卡、工位和真机 ZIP 后生成证据摘要",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/station.example.json",
+      "label": "工位记录模板",
+      "description": "填入设备、版本、判据和观察结论",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/clearance.template.csv",
+      "label": "现场净空测量模板",
+      "description": "按录像帧、标尺和不确定度记录实际净空",
+      "hardwareOnly": true
+    }
+  ],
+  "lessons": {
+    "slalom-prepare": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "用 48 条历史距离观测与三次转向确认逐步复算，比较保持输入时的阈值影响。",
+      "commands": [
+        "py -3 -B lab.py slalom-prepare",
+        "py -3 -B lab.py slalom-prepare --what-if-margin-cm 35",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "48 条观测中 41 条被接受。三次确认依次为拒绝、通过、通过。实验记录中的前向视距与实机外轮廓净空分开记载。",
+      "inputs": [
+        "归档距离 CSV",
+        "归档确认窗事件 JSONL",
+        "可选离线容差（cm）"
+      ],
+      "outputs": [
+        "红蓝目标观测数量",
+        "拒绝原因",
+        "逐窗复算与日志记录对照"
+      ],
+      "parameters": [
+        {
+          "name": "raw_distance_cm",
+          "meaning": "相机前向估计值在距离滤波前的输入，单位 cm。"
+        },
+        {
+          "name": "required_samples",
+          "meaning": "转向确认所需的最少接受样本数。"
+        },
+        {
+          "name": "margin_cm",
+          "meaning": "与阈值相加构成窗口距离上界的容差，单位 cm。"
+        }
+      ],
+      "files": [
+        "guide/slalom-prepare.md",
+        "lab.py",
+        "telemetry.py",
+        "fixtures/archive/distances.csv",
+        "fixtures/archive/events.jsonl",
+        "test_lab.py"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "Mini Pi+ 已登记设备。核对实际固件、系统、ROS、控制服务和运行参数；使用现场工位批准的控制入口。",
+        "station": "已预约实验工位与助教监督。",
+        "preflight": [
+          "比对原始真机 ZIP 摘要，记录机器、控制版本、相机标定和场地版本。",
+          "确认试验边界、当前判据、观察位置和停止入口。"
+        ],
+        "procedure": [
+          "用现场批准的控制界面做单桩观察。取得单桩确认后再按已批准范围演练。",
+          "录像同步记录触发、丢失与恢复、实际绕行和停止。"
+        ],
+        "observation": [
+          "相机前向估算距离和身体最小净空分别采集。",
+          "用同步录像、标尺和净空表确认外轮廓间距，再按本次判据评估。"
+        ],
+        "shutdown": [
+          "按工位规定停止并确认设备处于停止状态。",
+          "依照手册复位、交还现场并签退。"
+        ],
+        "evidence": [
+          "保存同批录像和原始日志。填写工位模板与净空测量表。",
+          "用原始真机 ZIP 生成证据清单，连同引用的各个原件提交后台复核。"
+        ]
+      }
+    },
+    "slalom-video": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "从历史软件事件核对红蓝桩完成、目标恢复和末端站立，复现一次有明确证据缺口的失败。",
+      "commands": [
+        "py -3 -B lab.py slalom-video",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "18 个投影事件支持顺序完整的历史软件记录。结束前有站立原语完成，软件区间 28141.402 ms。现场时间和净空见独立测量证据。",
+      "inputs": [
+        "相对时间事件 JSONL",
+        "本次现场录像与测量表"
+      ],
+      "outputs": [
+        "绕桩顺序",
+        "逐窗复算",
+        "缺失或乱序提示",
+        "软件时间区间"
+      ],
+      "parameters": [
+        {
+          "name": "time_ms",
+          "meaning": "以开局开环开始为零点的毫秒时间戳。"
+        },
+        {
+          "name": "final_stand_done",
+          "meaning": "来自历史归档终局最后一条站立原语完成事件。"
+        }
+      ],
+      "files": [
+        "guide/slalom-video.md",
+        "lab.py",
+        "telemetry.py",
+        "fixtures/archive/events.jsonl",
+        "fixtures/archive/provenance.json",
+        "test_lab.py"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "Mini Pi+ 已登记设备。核对实际固件、系统、ROS、控制服务和运行参数；使用现场工位批准的控制入口。",
+        "station": "已预约实验工位与助教监督。",
+        "preflight": [
+          "比对原始真机 ZIP 摘要，记录机器、控制版本、相机标定和场地版本。",
+          "确认试验边界、当前判据、观察位置和停止入口。"
+        ],
+        "procedure": [
+          "用现场批准的控制界面做单桩观察。取得单桩确认后再按已批准范围演练。",
+          "录像同步记录触发、丢失与恢复、实际绕行和停止。"
+        ],
+        "observation": [
+          "相机前向估算距离和身体最小净空分别采集。",
+          "用同步录像、标尺和净空表确认外轮廓间距，再按本次判据评估。"
+        ],
+        "shutdown": [
+          "按工位规定停止并确认设备处于停止状态。",
+          "依照手册复位、交还现场并签退。"
+        ],
+        "evidence": [
+          "保存同批录像和原始日志。填写工位模板与净空测量表。",
+          "用原始真机 ZIP 生成证据清单，连同引用的各个原件提交后台复核。"
+        ]
+      }
+    }
+  }
+}

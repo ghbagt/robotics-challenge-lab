@@ -1,0 +1,98 @@
+{
+  "events": [
+    {
+      "at_ms": 0,
+      "event": "preflight",
+      "run_id": "spiderpi-clean",
+      "safe": true
+    },
+    {
+      "at_ms": 500,
+      "capture_ms": 490,
+      "event": "observe",
+      "run_id": "spiderpi-clean",
+      "sample": "blue"
+    },
+    {
+      "at_ms": 510,
+      "command_id": "step-1",
+      "event": "request",
+      "run_id": "spiderpi-clean",
+      "stage": "color_target"
+    },
+    {
+      "at_ms": 520,
+      "command_id": "step-1",
+      "event": "ack",
+      "run_id": "spiderpi-clean"
+    },
+    {
+      "at_ms": 650,
+      "command_id": "step-1",
+      "event": "complete",
+      "positive": true,
+      "run_id": "spiderpi-clean"
+    },
+    {
+      "at_ms": 900,
+      "capture_ms": 890,
+      "event": "observe",
+      "run_id": "spiderpi-clean",
+      "sample": "yellow"
+    },
+    {
+      "at_ms": 910,
+      "command_id": "step-2",
+      "event": "request",
+      "run_id": "spiderpi-clean",
+      "stage": "edge"
+    },
+    {
+      "at_ms": 920,
+      "command_id": "step-2",
+      "event": "ack",
+      "run_id": "spiderpi-clean"
+    },
+    {
+      "at_ms": 1050,
+      "command_id": "step-2",
+      "event": "complete",
+      "positive": true,
+      "run_id": "spiderpi-clean"
+    },
+    {
+      "at_ms": 1300,
+      "capture_ms": 1290,
+      "event": "observe",
+      "run_id": "spiderpi-clean",
+      "sample": "red-shape"
+    },
+    {
+      "at_ms": 1310,
+      "command_id": "step-3",
+      "event": "request",
+      "run_id": "spiderpi-clean",
+      "stage": "shape_match"
+    },
+    {
+      "at_ms": 1320,
+      "command_id": "step-3",
+      "event": "ack",
+      "run_id": "spiderpi-clean"
+    },
+    {
+      "at_ms": 1450,
+      "command_id": "step-3",
+      "event": "complete",
+      "positive": true,
+      "run_id": "spiderpi-clean"
+    },
+    {
+      "at_ms": 1480,
+      "event": "stop",
+      "run_id": "spiderpi-clean"
+    }
+  ],
+  "model": "SpiderPi",
+  "run_id": "spiderpi-clean"
+}

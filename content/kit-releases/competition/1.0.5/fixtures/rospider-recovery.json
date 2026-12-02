@@ -1,0 +1,156 @@
+{
+  "events": [
+    {
+      "at_ms": 0,
+      "event": "preflight",
+      "run_id": "rospider-recovery",
+      "safe": true
+    },
+    {
+      "at_ms": 50,
+      "capture_ms": 45,
+      "event": "observe",
+      "run_id": "rospider-recovery",
+      "sample": "blue"
+    },
+    {
+      "at_ms": 60,
+      "command_id": "lost",
+      "event": "request",
+      "run_id": "rospider-recovery",
+      "stage": "pillars"
+    },
+    {
+      "at_ms": 561,
+      "event": "tick",
+      "run_id": "rospider-recovery"
+    },
+    {
+      "at_ms": 565,
+      "command_id": "lost",
+      "event": "ack",
+      "run_id": "rospider-recovery"
+    },
+    {
+      "at_ms": 570,
+      "confirmed_stopped": true,
+      "event": "recover",
+      "run_id": "rospider-recovery"
+    },
+    {
+      "at_ms": 600,
+      "capture_ms": 590,
+      "event": "observe",
+      "run_id": "rospider-recovery",
+      "sample": "blue-recovery"
+    },
+    {
+      "at_ms": 610,
+      "command_id": "step-1",
+      "event": "request",
+      "run_id": "rospider-recovery",
+      "stage": "pillars"
+    },
+    {
+      "at_ms": 620,
+      "command_id": "step-1",
+      "event": "ack",
+      "run_id": "rospider-recovery"
+    },
+    {
+      "at_ms": 750,
+      "command_id": "step-1",
+      "event": "complete",
+      "positive": true,
+      "run_id": "rospider-recovery"
+    },
+    {
+      "at_ms": 1000,
+      "capture_ms": 990,
+      "event": "observe",
+      "run_id": "rospider-recovery",
+      "sample": "yellow"
+    },
+    {
+      "at_ms": 1010,
+      "command_id": "step-2",
+      "event": "request",
+      "run_id": "rospider-recovery",
+      "stage": "s_path"
+    },
+    {
+      "at_ms": 1020,
+      "command_id": "step-2",
+      "event": "ack",
+      "run_id": "rospider-recovery"
+    },
+    {
+      "at_ms": 1150,
+      "command_id": "step-2",
+      "event": "complete",
+      "positive": true,
+      "run_id": "rospider-recovery"
+    },
+    {
+      "at_ms": 1400,
+      "capture_ms": 1390,
+      "event": "observe",
+      "run_id": "rospider-recovery",
+      "sample": "red-edge"
+    },
+    {
+      "at_ms": 1410,
+      "command_id": "step-3",
+      "event": "request",
+      "run_id": "rospider-recovery",
+      "stage": "lines"
+    },
+    {
+      "at_ms": 1420,
+      "command_id": "step-3",
+      "event": "ack",
+      "run_id": "rospider-recovery"
+    },
+    {
+      "at_ms": 1550,
+      "command_id": "step-3",
+      "event": "complete",
+      "positive": true,
+      "run_id": "rospider-recovery"
+    },
+    {
+      "at_ms": 1800,
+      "capture_ms": 1790,
+      "event": "observe",
+      "run_id": "rospider-recovery",
+      "sample": "red-shape"
+    },
+    {
+      "at_ms": 1810,
+      "command_id": "step-4",
+      "event": "request",
+      "run_id": "rospider-recovery",
+      "stage": "shapes"
+    },
+    {
+      "at_ms": 1820,
+      "command_id": "step-4",
+      "event": "ack",
+      "run_id": "rospider-recovery"
+    },
+    {
+      "at_ms": 1950,
+      "command_id": "step-4",
+      "event": "complete",
+      "positive": true,
+      "run_id": "rospider-recovery"
+    },
+    {
+      "at_ms": 1980,
+      "event": "stop",
+      "run_id": "rospider-recovery"
+    }
+  ],
+  "model": "ROSpider",
+  "run_id": "rospider-recovery"
+}

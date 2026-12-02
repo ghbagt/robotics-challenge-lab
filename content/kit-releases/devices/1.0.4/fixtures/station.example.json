@@ -1,0 +1,24 @@
+{
+  "profile": {
+    "model": "TonyPi Pro",
+    "asset_id": "OFFLINE-FIXTURE",
+    "firmware": "fixture-firmware",
+    "os": "fixture-os",
+    "ros": "不适用（厂商 Python 上位机）",
+    "controller": "fixture-board",
+    "station": "fixture",
+    "image_revision": "fixture-image",
+    "approved_os_id": "fixture",
+    "approved_os_version": "1"
+  },
+  "board": "Raspberry Pi 5 Model B Rev 1.0",
+  "observed_os": {
+    "ID": "fixture",
+    "VERSION_ID": "1",
+    "PRETTY_NAME": "Synthetic test only"
+  },
+  "vendor_sha256": {
+    "HiwonderSDK/hiwonder/ActionGroupControl.py": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "lab_config.yaml": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "segments": [
+    {
+      "speed": 0.04,
+      "duration": 0.5
+    },
+    {
+      "speed": -0.02,
+      "duration": 0.5
+    },
+    {
+      "speed": 0.04,
+      "duration": 0
+    }
+  ]
+}

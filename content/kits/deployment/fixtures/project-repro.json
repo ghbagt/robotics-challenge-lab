@@ -1,0 +1,11 @@
+{
+  "commit": "123abc0",
+  "baseline": {
+    "seed": 3,
+    "gain": 1
+  },
+  "updated": {
+    "seed": 3,
+    "gain": 1.25
+  }
+}

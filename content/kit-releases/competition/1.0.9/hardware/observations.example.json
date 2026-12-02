@@ -1,0 +1,6 @@
+{
+  "cases": {
+    "ball-frame-01": {"kind": "ball", "image": "photos/ball-frame-01.png"},
+    "goal-frame-01": {"kind": "goal", "image": "photos/goal-frame-01.png"}
+  }
+}

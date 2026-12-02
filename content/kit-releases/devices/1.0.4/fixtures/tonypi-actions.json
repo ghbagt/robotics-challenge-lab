@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "settings": {
+      "light": 80,
+      "threshold": 40
+    },
+    "detections": 7
+  },
+  "variant": {
+    "settings": {
+      "light": 55,
+      "threshold": 40
+    },
+    "detections": 5
+  }
+}

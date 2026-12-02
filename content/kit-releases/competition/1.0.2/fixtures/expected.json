@@ -1,0 +1,102 @@
+{
+  "slalom-prepare": {
+    "analysis_mode": "archived",
+    "body_clearance_cm": null,
+    "confirmation_windows": [
+      {
+        "confirmed": false,
+        "limit_cm": 100,
+        "max_sample_cm": 127.03,
+        "recorded_confirmed": false,
+        "required_samples": 2,
+        "samples": 4,
+        "target": "red"
+      },
+      {
+        "confirmed": true,
+        "limit_cm": 100,
+        "max_sample_cm": 91.68,
+        "recorded_confirmed": true,
+        "required_samples": 2,
+        "samples": 5,
+        "target": "red"
+      },
+      {
+        "confirmed": true,
+        "limit_cm": 95,
+        "max_sample_cm": 82.77,
+        "recorded_confirmed": true,
+        "required_samples": 2,
+        "samples": 5,
+        "target": "blue"
+      }
+    ],
+    "measurement": "camera_estimated_forward_distance",
+    "missions": [
+      {
+        "accepted": 14,
+        "min_filtered_distance_cm": 91.683,
+        "min_raw_distance_cm": 86.17,
+        "observations": 16,
+        "rejected": 2,
+        "target": "red"
+      },
+      {
+        "accepted": 27,
+        "min_filtered_distance_cm": 102.419,
+        "min_raw_distance_cm": 66.7,
+        "observations": 32,
+        "rejected": 5,
+        "target": "blue"
+      }
+    ],
+    "observation_count": 48,
+    "rejection_reasons": {
+      "jump_increase": 3,
+      "low_quality_increase": 4
+    }
+  },
+  "slalom-video": {
+    "completed_bypasses": [
+      "red",
+      "blue"
+    ],
+    "controller_trace_complete": true,
+    "event_count": 18,
+    "field_release": "awaiting_on_site_review",
+    "issues": [],
+    "open_loop_recorded": true,
+    "software_segment_ms": 28141.402,
+    "stand_recorded": true,
+    "target_loss_events": 1,
+    "turn_confirmations": [
+      {
+        "confirmed": false,
+        "limit_cm": 100,
+        "max_sample_cm": 127.03,
+        "recorded_confirmed": false,
+        "required_samples": 2,
+        "samples": 4,
+        "target": "red"
+      },
+      {
+        "confirmed": true,
+        "limit_cm": 100,
+        "max_sample_cm": 91.68,
+        "recorded_confirmed": true,
+        "required_samples": 2,
+        "samples": 5,
+        "target": "red"
+      },
+      {
+        "confirmed": true,
+        "limit_cm": 95,
+        "max_sample_cm": 82.77,
+        "recorded_confirmed": true,
+        "required_samples": 2,
+        "samples": 5,
+        "target": "blue"
+      }
+    ]
+  }
+}

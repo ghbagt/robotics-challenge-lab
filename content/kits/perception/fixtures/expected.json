@@ -1,0 +1,113 @@
+{
+  "ros": {
+    "linear": [
+      0.04,
+      0,
+      0
+    ],
+    "angular": [
+      0,
+      0,
+      -0.1
+    ],
+    "stopped": false
+  },
+  "rookie-message": {
+    "linear": [
+      0,
+      0,
+      0
+    ],
+    "angular": [
+      0,
+      0,
+      0
+    ],
+    "stopped": true
+  },
+  "vision-hsv": {
+    "selected": 3,
+    "cx": 0.6667,
+    "cy": 0.6667
+  },
+  "vision-line": {
+    "cx": 2,
+    "cy": 2,
+    "orientation_deg": 90
+  },
+  "vision-yolo": {
+    "kept": 2,
+    "ids": [
+      "a",
+      "c"
+    ]
+  },
+  "rookie-route": {
+    "success": true,
+    "last_cell": [
+      1,
+      2
+    ],
+    "reached": 2,
+    "reason": "passed"
+  },
+  "rookie-vision-record": {
+    "observations": [
+      {
+        "scene": "left",
+        "ball": {
+          "selected": 1,
+          "cx": 0,
+          "cy": 0
+        },
+        "line": {
+          "cx": 0.5,
+          "cy": 0,
+          "orientation_deg": 0
+        }
+      },
+      {
+        "scene": "right",
+        "ball": {
+          "selected": 1,
+          "cx": 1,
+          "cy": 0
+        },
+        "line": {
+          "cx": 0,
+          "cy": 0.5,
+          "orientation_deg": 90
+        }
+      },
+      {
+        "scene": "empty",
+        "ball": {
+          "selected": 0,
+          "cx": null,
+          "cy": null
+        },
+        "line": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "orientation_deg": 45
+        }
+      }
+    ]
+  },
+  "rookie-reproduce": {
+    "baseline": {
+      "selected": 3,
+      "cx": 0.6667,
+      "cy": 0.6667
+    },
+    "variant": {
+      "selected": 2,
+      "cx": 1,
+      "cy": 0.5
+    },
+    "controlled_change": true,
+    "changed_settings": [
+      "v_min"
+    ]
+  }
+}

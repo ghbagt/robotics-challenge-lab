@@ -1,0 +1,53 @@
+{
+  "cases": {
+    "expanded": {
+      "coverage": 0.08154,
+      "direction": null,
+      "discarded_rows": 65,
+      "orientation_deg": null,
+      "point_px": null,
+      "point_reference": "classroom_crop",
+      "rms_px": 17.062,
+      "roi_top_px": 0,
+      "roi_xywh": [
+        120,
+        40,
+        95,
+        240
+      ],
+      "row_support": 82,
+      "status": "high_residual"
+    },
+    "local": {
+      "coverage": 0.09882,
+      "direction": [
+        0.13825,
+        0.9904
+      ],
+      "discarded_rows": 0,
+      "orientation_deg": 82.053,
+      "point_px": [
+        177.038,
+        102.59
+      ],
+      "point_reference": "classroom_crop",
+      "rms_px": 1.484,
+      "roi_top_px": 0,
+      "roi_xywh": [
+        120,
+        78,
+        95,
+        49
+      ],
+      "row_support": 39,
+      "status": "ok"
+    }
+  },
+  "frame_wh": [
+    240,
+    310
+  ],
+  "opencv": "4.11.0",
+  "scope": "historical_single_photo_pixels",
+  "source_sha256": "30b167b603aa8f3958d1a991f7d74959eb7bc5b3d9c9f7faaedbafa69cb9e0e0"
+}

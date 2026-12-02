@@ -1,0 +1,9 @@
+{
+  "source": "offline_fixture",
+  "challenge": "00000000",
+  "authorized": true,
+  "before": {"resource_alias": "training-check", "status": 403, "result": "denied"},
+  "after": {"resource_alias": "training-check", "status": 200, "result": "course_page"},
+  "page_marker": "CHECK_SAMPLE",
+  "disconnected": true
+}

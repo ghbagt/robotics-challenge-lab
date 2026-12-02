@@ -1,0 +1,26 @@
+{
+  "kind": "synthetic_and_archived_sources",
+  "field_verification": "pending",
+  "originals": [
+    {
+      "name": "ROSMan rosman_example/scripts/color_detection/color_detection.py",
+      "sha256": "4a2cd4cd86e4b0bf046612e7ac57ef0bbc19f5d6f9f55af4a4e762918b70500d",
+      "role": "lab_color_and_fitline_reference"
+    },
+    {
+      "name": "ROSMan 2.1 颜色阈值的调节.pdf",
+      "sha256": "5049a37d245a7ce3c4da7fe7fd551150f29348442ddcc8114fb5dca436679e5b",
+      "role": "static_calibration_lab_reference"
+    },
+    {
+      "name": "SpiderPi functions/visual_patrol.py",
+      "sha256": "aaa6153fa093678a0e5e021d0115c6a456daa00198cd83efa2193b082ae783cd",
+      "role": "roi_lab_morphology_reference"
+    },
+    {
+      "name": "SpiderPi 9.5.1 智能巡线.pdf",
+      "sha256": "77f26564d06fea5ead7f5e0c4de46c687777894a3ff299a3f7efc30fc3abb95f",
+      "role": "original_static_platform_reference"
+    }
+  ]
+}

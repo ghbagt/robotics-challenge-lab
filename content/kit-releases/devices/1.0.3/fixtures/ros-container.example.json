@@ -1,0 +1,9 @@
+{
+  "system": "Linux",
+  "os_id": "ubuntu",
+  "os_version": "20.04",
+  "ros_version": "1",
+  "ros_distro": "noetic",
+  "tutorial_demo_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "action_directories": ["rosman_controller/ActionGroups"]
+}

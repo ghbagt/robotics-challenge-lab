@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>机器人预约超级管理员后台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <nav class="booking-nav" aria-label="预约系统导航">
+      <a class="button-link btn-secondary" href="/#/home">通关平台</a>
+      <a class="button-link btn-secondary" href="/booking/">预约前台</a>
+      <a class="button-link btn-secondary" href="/#/lab">按机型预约与实训</a>
+      <a class="button-link btn-secondary" href="/booking/manager.html">查看管理</a>
+      <a class="button-link btn-secondary" aria-current="page" href="/booking/super_manager.html">超级管理</a>
+    </nav>
+    <header class="header">
+      <section class="title-card">
+        <h1>机器人预约超级管理员后台</h1>
+        <p class="subtitle">可调整机器人编号、名称、显示顺序和开放状态；设置暂停预约时段；修改预约规则；查看记录并取消异常预约。</p>
+      </section>
+      <aside class="status-card">
+        <div class="muted small">访问模式</div>
+        <div class="status-big">超级管理员</div>
+        <div class="small">使用当前平台账号或项目签发的授权密钥。</div>
+      </aside>
+    </header>
+
+    <section class="card">
+      <h2>管理员验证</h2>
+      <div class="grid grid-4">
+        <div><label for="keyInput">管理员密钥</label><input id="keyInput" type="password" placeholder="使用平台管理员账号时留空" autocomplete="off" /></div>
+        <div><label for="dateFrom">查询开始日期</label><input id="dateFrom" type="date" /></div>
+        <div><label for="dateTo">查询结束日期</label><input id="dateTo" type="date" /></div>
+        <div class="actions"><button class="btn-primary" id="loadBtn">验证并加载</button><button class="btn-secondary" id="lockBtn">锁定页面</button></div>
+      </div>
+            <div class="actions booking-admin-entry">
+        <button type="button" class="btn-secondary" id="platformLoginBtn">使用平台账号进入</button>
+      </div>
+      <div id="message" class="notice" role="status">正在读取平台登录状态……</div>
+    </section>
+
+    <section class="card">
+      <h2>预约规则</h2>
+      <div class="grid grid-4">
+        <div><label for="switchHour">每日切换预约日期时刻</label><input id="switchHour" type="number" min="0" max="23" /></div>
+        <div><label for="maxHours">每条预约最多选择小时数</label><input id="maxHours" type="number" min="1" max="24" /></div>
+        <div><label>系统时区</label><div class="pill" id="timezoneText">Asia/Shanghai</div></div>
+        <div class="actions"><button class="btn-primary" id="saveSettingsBtn" disabled>保存预约规则</button></div>
+      </div>
+    </section>
+
+    <section class="card booking-schedule-card" aria-labelledby="labScheduleHeading">
+      <div class="toolbar">
+        <h2 id="labScheduleHeading">实验室开放与实训预约</h2>
+        <span class="pill" id="labScheduleSource">尚未加载</span>
+      </div>
+      <p class="muted small" id="labScheduleUpdated" aria-live="polite"></p>
+      <p class="muted small">时间以北京时间计。整点预约每格 60 分钟，继续使用上方的换日规则。单段时长用于实训页。设置应用于后续预约，已有预约按原记录保留。</p>
+      <form id="labScheduleForm" class="booking-schedule-form">
+        <fieldset id="labScheduleFields" class="grid grid-4 booking-schedule-fields" disabled>
+          <div><label for="labOpenHour">开放时刻（整点）</label><input id="labOpenHour" type="number" min="0" max="23" step="1" required /></div>
+          <div><label for="labCloseHour">关闭时刻（可填 24）</label><input id="labCloseHour" type="number" min="1" max="24" step="1" required /></div>
+          <div><label for="labSlotMinutes">实训单段时长（分钟）</label><input id="labSlotMinutes" type="number" min="15" max="360" step="1" required /></div>
+          <div><label for="labBookingDays">可预约天数（含今天）</label><input id="labBookingDays" type="number" min="1" max="90" step="1" required /></div>
+        </fieldset>
+        <div class="actions booking-schedule-actions">
+          <button class="btn-primary" id="saveLabScheduleBtn" type="submit" disabled>保存开放设置</button>
+          <button class="btn-secondary" id="resetLabScheduleBtn" type="button" disabled>恢复部署默认值</button>
+          <button class="btn-secondary" id="reloadLabScheduleBtn" type="button" disabled>刷新设置</button>
+        </div>
+        <div class="notice" id="labScheduleMessage" role="status" hidden></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar"><h2>机器人配置</h2><span class="muted small">停用机器人后，普通预约页面会隐藏该机器人；历史记录仍保留。</span></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="机器人配置，可左右滚动">
+        <table style="min-width:900px;">
+          <thead><tr><th>原编号</th><th>机器人编号</th><th>显示名称</th><th>显示顺序</th><th>开放预约</th><th>操作</th></tr></thead>
+          <tbody id="robotBody"><tr><td colspan="6" class="muted">尚未加载</td></tr></tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:18px;">新增机器人</h3>
+      <div class="grid booking-device-grid">
+        <div><label for="newRobotDevice">关联平台设备（可选）</label>
+          <select id="newRobotDevice"><option value="">新登记设备</option></select></div>
+        <div><label for="newRobotNo">机器人编号</label><input id="newRobotNo" type="number" min="1" max="999" placeholder="例如 9" /></div>
+        <div><label for="newRobotName">显示名称</label><input id="newRobotName" type="text" maxlength="80" placeholder="例如 TonyPi" /></div>
+        <div><label for="newRobotOrder">显示顺序</label><input id="newRobotOrder" type="number" placeholder="例如 9" /></div>
+        <div class="actions"><button class="btn-success" id="addRobotBtn" disabled>新增机器人</button></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>关闭指定预约时段</h2>
+      <div class="grid grid-4">
+        <div><label for="blockDate">日期</label><input id="blockDate" type="date" /></div>
+        <div><label for="blockRobot">机器人</label><select id="blockRobot"></select></div>
+        <div><label for="blockHour">小时</label><select id="blockHour"></select></div>
+        <div><label for="blockReason">关闭原因</label><input id="blockReason" type="text" maxlength="200" placeholder="例如：维护/比赛占用" /></div>
+      </div>
+      <div class="actions" style="margin-top:12px;"><button class="btn-warning" id="addBlockBtn" disabled>关闭该时段</button></div>
+      <div class="table-wrap" style="margin-top:16px;" tabindex="0" role="region" aria-label="已停用时段，可左右滚动">
+        <table style="min-width:760px;">
+          <thead><tr><th>日期</th><th>机器人</th><th>时段</th><th>原因</th><th>操作</th></tr></thead>
+          <tbody id="blockBody"><tr><td colspan="5" class="muted">尚未加载</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>预约记录与管理员取消</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="预约记录与管理员取消，可左右滚动">
+        <table style="min-width:1500px;">
+          <thead><tr><th>日期</th><th>状态</th><th>姓名</th><th>学号</th><th>队伍</th><th>邮箱</th><th>机器人与时段</th><th>参加赛项</th><th>提交时间</th><th>取消原因</th><th>操作</th></tr></thead>
+          <tbody id="bookingBody"><tr><td colspan="11" class="muted">尚未加载</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>更换后台密钥</h2>
+      <div class="notice warning">保存后，当前旧管理员密钥立即失效。请先把新密钥保存到安全位置。</div>
+      <div class="grid grid-3" style="margin-top:12px;">
+        <div><label for="newViewKey">新查看密钥（至少 8 位）</label><input id="newViewKey" type="password" maxlength="120" /></div>
+        <div><label for="newAdminKey">新管理员密钥（至少 10 位）</label><input id="newAdminKey" type="password" maxlength="120" /></div>
+        <div class="actions"><button class="btn-danger" id="changeKeysBtn" disabled>确认更换两个密钥</button></div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="common.js"></script>
+  <script defer src="super_manager.js"></script>
+</body>
+</html>

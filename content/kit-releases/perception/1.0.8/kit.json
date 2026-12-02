@@ -1,0 +1,78 @@
+{
+  "id": "perception",
+  "version": "1.0.8",
+  "title": "ROS 1 Noetic · Twist 通信实验",
+  "summary": "配套六步练习、独立 Master 环境脚本、Python 监听器和 30 Hz 发布起步文件。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "课程入口",
+      "description": "运行环境与文件导航"
+    },
+    {
+      "path": "guide/ros1.md",
+      "label": "ROS 1 六步实验讲义",
+      "description": "A、B、C 终端命令、现象、复测与资料链接"
+    },
+    {
+      "path": "examples/ros/lab_env.bash",
+      "label": "Bash 环境脚本",
+      "description": "加载 Noetic，设置回环 Master 与课程日志目录"
+    },
+    {
+      "path": "examples/ros/listen_velocity.py",
+      "label": "ROS 1 Python 监听器",
+      "description": "从 Twist 回调读取前向速度和偏航角速度"
+    },
+    {
+      "path": "starter/publish_twist.py",
+      "label": "30 Hz 发布起步文件",
+      "description": "用于平台提交的 Python 骨架"
+    },
+    {
+      "path": "lab.py",
+      "label": "离线示例",
+      "description": "复查三种 Twist 的文本输出"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "离线测试",
+      "description": "核对三个例子的符号和格式"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "离线预期输出",
+      "description": "直行、右转、零速三例"
+    }
+  ],
+  "lessons": {
+    "ros": {
+      "entry": "README.md",
+      "mode": "local",
+      "description": "按三个终端的顺序练习 ROS 1 话题发布、监听、测速，再完成独立的发布代码验收。",
+      "commands": [
+        "py -3 -B lab.py ros",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "离线示例输出直行、右转和零速三行。Noetic 实验中 B 能收到 C 的 Twist 并测得接近 10 Hz。",
+      "inputs": [
+        "geometry_msgs/Twist",
+        "/minipi_lab/cmd_vel"
+      ],
+      "outputs": [
+        "接收消息与频率",
+        "Python 订阅回调的速度日志"
+      ],
+      "files": [
+        "README.md",
+        "guide/ros1.md",
+        "examples/ros/lab_env.bash",
+        "examples/ros/listen_velocity.py",
+        "starter/publish_twist.py",
+        "lab.py",
+        "test_lab.py",
+        "fixtures/expected.json"
+      ]
+    }
+  }
+}

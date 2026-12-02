@@ -1,0 +1,67 @@
+{
+  "manual": {
+    "title": "具身智能任务赛实现引导手册",
+    "sha256": "671c2a599097e13dbe4b56d11669f89d5b3edb4a202c150b219a9dbc44b661a8"
+  },
+  "transform": "Crop decoded BGR pixels with no geometric or photometric conversion",
+  "conditions": {
+    "known": [
+      "red and blue cylinders in the manual",
+      "pixel values locked across each comparison",
+      "camera item is a rendered screenshot, not the original camera buffer"
+    ],
+    "unknown": [
+      "capture date",
+      "exposure",
+      "camera intrinsics",
+      "metric scale",
+      "physical detection or control performance"
+    ]
+  },
+  "crops": {
+    "camera": {
+      "asset": "fixtures/hsv-camera.png",
+      "kind": "archived LAB tool camera panel screenshot; target top is outside frame",
+      "member": "word/media/image12.png",
+      "member_sha256": "15e3f3d88fe40bec9ee2e8e4d80b34f4fa8dd4cdf61b6ff5ad1b7f9a11572161",
+      "member_wh": [
+        1369,
+        668
+      ],
+      "xywh": [
+        715,
+        45,
+        419,
+        252
+      ],
+      "frame_wh": [
+        419,
+        252
+      ],
+      "bgr_pixels_sha256": "8d90141bee8f4fcf90c389cdc41d199f81add8c659bfec417e04a5ba27844ff7",
+      "png_sha256": "5fc16390c4eae212499b37156e8a01893c4e854fc4ec9f7cb7dbc95535bd9d31"
+    },
+    "arena": {
+      "asset": "fixtures/hsv-arena.png",
+      "kind": "archived arena photograph; complete cylinder visible",
+      "member": "word/media/image26.png",
+      "member_sha256": "02903e16edd01bcbe7526d71e27e19c892faab1683b9d6060c2a3b78d60e3253",
+      "member_wh": [
+        1038,
+        613
+      ],
+      "xywh": [
+        155,
+        79,
+        710,
+        300
+      ],
+      "frame_wh": [
+        710,
+        300
+      ],
+      "bgr_pixels_sha256": "65f977739eb8bf92d5e5e859113b69c7177295e44aa5a024fd56b23b0c996e0f",
+      "png_sha256": "3ef6d1977a5ea57f55ce8e3305d1c253c7fbc24460e7581e3fdc4692fcf35635"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Python 3.11.x or newer. Runtime platform test records are documented in the release.
+# No third-party dependencies, package manager, network, ROS or device required.

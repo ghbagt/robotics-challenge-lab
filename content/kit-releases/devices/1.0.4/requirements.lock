@@ -1,0 +1,2 @@
+# Python 3.11 or later. Offline fixtures and tests use the standard library.
+# The optional photo path imports OpenCV from the approved TonyPi Pro image.

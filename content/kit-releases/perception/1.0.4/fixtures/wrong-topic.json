@@ -1,0 +1,7 @@
+{
+  "topic": "/course_lab/twist_other",
+  "samples": [
+    {"t_ms": 0, "linear_x": 0.0, "angular_z": 0.18},
+    {"t_ms": 100, "linear_x": 0.0, "angular_z": 0.0}
+  ]
+}

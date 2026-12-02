@@ -1,0 +1,19 @@
+{
+  "python": [
+    {
+      "action": "forward",
+      "travel_m": 0.04,
+      "yaw_rad": 0
+    },
+    {
+      "action": "left",
+      "travel_m": 0,
+      "yaw_rad": 0.12
+    },
+    {
+      "action": "stop",
+      "travel_m": 0,
+      "yaw_rad": 0
+    }
+  ]
+}

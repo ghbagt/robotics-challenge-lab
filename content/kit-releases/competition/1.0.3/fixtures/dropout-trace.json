@@ -1,0 +1,15 @@
+{
+  "source": "synthetic_course_fixture",
+  "events": [
+    {"time_ms": 0, "event": "frame", "case": "left-ball"},
+    {"time_ms": 60, "event": "frame", "case": "aligned-a"},
+    {"time_ms": 120, "event": "frame", "case": "aligned-b"},
+    {"time_ms": 180, "event": "frame", "case": "aligned-c"},
+    {"time_ms": 260, "event": "frame", "case": "goal-a"},
+    {"time_ms": 320, "event": "frame", "case": "goal-b"},
+    {"time_ms": 380, "event": "frame", "case": "horizontal-stripe"},
+    {"time_ms": 440, "event": "frame", "case": "goal-d"},
+    {"time_ms": 500, "event": "contact_mark"},
+    {"time_ms": 680, "event": "stop_mark"}
+  ]
+}

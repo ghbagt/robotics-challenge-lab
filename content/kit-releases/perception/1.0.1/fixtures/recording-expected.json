@@ -1,0 +1,68 @@
+[
+  {
+    "at_ms": 0,
+    "fresh_pair": false,
+    "outcome": "await_fresh_pair",
+    "sample": "reference"
+  },
+  {
+    "at_ms": 90,
+    "fresh_pair": true,
+    "outcome": "ready_for_review",
+    "sample": "right"
+  },
+  {
+    "at_ms": 120,
+    "fresh_pair": false,
+    "outcome": "ball_missing",
+    "sample": "dark-ball"
+  },
+  {
+    "at_ms": 170,
+    "fresh_pair": false,
+    "outcome": "await_fresh_pair",
+    "sample": "occluded"
+  },
+  {
+    "at_ms": 260,
+    "fresh_pair": true,
+    "outcome": "ready_for_review",
+    "sample": "vertical"
+  },
+  {
+    "at_ms": 280,
+    "fresh_pair": false,
+    "outcome": "duplicate_frame",
+    "sample": "vertical"
+  },
+  {
+    "at_ms": 509,
+    "fresh_pair": false,
+    "outcome": "await_frame",
+    "sample": null
+  },
+  {
+    "at_ms": 510,
+    "fresh_pair": false,
+    "outcome": "stale_frame",
+    "sample": null
+  },
+  {
+    "at_ms": 550,
+    "fresh_pair": false,
+    "outcome": "line_glare",
+    "sample": "glare"
+  },
+  {
+    "at_ms": 680,
+    "fresh_pair": false,
+    "outcome": "line_ambiguous",
+    "sample": "line-pair"
+  },
+  {
+    "at_ms": 810,
+    "fresh_pair": false,
+    "outcome": "ball_ambiguous",
+    "sample": "ambiguous-ball"
+  }
+]

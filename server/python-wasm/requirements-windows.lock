@@ -1,0 +1,5 @@
+# Windows AMD64, reviewed PyPI wheels only.
+# https://pypi.org/project/componentize-py/0.25.1/#files
+componentize-py==0.25.1 --hash=sha256:c7fd552fb0849858b0c1e8981543ed5dff4b0cc1597a8ea0bc26a495786dc0c6
+# https://pypi.org/project/wasmtime/51.0.0/#files
+wasmtime==51.0.0 --hash=sha256:ee0f1c5da515e1b8caaeb755102421a610704777830771d06290fb1e37a9cc49

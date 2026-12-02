@@ -1,0 +1,390 @@
+{
+  "id": "perception",
+  "version": "1.0.6",
+  "title": "HSV 红色二值化 · 真实截图与候选形状",
+  "summary": "保留合成红球与原 RGB 题。用同一真实摄像裁片测试高低 H 窗和 S 阈值，分别核对掩膜、质心和形状候选。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "完整工程说明",
+      "description": "训练顺序、安装命令和资料索引"
+    },
+    {
+      "path": "lab.py",
+      "label": "原有自动题兼容入口",
+      "description": "标准库复用 RGB 数据题与二维点拟合"
+    },
+    {
+      "path": "pipeline.py",
+      "label": "原图转掩膜与拟合",
+      "description": "两段红色、白线支撑、过曝、歧义及真实输出"
+    },
+    {
+      "path": "replay.py",
+      "label": "新鲜帧与失效回放",
+      "description": "逐帧核对原件摘要和结果，及时关闭复核状态"
+    },
+    {
+      "path": "build_fixtures.py",
+      "label": "生成样图与复算",
+      "description": "重建 10 张源图和 5 张派生图"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "源码、图像与证据测试",
+      "description": "数据题、质心、拟合及超时边界"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "标准库依赖",
+      "description": "Python 3.11 及以上"
+    },
+    {
+      "path": "requirements-vision.lock",
+      "label": "OpenCV 图像依赖",
+      "description": "OpenCV CPU 4.11.0.86 与 NumPy 2.2.6"
+    },
+    {
+      "path": "guide/vision-hsv.md",
+      "label": "红球分割讲义",
+      "description": "色相两端、光照对照与中心计算"
+    },
+    {
+      "path": "guide/vision-line.md",
+      "label": "白线拟合讲义",
+      "description": "方向向量、遮挡、歧义和 ROI 单因素对照"
+    },
+    {
+      "path": "guide/rookie-vision-record.md",
+      "label": "录像提交讲义",
+      "description": "台式电脑复现、异常观察与三种视频素材"
+    },
+    {
+      "path": "guide/bench-rosman.md",
+      "label": "ROSMan 可选标定",
+      "description": "监督工位静态相机、LAB 与样图对照"
+    },
+    {
+      "path": "guide/bench-spiderpi.md",
+      "label": "SpiderPi 可选标定",
+      "description": "静态相机、裁剪和光照记录"
+    },
+    {
+      "path": "guide/sources.md",
+      "label": "教材和厂商资料",
+      "description": "OpenCV、小派和两个现场机型的来源与条件"
+    },
+    {
+      "path": "figures/color.svg",
+      "label": "红色色带与质心",
+      "description": "从两段色相到一个红球"
+    },
+    {
+      "path": "figures/line.svg",
+      "label": "扫描行与拟合方向",
+      "description": "逐行中心、经过点和方向"
+    },
+    {
+      "path": "figures/replay.svg",
+      "label": "采集时序与丢失",
+      "description": "最近一对合格图、重复帧与过期"
+    },
+    {
+      "path": "starter/README.md",
+      "label": "质量判定练习",
+      "description": "学生自行实现判据并保留单变量对照"
+    },
+    {
+      "path": "starter/qualify.py",
+      "label": "独立练习入口",
+      "description": "按报告与采集年龄产生布尔决策"
+    },
+    {
+      "path": "starter/check.py",
+      "label": "八个公开检查",
+      "description": "即刻、249 ms、250 ms、未来和两类拒绝"
+    },
+    {
+      "path": "fixtures/exercise.json",
+      "label": "课堂计算输入",
+      "description": "来自 OpenCV 实算的默认样图数值"
+    },
+    {
+      "path": "fixtures/vision-hsv.json",
+      "label": "原有 HSV 自动题样例",
+      "description": "保留 3×3 RGB 输入形状"
+    },
+    {
+      "path": "fixtures/vision-line.json",
+      "label": "原有白线样例",
+      "description": "竖直点集和方向量"
+    },
+    {
+      "path": "fixtures/rookie-vision-record.json",
+      "label": "原有小图复盘",
+      "description": "基础图像与点集对照"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "原有默认输出",
+      "description": "三关的保留输出"
+    },
+    {
+      "path": "fixtures/vision/measurements.json",
+      "label": "OpenCV 实算输出",
+      "description": "记录原图 SHA‑256、掩膜、方向和质量"
+    },
+    {
+      "path": "fixtures/recording.json",
+      "label": "时序回放输入",
+      "description": "样图 ID 与统一时间"
+    },
+    {
+      "path": "fixtures/recording-expected.json",
+      "label": "录屏时序对照",
+      "description": "两帧确认、缺失、重复、过期与干扰"
+    },
+    {
+      "path": "fixtures/provenance.json",
+      "label": "原生资料摘要",
+      "description": "ROSMan 与 SpiderPi 确切源码与手册"
+    },
+    {
+      "path": "fixtures/vision/frames/reference.png",
+      "label": "reference.png",
+      "description": "320×180 合成原图。球心 [96,96] 与白色斜线。"
+    },
+    {
+      "path": "fixtures/vision/frames/right.png",
+      "label": "right.png",
+      "description": "320×180 合成原图。球偏至右侧。"
+    },
+    {
+      "path": "fixtures/vision/frames/dark-ball.png",
+      "label": "dark-ball.png",
+      "description": "320×180 合成原图。降低红球的 V 值。"
+    },
+    {
+      "path": "fixtures/vision/frames/no-ball.png",
+      "label": "no-ball.png",
+      "description": "320×180 合成原图。保留白线及空场对照。"
+    },
+    {
+      "path": "fixtures/vision/frames/occluded.png",
+      "label": "occluded.png",
+      "description": "320×180 合成原图。白线局部遮挡。"
+    },
+    {
+      "path": "fixtures/vision/frames/vertical.png",
+      "label": "vertical.png",
+      "description": "320×180 合成原图。垂直直线。"
+    },
+    {
+      "path": "fixtures/vision/frames/glare.png",
+      "label": "glare.png",
+      "description": "320×180 合成原图。白色大面积干扰。"
+    },
+    {
+      "path": "fixtures/vision/frames/line-pair.png",
+      "label": "line-pair.png",
+      "description": "320×180 合成原图。两条白线的歧义。"
+    },
+    {
+      "path": "fixtures/vision/frames/ambiguous-ball.png",
+      "label": "ambiguous-ball.png",
+      "description": "320×180 合成原图。两个红色候选。"
+    },
+    {
+      "path": "fixtures/vision/frames/above-roi.png",
+      "label": "above-roi.png",
+      "description": "320×180 合成原图。默认 ROI 外的亮线。"
+    },
+    {
+      "path": "fixtures/vision/artifacts/reference-red-mask.png",
+      "label": "reference-red-mask.png",
+      "description": "用同一工程复算的派生图。双红色段合并得到的二值掩膜。"
+    },
+    {
+      "path": "fixtures/vision/artifacts/reference-white-mask.png",
+      "label": "reference-white-mask.png",
+      "description": "用同一工程复算的派生图。应用 ROI 和形态学清理的白线掩膜。"
+    },
+    {
+      "path": "fixtures/vision/artifacts/reference-overlay.png",
+      "label": "reference-overlay.png",
+      "description": "用同一工程复算的派生图。球心及拟合方向叠加。"
+    },
+    {
+      "path": "fixtures/vision/artifacts/occluded-overlay.png",
+      "label": "occluded-overlay.png",
+      "description": "用同一工程复算的派生图。白线遮挡后的拟合示例。"
+    },
+    {
+      "path": "fixtures/vision/artifacts/glare-white-mask.png",
+      "label": "glare-white-mask.png",
+      "description": "用同一工程复算的派生图。大面积白色干扰的掩膜。"
+    },
+    {
+      "path": "guide/hsv-archived-crops.md",
+      "label": "真实截图与场地复现",
+      "description": "原件与两次单因素比较、图像矩、本地操作和站内验收"
+    },
+    {
+      "path": "hsv_photo.py",
+      "label": "完整 HSV 对照源码",
+      "description": "固定截图和历史场地裁片，生成掩膜、栅格质心和候选证据"
+    },
+    {
+      "path": "rebuild_hsv_crops.py",
+      "label": "授权手册裁片重建",
+      "description": "校验手册、媒体、像素及固定 PNG 的摘要"
+    },
+    {
+      "path": "test_hsv_photo.py",
+      "label": "真实裁片回归",
+      "description": "颜色窗口、阈值对照与候选、独立变体"
+    },
+    {
+      "path": "fixtures/hsv-provenance.json",
+      "label": "裁片来源与坐标",
+      "description": "原始手册、媒体、原始像素及裁片摘要"
+    },
+    {
+      "path": "fixtures/hsv-camera.png",
+      "label": "摄像面板截图裁片",
+      "description": "固定 BGR 像素，色域阈值的单因素实验"
+    },
+    {
+      "path": "fixtures/hsv-arena.png",
+      "label": "完整红柱场地裁片",
+      "description": "来自同一手册的另一张真实照片，核对物类"
+    },
+    {
+      "path": "fixtures/hsv-photo-expected.json",
+      "label": "实算结果基线",
+      "description": "四组报告、逐段像素、质心和球形候选"
+    },
+    {
+      "path": "figures/hsv-lesson.png",
+      "label": "真实对照原理图",
+      "description": "双窗、单低窗和降低 S 后的同帧数据"
+    },
+    {
+      "path": "figures/hsv-camera-comparison.png",
+      "label": "相同截图的三组叠加",
+      "description": "左基线，中单低窗，右仅放宽饱和度阈值"
+    },
+    {
+      "path": "figures/hsv-camera-both-mask.png",
+      "label": "同一截图的两个色相窗 · 掩膜",
+      "description": "实际二值输出"
+    },
+    {
+      "path": "figures/hsv-camera-both-overlay.png",
+      "label": "同一截图的两个色相窗 · 叠加",
+      "description": "显示被选区域与栅格质心"
+    },
+    {
+      "path": "figures/hsv-camera-low-only-mask.png",
+      "label": "同一截图仅保留低端 H · 掩膜",
+      "description": "实际二值输出"
+    },
+    {
+      "path": "figures/hsv-camera-low-only-overlay.png",
+      "label": "同一截图仅保留低端 H · 叠加",
+      "description": "显示被选区域与栅格质心"
+    },
+    {
+      "path": "figures/hsv-camera-relaxed-s-mask.png",
+      "label": "同一截图只降低饱和度门槛 · 掩膜",
+      "description": "实际二值输出"
+    },
+    {
+      "path": "figures/hsv-camera-relaxed-s-overlay.png",
+      "label": "同一截图只降低饱和度门槛 · 叠加",
+      "description": "显示被选区域与栅格质心"
+    },
+    {
+      "path": "figures/hsv-arena-both-mask.png",
+      "label": "完整红柱场地照片的两个色相窗 · 掩膜",
+      "description": "实际二值输出"
+    },
+    {
+      "path": "figures/hsv-arena-both-overlay.png",
+      "label": "完整红柱场地照片的两个色相窗 · 叠加",
+      "description": "显示被选区域与栅格质心"
+    }
+  ],
+  "lessons": {
+    "vision-hsv": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "在同一真实摄像截图依次只改高色相窗与饱和阈值，再用另一张完整红柱照片检验候选形状。保留既有数据题。",
+      "commands": [
+        "py -3 -B lab.py vision-hsv",
+        "py -3 -B pipeline.py fixtures/vision/frames/reference.png --out-dir demo-reference",
+        "py -3 -B -m unittest -v",
+        "py -3 -B hsv_photo.py --out-dir hsv-review"
+      ],
+      "expected": "合成样例与过去一致。截图 8621、0、59823 像素，第三组背景进入掩膜；整柱照片颜色掩膜可定义，球形候选仍为空。",
+      "inputs": [
+        "RGB 数据题与独立 BGR 彩图",
+        "H 两端与 S/V 阈值",
+        "固定真实摄像截图和完整红柱照片裁片"
+      ],
+      "outputs": [
+        "掩膜、质心与误检原因",
+        "报告及源图片摘要",
+        "每段原始像素、整幅掩膜质心和独立球形候选"
+      ],
+      "parameters": [
+        {
+          "name": "RED_HUES",
+          "meaning": "OpenCV H 两段闭区间 0–10 及 170–179。"
+        },
+        {
+          "name": "sat_min",
+          "meaning": "球的饱和度下界，默认 110。"
+        },
+        {
+          "name": "value_min",
+          "meaning": "球的明度下界，默认 70。"
+        },
+        {
+          "name": "--camera-min-s",
+          "meaning": "可选的额外截图对照，仅改饱和度下限。"
+        }
+      ],
+      "files": [
+        "guide/hsv-archived-crops.md",
+        "hsv_photo.py",
+        "rebuild_hsv_crops.py",
+        "test_hsv_photo.py",
+        "fixtures/hsv-provenance.json",
+        "fixtures/hsv-camera.png",
+        "fixtures/hsv-arena.png",
+        "fixtures/hsv-photo-expected.json",
+        "figures/hsv-lesson.png",
+        "figures/hsv-camera-comparison.png",
+        "figures/hsv-camera-both-mask.png",
+        "figures/hsv-camera-both-overlay.png",
+        "figures/hsv-camera-low-only-mask.png",
+        "figures/hsv-camera-low-only-overlay.png",
+        "figures/hsv-camera-relaxed-s-mask.png",
+        "figures/hsv-camera-relaxed-s-overlay.png",
+        "figures/hsv-arena-both-mask.png",
+        "figures/hsv-arena-both-overlay.png",
+        "guide/vision-hsv.md",
+        "figures/color.svg",
+        "pipeline.py",
+        "lab.py",
+        "fixtures/vision-hsv.json",
+        "fixtures/vision/artifacts/reference-red-mask.png",
+        "guide/bench-rosman.md",
+        "guide/bench-spiderpi.md",
+        "requirements-vision.lock",
+        "fixtures/expected.json"
+      ]
+    }
+  }
+}

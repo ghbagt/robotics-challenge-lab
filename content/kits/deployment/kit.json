@@ -1,0 +1,255 @@
+{
+  "id": "deployment",
+  "title": "授权连接与可复现环境工程",
+  "version": "1.0.0",
+  "summary": "练习身份核对、前后状态测量、仓库版本锁与仿真日志，不需要在讲解环境中连接任何主机。配套命令需使用教师分配的课程环境。",
+  "files": [
+    {
+      "path": "lab.py",
+      "label": "完整教学源码",
+      "description": "命令入口及逐关可运行实现"
+    },
+    {
+      "path": "README.md",
+      "label": "工程入口",
+      "description": "运行环境、目录与参考资料"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "依赖版本",
+      "description": "锁定 Python 主次版本，核心演示无外部库"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "样例预期输出",
+      "description": "与实验样例逐项对照"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "复现与边界测试",
+      "description": "检查所有样例与典型边界"
+    },
+    {
+      "path": "example-ssh.conf",
+      "label": "SSH 配置模板",
+      "description": "保留主机密钥核对与独立 known_hosts 文件"
+    },
+    {
+      "path": "mini_balance_trace.py",
+      "label": "强化学习之前的可重复玩具台架",
+      "description": "固定种子、回报及稳定性，演示两种策略输出"
+    },
+    {
+      "path": "fixtures/ssh.json",
+      "label": "核对课程主机再登录 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/ssh.md",
+      "label": "核对课程主机再登录 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/vpn.json",
+      "label": "课程授权网络前后对照 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/vpn.md",
+      "label": "课程授权网络前后对照 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/project-repro.json",
+      "label": "锁定版本并复现一次改动 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/project-repro.md",
+      "label": "锁定版本并复现一次改动 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/minipi-rl.json",
+      "label": "小派强化学习仿真记录 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/minipi-rl.md",
+      "label": "小派强化学习仿真记录 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    }
+  ],
+  "lessons": {
+    "ssh": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "模拟独立渠道提供的指纹与客户端记录比对。现场仅连接教师分配的设备，并提交本关核验码和可复查摘要。",
+      "commands": [
+        "py -3 -B lab.py ssh",
+        "py -3 -B -m unittest -v",
+        "ssh -G -F example-ssh.conf training-example"
+      ],
+      "expected": "{\"identity_match\":true,\"may_proceed\":true}",
+      "inputs": [
+        "instructor_fingerprint",
+        "client_fingerprint",
+        "authorized"
+      ],
+      "outputs": [
+        "identity_match",
+        "may_proceed"
+      ],
+      "parameters": [
+        {
+          "name": "instructor_fingerprint",
+          "meaning": "从教师公布的独立渠道抄录的指纹占位值。"
+        },
+        {
+          "name": "client_fingerprint",
+          "meaning": "客户端显示的指纹摘要。"
+        },
+        {
+          "name": "authorized",
+          "meaning": "课程环境授权已确认。"
+        }
+      ],
+      "files": [
+        "guide/ssh.md",
+        "lab.py",
+        "fixtures/ssh.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock",
+        "example-ssh.conf"
+      ]
+    },
+    "vpn": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "比较接入授权网络前后对同一课程资源的可用状态。",
+      "commands": [
+        "py -3 -B lab.py vpn",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"same_resource\":true,\"access_changed\":true,\"observed_authorized_access\":true}",
+      "inputs": [
+        "authorized",
+        "before",
+        "after"
+      ],
+      "outputs": [
+        "same_resource",
+        "access_changed",
+        "observed_authorized_access"
+      ],
+      "parameters": [
+        {
+          "name": "resource_alias",
+          "meaning": "教师提供的课程资源代号。"
+        },
+        {
+          "name": "status",
+          "meaning": "由课程页面观察到的状态码。"
+        }
+      ],
+      "files": [
+        "guide/vpn.md",
+        "lab.py",
+        "fixtures/vpn.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ]
+    },
+    "project-repro": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "固定提交号、随机种子和场景，比较基线与单变量修改，形成可复查的版本记录。",
+      "commands": [
+        "py -3 -B lab.py project-repro",
+        "py -3 -B -m unittest -v",
+        "git rev-parse HEAD",
+        "git status --short"
+      ],
+      "expected": "{\"commit\":\"123abc0\",\"changed_parameters\":[\"gain\"],\"controlled\":true}",
+      "inputs": [
+        "commit",
+        "baseline",
+        "updated"
+      ],
+      "outputs": [
+        "commit",
+        "changed_parameters",
+        "controlled"
+      ],
+      "parameters": [
+        {
+          "name": "commit",
+          "meaning": "使用教师给定仓库的实际 git 提交号。"
+        },
+        {
+          "name": "baseline",
+          "meaning": "可复现的起点配置。"
+        },
+        {
+          "name": "updated",
+          "meaning": "尝试改变一项后的配置。"
+        }
+      ],
+      "files": [
+        "guide/project-repro.md",
+        "lab.py",
+        "fixtures/project-repro.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ]
+    },
+    "minipi-rl": {
+      "entry": "lab.py",
+      "mode": "simulation",
+      "description": "用已导出的仿真轨迹独立核算稳定帧、持续时间与回报，便于在不同观察窗口比较同一场景。",
+      "commands": [
+        "py -3 -B lab.py minipi-rl",
+        "py -3 -B -m unittest -v",
+        "py -3 -B mini_balance_trace.py --seed 7 --gain 2 --frames 30",
+        "py -3 -B mini_balance_trace.py --seed 7 --gain 3 --frames 30"
+      ],
+      "expected": "{\"duration_s\":0.3,\"stable_frames\":2,\"success_rate\":0.6667,\"total_reward\":0.75}",
+      "inputs": [
+        "dt_s",
+        "trace"
+      ],
+      "outputs": [
+        "duration_s",
+        "stable_frames",
+        "success_rate",
+        "total_reward"
+      ],
+      "parameters": [
+        {
+          "name": "dt_s",
+          "meaning": "仿真轨迹相邻采样间隔，单位 s。"
+        },
+        {
+          "name": "stable",
+          "meaning": "课程判据计算后的稳定标记。"
+        },
+        {
+          "name": "reward",
+          "meaning": "记录原实验回报定义，跨配置比较前先核对。"
+        }
+      ],
+      "files": [
+        "guide/minipi-rl.md",
+        "lab.py",
+        "fixtures/minipi-rl.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock",
+        "mini_balance_trace.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "trace": [
+    {
+      "event": "locate",
+      "time_s": 0
+    },
+    {
+      "event": "align",
+      "time_s": 1
+    },
+    {
+      "event": "touch",
+      "time_s": 2
+    },
+    {
+      "event": "stop",
+      "time_s": 3
+    }
+  ],
+  "image": {
+    "width_px": 600,
+    "center_px": 309,
+    "tolerance_px": 12
+  }
+}

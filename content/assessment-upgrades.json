@@ -1,0 +1,1188 @@
+{
+  "rookie-first": {
+    "version": "rookie-first-scenario-v2",
+    "type": "multi_choice",
+    "intro": "换一个名字并运行程序后，依据终端和编辑器的证据完成两道题。两题都通过后，结果会进入本关提交记录。",
+    "questions": [
+      {
+        "id": "file",
+        "prompt": "找不到 hello.py，第一件事做什么？",
+        "options": ["检查当前目录和文件名", "去实验室重启机器人", "忽略提示直接进入下一课"],
+        "correct": "检查当前目录和文件名",
+        "feedback": "看到 can't open file 时，Python 已经启动。在当前终端列出文件，确认目录中有 hello.py，并检查扩展名。"
+      },
+      {
+        "id": "run",
+        "prompt": "保存新的 print 内容后，应怎样验证改动？",
+        "options": ["重新运行 hello.py 并检查输出", "只改终端历史命令", "关闭终端即可"],
+        "correct": "重新运行 hello.py 并检查输出",
+        "feedback": "终端显示的是上一次运行的输出。保存后用同一条命令重跑，并逐行和预期输出比较。"
+      }
+    ]
+  },
+  "safety": {
+    "version": "hardware-basics-v3",
+    "type": "multi_choice",
+    "intro": "根据机身、主控板、电池和 Windows 烧录界面上的线索选出每题的正确做法。所有题目均为单选。",
+    "questions": [
+      {
+        "id": "battery",
+        "prompt": "断电检查时发现电池外壳鼓胀，外接充电器尚未连接。下一步是什么？",
+        "options": [
+          "先用充电器判断电池能否正常充电",
+          "停止上电和充电，保持安全距离并报告助教",
+          "把电池装回去，只做一次短动作"
+        ],
+        "correct": "停止上电和充电，保持安全距离并报告助教",
+        "feedback": "复查上电前异常的处置顺序。电池外观异常时，作业必须停留在断电检查阶段。"
+      },
+      {
+        "id": "space",
+        "prompt": "电池外观正常，电压标签与台账一致。但同组同学正在伸手调整动作范围内的一根线。此时如何处理？",
+        "options": [
+          "等待人员和线材退出运动范围，由助教复核初姿与急停",
+          "保持原状，以最低速度开始动作",
+          "由同学握住线材，同时让机器人做短动作"
+        ],
+        "correct": "等待人员和线材退出运动范围，由助教复核初姿与急停",
+        "feedback": "核对夹点、人员位置、线材和急停。低速无法取消人手处于运动区域时的风险。"
+      },
+      {
+        "id": "trace",
+        "prompt": "哪条记录能让下一班复核本次用前检查和签退？",
+        "options": [
+          "只记「设备一切正常」",
+          "只保存动作视频，不记是否断电",
+          "记录设备和电池编号、检查结果、就地停机方式以及结束状态"
+        ],
+        "correct": "记录设备和电池编号、检查结果、就地停机方式以及结束状态",
+        "feedback": "从下一位使用者的角度核对设备、电池、用前状态和恢复状态是否都能对应。"
+      },
+      {
+        "id": "pi5-models",
+        "prompt": "按课程展示的设备版本，以下哪组机器人的主控板是 Raspberry Pi 5？",
+        "options": [
+          "ROSMan、TonyPi、SpiderPi",
+          "小派 Mini Pi+、ROSpider Orin 版",
+          "小派 Mini Pi+、TonyPi、ROSpider Orin 版"
+        ],
+        "correct": "ROSMan、TonyPi、SpiderPi",
+        "feedback": "认清课程所用版本。ROSMan、TonyPi、SpiderPi 的本课配置使用 Raspberry Pi 5，动手前仍需核对台账与实物主控板。"
+      },
+      {
+        "id": "orin-models",
+        "prompt": "按课程展示的设备版本，哪两台机器人属于 NVIDIA Jetson Orin 主控路线？",
+        "options": [
+          "ROSMan、SpiderPi",
+          "TonyPi、小派 Mini Pi+",
+          "小派 Mini Pi+、ROSpider Orin 版"
+        ],
+        "correct": "小派 Mini Pi+、ROSpider Orin 版",
+        "feedback": "看 Jetson Orin 的模块与载板标识。ROSpider 有不同主控版本，本题指实验中的 NVIDIA Jetson Orin 版。"
+      },
+      {
+        "id": "servo",
+        "prompt": "程序让机器人抬起手臂，哪一种部件负责把关节目标落实成转动？",
+        "options": [
+          "跑示教软件的上位机",
+          "关节上的舵机或电机驱动关节",
+          "存放系统镜像的 microSD 卡"
+        ],
+        "correct": "关节上的舵机或电机驱动关节",
+        "feedback": "控制程序给出目标，关节的舵机或电机执行转动。上位机负责交互，存储卡保存系统与程序。"
+      },
+      {
+        "id": "host-computer",
+        "prompt": "同学用笔记本上的软件编辑动作、发出指令并接收反馈。此时哪台设备是上位机？",
+        "options": [
+          "机器人的电池",
+          "这台笔记本电脑",
+          "手臂关节的舵机"
+        ],
+        "correct": "这台笔记本电脑",
+        "feedback": "上位机是操作者用于交互和调试的一端，这里是笔记本。机身主控板在机器人上运行相应程序。"
+      },
+      {
+        "id": "image-match",
+        "prompt": "准备给本课 Raspberry Pi 5 版 SpiderPi 重装系统。该选哪个镜像？",
+        "options": [
+          "TonyPi 的 Raspberry Pi 5 镜像",
+          "小派 Mini Pi+ 的 NVIDIA 镜像",
+          "厂商或课程提供的 SpiderPi 对应版本镜像"
+        ],
+        "correct": "厂商或课程提供的 SpiderPi 对应版本镜像",
+        "feedback": "同一种主控板也可能配有不同外设、驱动和课程软件。按本机型号与主控版本选镜像。"
+      },
+      {
+        "id": "rufus-order",
+        "prompt": "在 Windows 用 Rufus 写入已获准使用的 microSD 卡。哪一组点击顺序正确？",
+        "options": [
+          "「设备」选目标卡 →「选择」载入对应镜像 →「开始」并确认清空 → 等完成后关闭 Rufus、弹出存储卡",
+          "「选择」载入对应镜像 → 点击「开始」→ 写入途中拔出读卡器 → 核对目标卡",
+          "「设备」选电脑系统盘 → 载入镜像 → 点击「开始」→ 完成后再换成 microSD 卡"
+        ],
+        "correct": "「设备」选目标卡 →「选择」载入对应镜像 →「开始」并确认清空 → 等完成后关闭 Rufus、弹出存储卡",
+        "feedback": "在点「开始」前核对设备名称、容量、备份与镜像版本。确认清空会覆盖目标介质，写入完成后才可关闭并弹出。"
+      },
+      {
+        "id": "rufus-finish",
+        "prompt": "Rufus 正在写入，进度条还在变化。此时读卡器应该怎么处理？",
+        "options": [
+          "进度过半后可以先拔出，再插回去继续",
+          "保持连接，等完成状态出现后关闭 Rufus，并在系统中弹出介质",
+          "关闭进度窗口，马上把卡插进机器人"
+        ],
+        "correct": "保持连接，等完成状态出现后关闭 Rufus，并在系统中弹出介质",
+        "feedback": "写入完成后再关闭 Rufus 并弹出。写入途中拔卡可能留下不完整的系统，导致无法启动。"
+      },
+      {
+        "id": "orin-install",
+        "prompt": "要给小派 Mini Pi+ 或本课 ROSpider Orin 版重装系统，应先怎样确定刷机方式？",
+        "options": [
+          "直接套用树莓派版的 Rufus 写卡步骤",
+          "核对 Jetson 模块和目标存储，根据本机厂商指南选择刷机流程",
+          "把另一台 Orin 机器人的镜像文件复制到系统桌面"
+        ],
+        "correct": "核对 Jetson 模块和目标存储，根据本机厂商指南选择刷机流程",
+        "feedback": "Jetson 刷机与模块、载板和启动介质有关。厂商可能指定主机工具、恢复模式或 NVMe 写入流程。先核对本机版本。"
+      }
+    ]
+  },
+  "git": {
+    "version": "scenario-v2",
+    "type": "multi_choice",
+    "intro": "根据一个本地练习仓库的暂存状态选择操作，并确认最终提交的内容。",
+    "questions": [
+      {
+        "id": "staging",
+        "prompt": "README.md 初始为「20 Hz」。改成「10 Hz」后执行 git add，然后又在编辑器改成「5 Hz」。此时直接 git commit 会提交哪个内容？",
+        "options": [
+          "5 Hz，git commit 会读取未暂存的编辑器内容",
+          "10 Hz，提交使用暂存区里的快照",
+          "20 Hz，git commit 会保留原提交"
+        ],
+        "correct": "10 Hz，提交使用暂存区里的快照",
+        "feedback": "区分工作区和暂存区。再次编辑工作区后，已暂存的快照仍保持在旧状态。"
+      },
+      {
+        "id": "inspect",
+        "prompt": "在提交前想确认下一次提交确实包含「5 Hz」。哪组操作正确？",
+        "options": [
+          "重新 git add README.md，再用 git diff --cached 检查",
+          "只运行 git diff，看到 5 Hz 即直接提交",
+          "先 git log -1，再查看编辑器标签页"
+        ],
+        "correct": "重新 git add README.md，再用 git diff --cached 检查",
+        "feedback": "将最新修改纳入暂存区，再查看暂存区相对于当前提交的变化。"
+      },
+      {
+        "id": "privacy",
+        "prompt": "课程账号文件出现在 git status 的未跟踪列表，README 只含参数与复现步骤。怎样提交这次练习？",
+        "options": [
+          "把账号文件暂存，提交后删掉工作区里的文件",
+          "把账号散列写入 README，便于同学复跑",
+          "明确暂存 README，核对暂存差异只含可公开内容，再提交并记下提交号"
+        ],
+        "correct": "明确暂存 README，核对暂存差异只含可公开内容，再提交并记下提交号",
+        "feedback": "一次提交可以精确选择路径。账号留在仓库历史中后，删除工作区文件也无法移除那条历史。"
+      }
+    ]
+  },
+  "docker": {
+    "version": "scenario-v2",
+    "type": "multi_choice",
+    "intro": "在课程授权机器上根据镜像、容器和版本证据判断复跑是否成立。",
+    "questions": [
+      {
+        "id": "objects",
+        "prompt": "docker run --rm hello-world 成功退出，随后 docker image ls 仍列出 hello-world。怎样解释？",
+        "options": [
+          "容器和镜像都保留，--rm 仅帮助清屏",
+          "镜像被删了，列表显示的是运行中的容器",
+          "本次容器已移除，本地镜像仍可留在镜像列表"
+        ],
+        "correct": "本次容器已移除，本地镜像仍可留在镜像列表",
+        "feedback": "分别观察运行实例与静态镜像。--rm 的作用范围是这次容器运行。"
+      },
+      {
+        "id": "reproducibility",
+        "prompt": "两次运行都叫同一个浮动镜像标签，但程序输出不同。要让老师复现，应优先核对什么？",
+        "options": [
+          "只比较终端提示符的颜色",
+          "比较实际所用的镜像摘要，并保存入口命令和输入",
+          "仅把两次容器的名称改相同"
+        ],
+        "correct": "比较实际所用的镜像摘要，并保存入口命令和输入",
+        "feedback": "同名标签可能指向不同版本。用实际镜像版本和明确的输入锁定复现条件。"
+      },
+      {
+        "id": "isolation",
+        "prompt": "作业仅需读取一份公开样例和输出一行统计。课程镜像已缓存，老师给定独立工作目录。请选择运行边界。",
+        "options": [
+          "只给作业所需的路径和权限，在课程隔离环境执行",
+          "在共享服务器授予整个主机目录的写权限以便排错",
+          "让容器共用主机的设备管理接口，即使作业无需访问设备"
+        ],
+        "correct": "只给作业所需的路径和权限，在课程隔离环境执行",
+        "feedback": "根据任务的输入和输出反推权限、挂载和网络需求，保留最小边界。"
+      }
+    ]
+  },
+  "vision-line": {
+    "version": "scenario-v2",
+    "type": "multi_choice",
+    "intro": "读取确定的像素点和对照结果，判断方向表示及排查策略。",
+    "questions": [
+      {
+        "id": "vertical",
+        "prompt": "练习图标记点为 (4,1)、(4,4)、(4,8)。哪组参数可稳定表示这条近竖直或竖直直线？",
+        "options": [
+          "方向 (1,0)，经过点 (4,1)",
+          "方向 (0,1)，经过点 (4,1)",
+          "用有限的斜率 0 与 y 轴截距表示"
+        ],
+        "correct": "方向 (0,1)，经过点 (4,1)",
+        "feedback": "用两点坐标差判断像素方向。横向分量接近零时，直接计算斜率不稳定。"
+      },
+      {
+        "id": "occlusion",
+        "prompt": "固定裁剪窗口。完整白线的方向约 88°，遮挡一小段后仍为 87°，但支撑点数从 61 降到 38。什么结论由这些数据支持？",
+        "options": [
+          "遮挡使线的角度跳变了 61°",
+          "只要还有点，便可保证任意遮挡下拟合正确",
+          "本次遮挡减少了支撑点，小角度变化应与点数一起报告"
+        ],
+        "correct": "本次遮挡减少了支撑点，小角度变化应与点数一起报告",
+        "feedback": "分别比较方向变化和支撑点数量，结论限定在当前遮挡条件。"
+      },
+      {
+        "id": "diagnose",
+        "prompt": "扩大窗口后，拟合线突然转向旁边白墙。如何做最小对照？",
+        "options": [
+          "保持同一帧和拟合方法，分别保存原窗口和扩大窗口的掩膜与拟合结果",
+          "同时改变相机曝光、阈值和拟合算法后直接比较",
+          "只保留最终叠加图，删除输入帧"
+        ],
+        "correct": "保持同一帧和拟合方法，分别保存原窗口和扩大窗口的掩膜与拟合结果",
+        "feedback": "先固定输入及其余条件，只改变选区。观察是否有与白线无关的白色区域进入掩膜。"
+      }
+    ]
+  },
+  "ai-tools": {
+    "version": "ai-tools-evidence-v3",
+    "type": "multi_choice",
+    "intro": "完成三个排错情境，再根据课包固定用例填写四项最小排错记录。原设置下暗球和反光样例失败。候选设置仅降低红球 V 下限，对同一批输入复测后，白线和反光样例失败。七项都正确方可通过，提交后可在本页按反馈修正并重试。",
+    "questions": [
+      {
+        "id": "prompt",
+        "prompt": "视觉练习在一张授权样图上给出 0 个白线点，预期大于 15。什么材料适合给辅助工具分析？",
+        "options": [
+          "带课程账号和原始内网路径的完整调试录像",
+          "已脱敏的最小代码片段、样图类别、当前阈值、预期与实际输出",
+          "未公开赛题和整份训练数据，便于工具猜目标"
+        ],
+        "correct": "已脱敏的最小代码片段、样图类别、当前阈值、预期与实际输出",
+        "feedback": "只传递可公开的最小输入与失败证据，按同一条件记录阈值、预期和实际输出。"
+      },
+      {
+        "id": "comparison",
+        "prompt": "AI 建议同时改色彩通道和裁剪窗口。怎样判断究竟是哪一个改动起作用？",
+        "options": [
+          "选择描述更详细的建议，不需要运行",
+          "换一张更容易检测的图片，改完两个参数再比较",
+          "保持原样图与配置，先分别只改一个变量，再比较掩膜和支撑点"
+        ],
+        "correct": "保持原样图与配置，先分别只改一个变量，再比较掩膜和支撑点",
+        "feedback": "找出独立的假设和证伪条件。输入与其余参数保持不变才能判定单项影响。"
+      },
+      {
+        "id": "evidence",
+        "prompt": "修改后原样图从 0 点变成 28 点。哪份提交记录更完整？",
+        "options": [
+          "提供修改前后输出、预期通过条件以及至少一张无目标样图的检查结果",
+          "只写 AI 解释通顺，因此结论可靠",
+          "只记录 28 点，省略原始结果和边界输入"
+        ],
+        "correct": "提供修改前后输出、预期通过条件以及至少一张无目标样图的检查结果",
+        "feedback": "成功样例验证下限，无目标样例可检查是否引入误检。记录两类观测帮助复查。"
+      },
+      {
+        "id": "record-baseline",
+        "prompt": "基线记录应保留原设置下的哪组失败样例？",
+        "options": ["暗球、反光", "白线、反光", "只记录暗球"],
+        "correct": "暗球、反光",
+        "feedback": "从修改之前的基线记录抄录全部失败样例，包括后续仍失败的反光。"
+      },
+      {
+        "id": "record-change",
+        "prompt": "改动栏怎样记录这次只修改一项的候选设置？",
+        "options": ["降低红球 V 下限，并重裁白线选区", "仅降低红球 V 下限", "采信 AI 的解释，省略参数"],
+        "correct": "仅降低红球 V 下限",
+        "feedback": "记录实际发生的唯一参数变化。再改裁剪窗口，就无法由这组对照归因。"
+      },
+      {
+        "id": "record-retest",
+        "prompt": "同输入复测栏怎样记录暗球与反光的结果？",
+        "options": ["暗球与反光均修复", "反光修复，暗球仍失败", "暗球修复，反光仍失败"],
+        "correct": "暗球修复，反光仍失败",
+        "feedback": "暗球在候选失败列表里消失，反光仍在。两项都应保留在复测记录里。"
+      },
+      {
+        "id": "record-regression",
+        "prompt": "对照基线和候选失败项，回归记录应填写哪项观察及处理决定？",
+        "options": ["暗球已经通过，直接采用候选设置", "白线原来通过、改后失败，先保留原设置", "反光两次均失败，记为新增回归"],
+        "correct": "白线原来通过、改后失败，先保留原设置",
+        "feedback": "白线仅出现在候选失败列表中，是新增回归。暗球的改善不足以支持采用该设置。"
+      }
+    ]
+  },
+  "device-motion": {
+    "version": "scenario-v2",
+    "type": "multi_choice",
+    "intro": "依据设备台账和应用记录区分驱动形式、控制方式及现场验收条件。",
+    "questions": [
+      {
+        "id": "classification",
+        "prompt": "一台设备采用带位置反馈的舵机。学生记录几个关键帧，设备按录制顺序回放。对应哪项组合？",
+        "options": [
+          "舵机型驱动，示教或动作组控制",
+          "独立电机驱动，自主感知控制",
+          "因为有位置反馈，所有动作都应归类为视觉自主"
+        ],
+        "correct": "舵机型驱动，示教或动作组控制",
+        "feedback": "把关节驱动构造与产生动作的策略分别归类。驱动自身的反馈不能决定上层策略。"
+      },
+      {
+        "id": "autonomy",
+        "prompt": "同一台设备加了相机，只有检测到目标才选择某个已录制的短动作。怎样描述其上层控制？",
+        "options": [
+          "相机只参与供电，所以控制方式没有变化",
+          "关节硬件仍是原台账类型，视觉结果参与动作选择",
+          "视觉参与后，原有舵机自动变成独立电机模组"
+        ],
+        "correct": "关节硬件仍是原台账类型，视觉结果参与动作选择",
+        "feedback": "区分动作生成、动作选择和设备关节的执行硬件。场景的改动发生在选择层。"
+      },
+      {
+        "id": "preflight",
+        "prompt": "助教准备验证一个公开演示动作。开始动作前，哪项检查提供可追溯的最小现场依据？",
+        "options": [
+          "记录只有设备能联网，再直接执行",
+          "每次切换不同控制器和动作同时尝试，取最顺的一次",
+          "核对型号、动作组版本、初始姿态、净空、停止办法及预计结束姿态"
+        ],
+        "correct": "核对型号、动作组版本、初始姿态、净空、停止办法及预计结束姿态",
+        "feedback": "把动作组和设备状态绑定，确认开始、停止与恢复都存在可观察的条件。"
+      }
+    ]
+  },
+  "image-setup": {
+    "version": "scenario-v2",
+    "type": "multi_choice",
+    "intro": "按设备台账选择镜像与介质，并核对首次启动、校验和回退记录。",
+    "questions": [
+      {
+        "id": "target",
+        "prompt": "台账显示控制板 B，备卡编号 07。手边下载了 A 和 B 两种镜像，计算机还插着个人备份盘。写盘前应怎样核对？",
+        "options": [
+          "只按盘符选容量最大的介质",
+          "比对板型与镜像说明、镜像摘要、目标卡编号和原卡备份",
+          "两个镜像各写一半，启动时由系统自行选择"
+        ],
+        "correct": "比对板型与镜像说明、镜像摘要、目标卡编号和原卡备份",
+        "feedback": "核对型号、受控镜像和物理介质三者。制作启动盘会改写目标介质的数据。"
+      },
+      {
+        "id": "digest",
+        "prompt": "下载文件的 SHA-256 与厂商发布值不同，但文件名与容量相同。接下来如何做？",
+        "options": [
+          "重新获取来自确认渠道的同版文件，并比对摘要后再写盘",
+          "只改文件名为官方版本，方便后续记录",
+          "直接写入再靠首次启动判断有没有问题"
+        ],
+        "correct": "重新获取来自确认渠道的同版文件，并比对摘要后再写盘",
+        "feedback": "文件名和容量不能对应内容版本。处理完整性异常要早于写盘。"
+      },
+      {
+        "id": "rollback",
+        "prompt": "首次启机失败，原卡仍可启动。哪条记录能帮助下一人安全复现或恢复？",
+        "options": [
+          "只存屏幕上有字的一张截图",
+          "仅记启动失败，不保存目标卡和版本",
+          "保留原卡及编号，记录新卡、镜像版本与摘要、启动现象和回退结果"
+        ],
+        "correct": "保留原卡及编号，记录新卡、镜像版本与摘要、启动现象和回退结果",
+        "feedback": "下次复查必须能区分原系统与试验介质，并将异常绑定到镜像版本。"
+      }
+    ]
+  },
+  "rosman-actions": {
+    "version": "scenario-v2",
+    "type": "multi_choice",
+    "intro": "根据一份模拟动作组预览和现场记录判断初姿、结束帧与安全回退。",
+    "questions": [
+      {
+        "id": "pose",
+        "prompt": "课程动作组预览提示结束帧越出本机手册允许姿态。已预约设备但还未上电。怎样处理？",
+        "options": [
+          "只缩短运行时间，越界帧值保持不变",
+          "在实机回放前先修改和复核",
+          "先跑一次确认是否真的越界"
+        ],
+        "correct": "在实机回放前先修改和复核",
+        "feedback": "越界属于动作数据本身。改变时间并不会修复结束姿态的限制。"
+      },
+      {
+        "id": "dependencies",
+        "prompt": "摄像头图像正常，动作控制节点未就绪。在课程只读检查阶段能得出什么结论？",
+        "options": [
+          "摄像头链路可见，仍需按设备文档确认动作控制程序、动作 ID 与急停",
+          "图像正常即证明动作组一定可回放",
+          "摄像头分辨率提高后动作控制节点会自动恢复"
+        ],
+        "correct": "摄像头链路可见，仍需按设备文档确认动作控制程序、动作 ID 与急停",
+        "feedback": "图像与动作组通常有独立的启动和观测通道。分别确认依赖节点及初姿。"
+      },
+      {
+        "id": "restore",
+        "prompt": "在规定工位看到短动作后设备未回到预定安全姿态，同学建议接着跑下一组。应如何记录处理？",
+        "options": [
+          "继续下一组，靠下一组首帧纠正初姿",
+          "暂不记录异常，等所有动作跑完再检查",
+          "按该型号停机流程处理，记录动作组版本、实测结束状态和异常"
+        ],
+        "correct": "按该型号停机流程处理，记录动作组版本、实测结束状态和异常",
+        "feedback": "出现异常结束姿态时先恢复可控状态。保留与版本、时间和状态对应的记录。"
+      }
+    ]
+  },
+  "tonypi-actions": {
+    "version": "scenario-v2",
+    "type": "multi_choice",
+    "intro": "结合两个光照样例和动作组台账，判断阈值试验和恢复要求。",
+    "questions": [
+      {
+        "id": "experiment",
+        "prompt": "怀疑漏检只与光照有关。想验证这一假设，需要怎样拍两帧？",
+        "options": [
+          "固定相机、目标与配置，仅调整光照",
+          "一帧改曝光，一帧换目标颜色和阈值",
+          "一帧用旧机型，另一帧用 Pro，但不登记型号"
+        ],
+        "correct": "固定相机、目标与配置，仅调整光照",
+        "feedback": "单变量对照要求相机、目标、阈值及其他配置保持一致。"
+      },
+      {
+        "id": "observations",
+        "prompt": "同一阈值下，基准光照掩膜 120 像素，遮光后 14 像素，最低有效区域是 30 像素。哪项结论成立？",
+        "options": [
+          "两帧都通过，因为两者均大于 0",
+          "只有基准帧通过，遮光帧需要复看原图和掩膜",
+          "只有遮光帧通过，因为区域更小"
+        ],
+        "correct": "只有基准帧通过，遮光帧需要复看原图和掩膜",
+        "feedback": "把有效区域判据逐帧使用。观测到像素并不自动等同达到最低检测阈值。"
+      },
+      {
+        "id": "action",
+        "prompt": "试写动作组后需要恢复原状。事先应保留哪些信息？",
+        "options": [
+          "只保留阈值截图，动作组可从像素数反推",
+          "只记试验日期，不核对初始姿态",
+          "记录机型、原动作组备份与版本、起止姿态和停机方法"
+        ],
+        "correct": "记录机型、原动作组备份与版本、起止姿态和停机方法",
+        "feedback": "相机参数和动作数据是两类配置。动作回退要能指向原版本并验证起止姿态。"
+      }
+    ]
+  },
+  "sixleg-walk": {
+    "version": "scenario-v2",
+    "type": "multi_choice",
+    "intro": "依据两组步态观测判断六足机器人应继续、停止或排查哪些变量。",
+    "questions": [
+      {
+        "id": "limit",
+        "prompt": "连续输出的腿部位姿越出该型号允许范围，现场支持停机。先做什么？",
+        "options": [
+          "立即停止，核对初姿、坐标和参数",
+          "增大目标范围并继续试跑",
+          "提高频率，以便更快通过越界阶段"
+        ],
+        "correct": "立即停止，核对初姿、坐标和参数",
+        "feedback": "判定越界应触发停止。把原因限定到可在离线或受支撑条件下核验的输入和姿态。"
+      },
+      {
+        "id": "deviation",
+        "prompt": "相同指令两次均向左偏 8 cm。怎样复测能区分初姿和地面差异？",
+        "options": [
+          "把坐标轴与速度一起改掉，观察能否走直",
+          "固定起点、地面和指令，逐次复核左右腿初姿与坐标约定",
+          "只调整终点标志，使左偏看起来更小"
+        ],
+        "correct": "固定起点、地面和指令，逐次复核左右腿初姿与坐标约定",
+        "feedback": "排查有方向的偏差时需要稳定输入。先对照初姿与左右坐标约定，再改变其他因素。"
+      },
+      {
+        "id": "trace",
+        "prompt": "从支撑检查到地面短程复测，哪份日志能供下次对照？",
+        "options": [
+          "只写运行很流畅",
+          "只录结束画面，不记录起点或停止方式",
+          "逐次记录 SpiderPi 或 ROSpider 型号、软件版本、时长、位移、偏差和停机结果"
+        ],
+        "correct": "逐次记录 SpiderPi 或 ROSpider 型号、软件版本、时长、位移、偏差和停机结果",
+        "feedback": "复测记录应区分具体机型和运行环境，并同时保留运动及停止阶段的观测。"
+      }
+    ]
+  },
+  "raicom-scene": {
+    "version": "scenario-v2",
+    "type": "multi_choice",
+    "intro": "根据一段检测与动作状态记录判断状态迁移和失败分支。",
+    "questions": [
+      {
+        "id": "lost",
+        "prompt": "课程场景约定连续丢帧超过 2 s 停止。目标已丢失 2.3 s，且场地状态未知。应触发哪一分支？",
+        "options": [
+          "继续按最后一次速度追踪",
+          "发停止并进入回退或等待人工确认",
+          "延长超时，直至重新看到目标"
+        ],
+        "correct": "发停止并进入回退或等待人工确认",
+        "feedback": "将本次观测值与课程用例中的超时阈值比较，并检查停止分支是否可到达。"
+      },
+      {
+        "id": "arrived",
+        "prompt": "检测到目标与已经到位分属两个状态。仅有检测框日志时，可以确定到位了吗？",
+        "options": [
+          "还不能，需实际到位判据或确认信号",
+          "可以，因为目标可见就代表动作已完成",
+          "可以，只要启动前有人工确认"
+        ],
+        "correct": "还不能，需实际到位判据或确认信号",
+        "feedback": "状态迁移应使用其对应的观测。检测信号与动作完成信号含义不同。"
+      },
+      {
+        "id": "replay",
+        "prompt": "哪组最小回放能证明状态机处理过正常和失败？",
+        "options": [
+          "只录设备成功完成一次，启动和结束之间无法观察",
+          "只保存最终计分，没有状态切换记录",
+          "正常、丢目标和超时三组输入分别记录状态切换、停止输出和恢复条件"
+        ],
+        "correct": "正常、丢目标和超时三组输入分别记录状态切换、停止输出和恢复条件",
+        "feedback": "逐项记录输入条件、状态转移和观察到的动作或停止命令。"
+      }
+    ]
+  },
+  "slalom-prepare": {
+    "version": "dataset-slalom-v3",
+    "type": "json",
+    "intro": "用课程工程的 check_window 思路核对五个案例。按案例 ID 提交 JSON，每项包括 confirmed（布尔值）、max_sample_cm（样本最大值）及 limit_cm（阈值与容差之和）。确认需要足够样本，且最大值不超过上限。前三项取自 2026-05-31 实训归档，后两项用于验证边界。",
+    "cases": [
+      {"id": "red-first", "title": "历史红桩 · 首次确认", "input": {"threshold_cm": 95, "margin_cm": 5, "required_samples": 2, "samples_cm": [93.37, 99.87, 118.5, 127.03]}},
+      {"id": "red-retry", "title": "历史红桩 · 第二次确认", "input": {"threshold_cm": 95, "margin_cm": 5, "required_samples": 2, "samples_cm": [91.68, 75.93, 63.55, 60.55, 65.15]}},
+      {"id": "blue-first", "title": "历史蓝桩 · 转向确认", "input": {"threshold_cm": 90, "margin_cm": 5, "required_samples": 2, "samples_cm": [82.77, 69, 62.79, 56.14, 53.89]}},
+      {"id": "sample-short", "title": "边界样例 · 采样数量不足", "input": {"threshold_cm": 90, "margin_cm": 5, "required_samples": 2, "samples_cm": [78]}},
+      {"id": "at-limit", "title": "边界样例 · 最大值等于上限", "input": {"threshold_cm": 90, "margin_cm": 5, "required_samples": 2, "samples_cm": [86, 95]}}
+    ],
+    "expected": {
+      "red-first": {"confirmed": false, "max_sample_cm": 127.03, "limit_cm": 100},
+      "red-retry": {"confirmed": true, "max_sample_cm": 91.68, "limit_cm": 100},
+      "blue-first": {"confirmed": true, "max_sample_cm": 82.77, "limit_cm": 95},
+      "sample-short": {"confirmed": false, "max_sample_cm": 78, "limit_cm": 95},
+      "at-limit": {"confirmed": true, "max_sample_cm": 95, "limit_cm": 95}
+    }
+  },
+  "embodied-task": {
+    "version": "scenario-v2",
+    "type": "multi_choice",
+    "intro": "给感知、决策、动作反馈三段链路分配证据，再验证异常分支。",
+    "questions": [
+      {
+        "id": "evidence",
+        "prompt": "相机处理检测到形状，程序发出向前指令，动作反馈未返回。哪项结论成立？",
+        "options": [
+          "任务已完成，因为有检测和动作命令",
+          "只要还有视频，就可补标任务已完成",
+          "感知和发令有记录，动作完成仍需等待或走超时分支"
+        ],
+        "correct": "感知和发令有记录，动作完成仍需等待或走超时分支",
+        "feedback": "区分检测、命令和实际执行的证据。动作反馈是确认任务完成的一部分。"
+      },
+      {
+        "id": "failure",
+        "prompt": "只在正常输入上验证了闭环。下一步应用哪些用例？",
+        "options": [
+          "用检测缺失或执行超时测试回退",
+          "反复回放同一条成功路径，直到没有报错",
+          "在仿真用更快速度重新跑正常样例"
+        ],
+        "correct": "用检测缺失或执行超时测试回退",
+        "feedback": "按失效位置构造测试。感知缺失与执行反馈超时都应能触发可观察的回退。"
+      },
+      {
+        "id": "trace",
+        "prompt": "助教希望在复测时定位错误出在哪一段。哪种时间线更有用？",
+        "options": [
+          "只有比赛结果的分数截图",
+          "同一次运行使用同一时基记录相机判定、命令、动作反馈和停止事件",
+          "分别从不同天的运行选几帧拼图"
+        ],
+        "correct": "同一次运行使用同一时基记录相机判定、命令、动作反馈和停止事件",
+        "feedback": "将证据绑定到一次运行，以同一时基呈现输入、决策、动作反馈和结束状态。"
+      }
+    ]
+  },
+  "vision-hsv": {
+    "version": "dataset-v2",
+    "type": "json",
+    "intro": "像素按从左到右、从上到下的 RGB 顺序给出，左上点为 (0,0)。用本关的两段 H 区间及 S、V 下限做掩膜，阈值端点包含在内。H 的量化、质心 4 位小数舍入跟随课程源码。每个案例提交 selected（像素数）、cx 和 cy。掩膜为空时两个坐标均为 null。 案例输入可另存为 JSON。课程包根目录运行 py -3 -B lab.py vision-hsv --input case.json，分别计算各案例，再按案例 ID 汇总为一个 JSON 对象。",
+    "cases": [
+      {
+        "id": "red-bands",
+        "title": "两段 H 与非整数质心",
+        "input": {
+          "width": 4,
+          "height": 2,
+          "pixels": [
+            [
+              240,
+              20,
+              15
+            ],
+            [
+              245,
+              243,
+              238
+            ],
+            [
+              25,
+              140,
+              30
+            ],
+            [
+              15,
+              50,
+              180
+            ],
+            [
+              50,
+              3,
+              4
+            ],
+            [
+              230,
+              35,
+              20
+            ],
+            [
+              75,
+              78,
+              76
+            ],
+            [
+              200,
+              4,
+              35
+            ]
+          ],
+          "hue_ranges": [
+            [
+              0,
+              10
+            ],
+            [
+              170,
+              179
+            ]
+          ],
+          "s_min": 0.5,
+          "v_min": 0.35
+        }
+      },
+      {
+        "id": "value-floor",
+        "title": "临界亮度与饱和度",
+        "input": {
+          "width": 2,
+          "height": 2,
+          "pixels": [
+            [
+              127,
+              0,
+              0
+            ],
+            [
+              128,
+              0,
+              0
+            ],
+            [
+              250,
+              130,
+              130
+            ],
+            [
+              190,
+              20,
+              15
+            ]
+          ],
+          "hue_ranges": [
+            [
+              0,
+              10
+            ],
+            [
+              170,
+              179
+            ]
+          ],
+          "s_min": 0.5,
+          "v_min": 0.5
+        }
+      },
+      {
+        "id": "empty-mask",
+        "title": "无合格像素",
+        "input": {
+          "width": 2,
+          "height": 2,
+          "pixels": [
+            [
+              230,
+              230,
+              230
+            ],
+            [
+              0,
+              130,
+              30
+            ],
+            [
+              85,
+              0,
+              0
+            ],
+            [
+              12,
+              40,
+              190
+            ]
+          ],
+          "hue_ranges": [
+            [
+              0,
+              10
+            ],
+            [
+              170,
+              179
+            ]
+          ],
+          "s_min": 0.5,
+          "v_min": 0.35
+        }
+      }
+    ],
+    "expected": {
+      "red-bands": {
+        "selected": 3,
+        "cx": 1.3333,
+        "cy": 0.6667
+      },
+      "value-floor": {
+        "selected": 2,
+        "cx": 1,
+        "cy": 0.5
+      },
+      "empty-mask": {
+        "selected": 0,
+        "cx": null,
+        "cy": null
+      }
+    }
+  },
+  "vision-yolo": {
+    "version": "dataset-v2",
+    "type": "json",
+    "intro": "这些用例从固定检测框开始。先按 confidence 降序排列，相同置信度保留输入顺序。置信度达到下限即可进入比较。仅在同类别框 IoU 严格大于 min_overlap 时抑制分数较低的框。每个案例提交 kept（保留框数）和 ids（按结果顺序排列的检测 ID 数组）。 案例输入可另存为 JSON。课程包根目录运行 py -3 -B lab.py vision-yolo --input case.json，分别计算各案例，再按案例 ID 汇总为一个 JSON 对象。",
+    "cases": [
+      {
+        "id": "class-aware",
+        "title": "重叠框需要区分类别",
+        "input": {
+          "detections": [
+            {
+              "id": "low",
+              "xyxy": [
+                0,
+                0,
+                10,
+                10
+              ],
+              "confidence": 0.71,
+              "class_id": 0
+            },
+            {
+              "id": "different",
+              "xyxy": [
+                0,
+                0,
+                10,
+                10
+              ],
+              "confidence": 0.86,
+              "class_id": 1
+            },
+            {
+              "id": "high",
+              "xyxy": [
+                0,
+                0,
+                10,
+                10
+              ],
+              "confidence": 0.93,
+              "class_id": 0
+            }
+          ],
+          "min_confidence": 0.5,
+          "min_overlap": 0.5
+        }
+      },
+      {
+        "id": "overlap-edge",
+        "title": "同类框 IoU 恰好达到阈值",
+        "input": {
+          "detections": [
+            {
+              "id": "east",
+              "xyxy": [
+                1,
+                0,
+                4,
+                2
+              ],
+              "confidence": 0.72,
+              "class_id": 0
+            },
+            {
+              "id": "west",
+              "xyxy": [
+                0,
+                0,
+                3,
+                2
+              ],
+              "confidence": 0.92,
+              "class_id": 0
+            }
+          ],
+          "min_confidence": 0.5,
+          "min_overlap": 0.5
+        }
+      },
+      {
+        "id": "score-edge",
+        "title": "置信度恰好达到下限及同分顺序",
+        "input": {
+          "detections": [
+            {
+              "id": "first",
+              "xyxy": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "confidence": 0.5,
+              "class_id": 0
+            },
+            {
+              "id": "low",
+              "xyxy": [
+                9,
+                0,
+                11,
+                2
+              ],
+              "confidence": 0.499,
+              "class_id": 0
+            },
+            {
+              "id": "second",
+              "xyxy": [
+                3,
+                0,
+                5,
+                2
+              ],
+              "confidence": 0.5,
+              "class_id": 0
+            }
+          ],
+          "min_confidence": 0.5,
+          "min_overlap": 0.5
+        }
+      },
+      {
+        "id": "no-box",
+        "title": "置信度筛选后无框",
+        "input": {
+          "detections": [
+            {
+              "id": "shadow",
+              "xyxy": [
+                10,
+                0,
+                14,
+                4
+              ],
+              "confidence": 0.19,
+              "class_id": 1
+            }
+          ],
+          "min_confidence": 0.5,
+          "min_overlap": 0.5
+        }
+      }
+    ],
+    "expected": {
+      "class-aware": {
+        "kept": 2,
+        "ids": [
+          "high",
+          "different"
+        ]
+      },
+      "overlap-edge": {
+        "kept": 2,
+        "ids": [
+          "west",
+          "east"
+        ]
+      },
+      "score-edge": {
+        "kept": 2,
+        "ids": [
+          "first",
+          "second"
+        ]
+      },
+      "no-box": {
+        "kept": 0,
+        "ids": []
+      }
+    }
+  },
+  "minipi-motion": {
+    "version": "dataset-v2",
+    "type": "json",
+    "intro": "只在课程包里回放速度记录。以 now_s − last_update_s 与 timeout_s 比较，达到或超过时限就将两个分量归零。每组提交数字 linear_x、angular_z，以及布尔值 stale。 案例输入可另存为 JSON。课程包根目录运行 py -3 -B lab.py minipi-motion --input case.json，分别计算各案例，再按案例 ID 汇总为一个 JSON 对象。",
+    "cases": [
+      {
+        "id": "fresh",
+        "title": "未超时时沿用请求",
+        "input": {
+          "now_s": 0.375,
+          "last_update_s": 0.25,
+          "timeout_s": 0.25,
+          "requested": {
+            "linear_x": -0.03,
+            "angular_z": 0.5
+          }
+        }
+      },
+      {
+        "id": "at-deadline",
+        "title": "恰好达到时限",
+        "input": {
+          "now_s": 0.5,
+          "last_update_s": 0.25,
+          "timeout_s": 0.25,
+          "requested": {
+            "linear_x": 0.04,
+            "angular_z": -0.55
+          }
+        }
+      },
+      {
+        "id": "expired",
+        "title": "超过时限",
+        "input": {
+          "now_s": 0.875,
+          "last_update_s": 0.25,
+          "timeout_s": 0.25,
+          "requested": {
+            "linear_x": 0.07,
+            "angular_z": 0.6
+          }
+        }
+      },
+      {
+        "id": "requested-stop",
+        "title": "输入已停车且仍为新消息",
+        "input": {
+          "now_s": 0.125,
+          "last_update_s": 0,
+          "timeout_s": 0.25,
+          "requested": {
+            "linear_x": 0,
+            "angular_z": 0
+          }
+        }
+      }
+    ],
+    "expected": {
+      "fresh": {
+        "linear_x": -0.03,
+        "angular_z": 0.5,
+        "stale": false
+      },
+      "at-deadline": {
+        "linear_x": 0,
+        "angular_z": 0,
+        "stale": true
+      },
+      "expired": {
+        "linear_x": 0,
+        "angular_z": 0,
+        "stale": true
+      },
+      "requested-stop": {
+        "linear_x": 0,
+        "angular_z": 0,
+        "stale": false
+      }
+    }
+  },
+  "penalty-prepare": {
+    "version": "dataset-v2",
+    "type": "json",
+    "intro": "按 width_px ÷ 2 取图像中心，相对误差由水平偏差除以图像半宽并按 4 位小数舍入。绝对偏差不超过容差时视为对正。每组提交数字 offset_px、relative_error，以及 direction（left、right 或 on_axis）。 案例输入可另存为 JSON。课程包根目录运行 py -3 -B lab.py penalty-prepare --input case.json，分别计算各案例，再按案例 ID 汇总为一个 JSON 对象。",
+    "cases": [
+      {
+        "id": "target-left",
+        "title": "半幅左侧目标",
+        "input": {
+          "width_px": 320,
+          "center_px": 112,
+          "tolerance_px": 12
+        }
+      },
+      {
+        "id": "target-right",
+        "title": "右侧明显超出容差",
+        "input": {
+          "width_px": 320,
+          "center_px": 197,
+          "tolerance_px": 12
+        }
+      },
+      {
+        "id": "tolerance-edge",
+        "title": "绝对偏差恰好落在容差端点",
+        "input": {
+          "width_px": 320,
+          "center_px": 148,
+          "tolerance_px": 12
+        }
+      },
+      {
+        "id": "fractional-center",
+        "title": "奇数图像宽度的半像素",
+        "input": {
+          "width_px": 321,
+          "center_px": 161,
+          "tolerance_px": 1
+        }
+      }
+    ],
+    "expected": {
+      "target-left": {
+        "offset_px": -48,
+        "relative_error": -0.3,
+        "direction": "left"
+      },
+      "target-right": {
+        "offset_px": 37,
+        "relative_error": 0.2313,
+        "direction": "right"
+      },
+      "tolerance-edge": {
+        "offset_px": -12,
+        "relative_error": -0.075,
+        "direction": "on_axis"
+      },
+      "fractional-center": {
+        "offset_px": 0.5,
+        "relative_error": 0.0031,
+        "direction": "on_axis"
+      }
+    }
+  },
+  "sprint-prepare": {
+    "version": "dataset-v2",
+    "type": "json",
+    "intro": "用结束帧号减起始帧号得到经过的帧数，再除以 fps 得经过的秒数。elapsed_s 按 6 位小数舍入。每个案例提交数字 elapsed_s 和 frames。 案例输入可另存为 JSON。课程包根目录运行 py -3 -B lab.py sprint-prepare --input case.json，分别计算各案例，再按案例 ID 汇总为一个 JSON 对象。",
+    "cases": [
+      {
+        "id": "starting-frame",
+        "title": "起始帧号非零",
+        "input": {
+          "start_frame": 140,
+          "finish_frame": 231,
+          "fps": 35
+        }
+      },
+      {
+        "id": "fractional-fps",
+        "title": "非整数帧率",
+        "input": {
+          "start_frame": 10,
+          "finish_frame": 99,
+          "fps": 29.97
+        }
+      },
+      {
+        "id": "same-frame",
+        "title": "起始帧和结束帧重合",
+        "input": {
+          "start_frame": 17,
+          "finish_frame": 17,
+          "fps": 30
+        }
+      },
+      {
+        "id": "one-frame",
+        "title": "相邻帧的时间间隔",
+        "input": {
+          "start_frame": 700,
+          "finish_frame": 701,
+          "fps": 120
+        }
+      }
+    ],
+    "expected": {
+      "starting-frame": {
+        "elapsed_s": 2.6,
+        "frames": 91
+      },
+      "fractional-fps": {
+        "elapsed_s": 2.969636,
+        "frames": 89
+      },
+      "same-frame": {
+        "elapsed_s": 0,
+        "frames": 0
+      },
+      "one-frame": {
+        "elapsed_s": 0.008333,
+        "frames": 1
+      }
+    }
+  }
+}

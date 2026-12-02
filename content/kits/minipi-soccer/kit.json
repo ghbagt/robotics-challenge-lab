@@ -1,0 +1,28 @@
+{
+  "id": "minipi-soccer",
+  "title": "Mini Pi+ 人形足球 · 球位与规则决策",
+  "version": "1.0.0",
+  "summary": "在同一份教学数据上复算球接地点和策略请求。只使用 Python 标准库。",
+  "files": [
+    {"path":"README.md","label":"离线讲义","description":"磁盘入口、命令、参数和两个实验"},
+    {"path":"lab.py","label":"完整源码","description":"地面投影、动作请求与课堂运行入口"},
+    {"path":"test_lab.py","label":"公开测试","description":"投影、方向、失效与对正边界"},
+    {"path":"fixtures/expected.json","label":"预期输出","description":"两关的离线基线结果"}
+  ],
+  "lessons": {
+    "minipi-soccer-calibration": {
+      "entry":"lab.py","mode":"local","description":"用去畸变接地点和课堂矩阵计算身体地面坐标。",
+      "commands":["py -3 -B lab.py minipi-soccer-calibration","py -3 -B -m unittest -v"],
+      "expected":"{\"x_m\":0.4,\"y_m\":-0.1}",
+      "inputs":["u","v","h"],"outputs":["x_m","y_m"],
+      "guideFiles":["README.md","lab.py","test_lab.py","fixtures/expected.json"]
+    },
+    "minipi-soccer-ball": {
+      "entry":"lab.py","mode":"local","description":"根据有效观测、裁判和站姿输出下一状态。",
+      "commands":["py -3 -B lab.py minipi-soccer-ball","py -3 -B -m unittest -v"],
+      "expected":"{\"action\":\"turn_right\"}",
+      "inputs":["running","stable","ball","min_confidence","max_age_ms"],"outputs":["action"],
+      "guideFiles":["README.md","lab.py","test_lab.py","fixtures/expected.json"]
+    }
+  }
+}

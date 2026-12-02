@@ -1,0 +1,5 @@
+package whu:grader;
+
+world grader {
+    export evaluate: func(request: string) -> string;
+}

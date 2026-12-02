@@ -1,0 +1,76 @@
+{
+  "id": "foundations",
+  "version": "1.0.6",
+  "title": "Python · 分段动作实作",
+  "summary": "用有符号的速度和时长计算分段动作，编写可验收的 Python 汇总函数。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "课程入口"
+    },
+    {
+      "path": "guide/python.md",
+      "label": "Python 六步讲义"
+    },
+    {
+      "path": "examples/basics/motion_values.py",
+      "label": "分段运动量完整示例"
+    },
+    {
+      "path": "starter/summarize_plan.py",
+      "label": "Python 验收起步文件"
+    },
+    {
+      "path": "scripts/check_plan.py",
+      "label": "Python 公开自测"
+    },
+    {
+      "path": "fixtures/plan-public.json",
+      "label": "公开动作计划输入与预期"
+    },
+    {
+      "path": "lab.py",
+      "label": "示例输出入口"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "示例与类型测试"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "示例预期输出"
+    }
+  ],
+  "lessons": {
+    "python": {
+      "entry": "README.md",
+      "mode": "local",
+      "description": "先运行运动量示例，再用公开输入自测所写的汇总函数。",
+      "commands": [
+        "py -3 -B lab.py python",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "默认样例前进位移 0.040 m、左转偏航 0.120 rad、停车两个量为零。",
+      "inputs": [
+        "vx 和 wz",
+        "各段时长（秒）",
+        "动作计划列表"
+      ],
+      "outputs": [
+        "逐段位移与偏航",
+        "计划汇总和末段停车状态"
+      ],
+      "files": [
+        "README.md",
+        "guide/python.md",
+        "examples/basics/motion_values.py",
+        "starter/summarize_plan.py",
+        "scripts/check_plan.py",
+        "fixtures/plan-public.json",
+        "lab.py",
+        "test_lab.py",
+        "fixtures/expected.json"
+      ]
+    }
+  }
+}

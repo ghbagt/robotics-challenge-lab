@@ -1,0 +1,9 @@
+{
+  "ros": {
+    "messages_accepted": 3,
+    "received_zero": true,
+    "simulator_zeroed": true,
+    "passed": true,
+    "reason": "zero_received"
+  }
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 562" role="img" aria-labelledby="title detail">
+  <title id="title">课堂 Twist 接收与停止确认</title>
+  <desc id="detail">发布进程向课程话题发送三帧，订阅进程核对类型和时钟。接收全零生成回执。话题不符、缺失或超时时，模拟器停止并保留失败原因。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1l7 4-7 4" fill="none" stroke="#446a72" stroke-width="1.8"/></marker>
+  </defs>
+  <rect width="708" height="562" fill="#f2f7f6"/>
+  <g font-family="Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle">
+    <text x="354" y="47" font-size="28" font-weight="700" fill="#173d49">从发送到确认停止</text>
+    <rect x="22" y="73" width="664" height="273" rx="15" fill="#ffffff" stroke="#cddfdf" stroke-width="2"/>
+    <text x="354" y="102" fill="#466972" font-size="16">两个独立进程 · 仅本机回环</text>
+    <rect x="41" y="123" width="165" height="77" rx="11" fill="#e7f1f7" stroke="#adcbd6"/>
+    <rect x="253" y="123" width="202" height="77" rx="11" fill="#edf5f4" stroke="#bed3d2"/>
+    <rect x="502" y="123" width="165" height="77" rx="11" fill="#e7f4ee" stroke="#b2d3ca"/>
+    <text x="123" y="153" fill="#244d66" font-weight="700" font-size="21">发布进程</text>
+    <text x="123" y="182" fill="#335e6c" font-size="16">写入三帧速度</text>
+    <text x="354" y="153" fill="#194d55" font-weight="700" font-size="21">固定课堂话题</text>
+    <text x="354" y="182" fill="#335e6c" font-size="16">Twist 两组向量</text>
+    <text x="584" y="153" fill="#214e42" font-weight="700" font-size="21">订阅进程</text>
+    <text x="584" y="182" fill="#335e6c" font-size="16">记录真实到达</text>
+    <path d="M212 161H244 M461 161H493" stroke="#446a72" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="354" y="227" fill="#466972" font-size="15" font-weight="700">课堂样例 · 逻辑时刻</text>
+    <path d="M106 251h496" stroke="#a7c1c2" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="123" cy="251" r="8" fill="#448399"/>
+    <circle cx="354" cy="251" r="8" fill="#448399"/>
+    <circle cx="584" cy="251" r="8" fill="#1c886f"/>
+    <text x="123" y="283" fill="#234c58" font-size="20" font-weight="700">0 ms</text>
+    <text x="354" y="283" fill="#234c58" font-size="20" font-weight="700">100 ms</text>
+    <text x="584" y="283" fill="#1b5c4e" font-size="20" font-weight="700">200 ms</text>
+    <text x="123" y="310" fill="#466972" font-size="16">前进并右转</text>
+    <text x="354" y="310" fill="#466972" font-size="16">前进并左转</text>
+    <text x="584" y="310" fill="#1b5c4e" font-size="16">全零停止帧</text>
+    <path d="M354 344v42" stroke="#446a72" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="190" y="388" width="328" height="36" rx="9" fill="#dce9ea"/>
+    <text x="354" y="413" fill="#234c58" font-size="17" font-weight="700">主题、类型、方向、时钟及末帧</text>
+    <path d="M354 427v15M181 442h346M181 441v17M527 441v17" fill="none" stroke="#446a72" stroke-width="2"/>
+    <rect x="25" y="456" width="312" height="81" rx="11" fill="#dff2ea" stroke="#aed4c6"/>
+    <rect x="371" y="456" width="312" height="81" rx="11" fill="#fff0dd" stroke="#e6c790"/>
+    <text x="181" y="488" fill="#1e5948" font-size="20" font-weight="700">收到有效全零</text>
+    <text x="181" y="517" fill="#315e54" font-size="16">正常结束 · 接收回执为真</text>
+    <text x="527" y="488" fill="#8a4b1d" font-size="20" font-weight="700">不匹配、缺帧或超时</text>
+    <text x="527" y="517" fill="#704e31" font-size="16">模拟器清零 · 保留失败原因</text>
+  </g>
+</svg>

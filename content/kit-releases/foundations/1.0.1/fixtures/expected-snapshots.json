@@ -1,0 +1,51 @@
+{
+  "scope": "local_git_experiment",
+  "baseline": {
+    "id": "1809d0c4a118dc77501f4bec8354c6723c5a1ad4",
+    "recorded_readme": "sensor_rate_hz=20",
+    "files": [
+      "README.md"
+    ]
+  },
+  "before_commit": {
+    "head": "sensor_rate_hz=20",
+    "index": "sensor_rate_hz=10",
+    "worktree": "sensor_rate_hz=5",
+    "short_status": [
+      "MM README.md",
+      "?? notes.local.txt"
+    ]
+  },
+  "staged_diff": "diff --git a/README.md b/README.md\nindex d7588c5..dac40ef 100644\n--- a/README.md\n+++ b/README.md\n@@ -1 +1 @@\n-sensor_rate_hz=20\n+sensor_rate_hz=10",
+  "unstaged_diff": "diff --git a/README.md b/README.md\nindex dac40ef..f1ed477 100644\n--- a/README.md\n+++ b/README.md\n@@ -1 +1 @@\n-sensor_rate_hz=10\n+sensor_rate_hz=5",
+  "selected_commit": {
+    "id": "79eac25ea3a8c6eb3baed7262853c0449521b388",
+    "recorded_readme": "sensor_rate_hz=10",
+    "files": [
+      "README.md"
+    ]
+  },
+  "after_selected_commit": {
+    "head": "sensor_rate_hz=10",
+    "index": "sensor_rate_hz=10",
+    "worktree": "sensor_rate_hz=5",
+    "short_status": [
+      " M README.md",
+      "?? notes.local.txt"
+    ]
+  },
+  "later_commit": {
+    "id": "5a49a8c742ad4de1e415aebf73cca23a4a3ffb2d",
+    "recorded_readme": "sensor_rate_hz=5",
+    "files": [
+      "README.md"
+    ]
+  },
+  "independent_checkout": {
+    "id": "79eac25ea3a8c6eb3baed7262853c0449521b388",
+    "readme": "sensor_rate_hz=10",
+    "clean": true,
+    "notes_present": false,
+    "remotes": []
+  }
+}

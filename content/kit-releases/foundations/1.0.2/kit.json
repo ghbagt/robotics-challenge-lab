@@ -1,0 +1,114 @@
+{
+  "id": "foundations",
+  "version": "1.0.2",
+  "title": "Docker · 镜像内容、摘要与容器实例",
+  "summary": "不依赖 Docker Engine 即可核对两份真实 OCI 归档。区分标签、摘要、解压层 DiffID 与真实运行记录。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "运行入口",
+      "description": "基本依赖、下载与离线命令。"
+    },
+    {
+      "path": "guide/docker.md",
+      "label": "图文练习讲义",
+      "description": "离线对照、重建与可选引擎练习。"
+    },
+    {
+      "path": "figures/oci-layout.png",
+      "label": "OCI 原理图",
+      "description": "索引、清单、配置、压缩层及 DiffID 的关系。"
+    },
+    {
+      "path": "oci_lab.py",
+      "label": "OCI 完整源码",
+      "description": "确定性生成、核对描述符与解压层。"
+    },
+    {
+      "path": "lab.py",
+      "label": "关卡运行入口",
+      "description": "标准库比较两份真实归档。"
+    },
+    {
+      "path": "fixtures/observation-a.txt",
+      "label": "归档 A 原始输入",
+      "description": "课程提示文本。"
+    },
+    {
+      "path": "fixtures/observation-b.txt",
+      "label": "归档 B 原始输入",
+      "description": "修改一个字节，长度保持相同。"
+    },
+    {
+      "path": "fixtures/baseline.oci.tar",
+      "label": "OCI 归档 A",
+      "description": "真实布局，含索引、清单、配置与压缩数据层。"
+    },
+    {
+      "path": "fixtures/variant.oci.tar",
+      "label": "OCI 归档 B",
+      "description": "标签和平台相同，数据层内容不同。"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "预期输出",
+      "description": "可重建归档与逐项摘要。"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "独立测试",
+      "description": "同标签对照，平台、长度、摘要、DiffID 和已有文件。"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "依赖说明",
+      "description": "本机用 Python 标准库，另有可选引擎运行。"
+    }
+  ],
+  "lessons": {
+    "docker": {
+      "entry": "oci_lab.py",
+      "mode": "local",
+      "description": "读取两个真实 OCI 归档中索引、清单、配置和压缩层的实际字节，再按讲义选择引擎运行。",
+      "commands": [
+        "py -3 -B lab.py docker",
+        "py -3 -B oci_lab.py inspect fixtures/baseline.oci.tar",
+        "py -3 -B oci_lab.py build fixtures/observation-a.txt rebuilt.oci.tar",
+        "py -3 -B -m unittest -v",
+        "docker version"
+      ],
+      "expected": "两份归档共享 lesson-v1 与 linux/amd64。修改一个字节会改变清单、配置、层描述符摘要、DiffID 和文本摘要。重建 A 保持字节一致。",
+      "inputs": [
+        "相同长度的普通文本与 OCI tar 归档",
+        "镜像索引的平台要求",
+        "各描述符给出的字节数和 SHA-256"
+      ],
+      "outputs": [
+        "读取到的引用名、平台和文本",
+        "清单、配置、压缩层及解压层摘要",
+        "归档重建结果与错误原因"
+      ],
+      "parameters": [
+        {
+          "name": "--platform",
+          "meaning": "在 inspect 时核对归档声明的目标平台。课程样例为 linux/amd64。"
+        },
+        {
+          "name": "manifest_digest / layer_diff_id",
+          "meaning": "前者标识清单内容，后者标识解压后的 tar 层。"
+        },
+        {
+          "name": "build 的 target",
+          "meaning": "只能创建新路径，方便保留原件继续比较。"
+        }
+      ],
+      "files": [
+        "guide/docker.md",
+        "oci_lab.py",
+        "figures/oci-layout.png",
+        "fixtures/expected.json",
+        "test_lab.py"
+      ]
+    }
+  }
+}

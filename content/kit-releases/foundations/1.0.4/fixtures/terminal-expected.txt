@@ -1,0 +1,20 @@
+Only the stable keys below are the same across filesystems.
+The full session path, ls time, numeric ownership and chmod outcome are observed locally.
+
+[parent]
+parent_result=parent archive
+child_from_parent=robot ready
+quoted_path=bench note
+
+[child]
+child_from_child=robot ready
+parent_from_child=parent archive
+
+[wrong_path]
+wrong_path_exit=<nonzero>
+
+[permissions]
+requested_mode=600
+permission_observation=<mode_matches_requested | mode_differs_from_request | change_unavailable>
+current_account_content=robot ready
+other_account_checked=no

@@ -1,0 +1,169 @@
+{
+  "blank": {
+    "ambiguous": [],
+    "detections": {},
+    "frame_wh": [
+      320,
+      180
+    ],
+    "roi_top_px": 45,
+    "sha256": "a5d5d6c72046d925f425a89b922b28a3f3f7e4d18f2040fce196a10cfe90c540"
+  },
+  "blue": {
+    "ambiguous": [],
+    "detections": {
+      "light_blue": {
+        "area_px": 968.0,
+        "bounds_xywh": [
+          64,
+          95,
+          45,
+          23
+        ],
+        "center_xy": [
+          86,
+          106
+        ],
+        "shape": "quadrilateral"
+      }
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "roi_top_px": 45,
+    "sha256": "8eac51719e64a144cd1e9d9c6047a7fe09355e17e92b97a03e14d82230a017bb"
+  },
+  "blue-recovery": {
+    "ambiguous": [],
+    "detections": {
+      "light_blue": {
+        "area_px": 968.0,
+        "bounds_xywh": [
+          73,
+          100,
+          45,
+          23
+        ],
+        "center_xy": [
+          95,
+          111
+        ],
+        "shape": "quadrilateral"
+      }
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "roi_top_px": 45,
+    "sha256": "308fb70cbef111b2f5aef42a29cd242b31a051ff573403712ff335a6b4505a37"
+  },
+  "noise": {
+    "ambiguous": [],
+    "detections": {},
+    "frame_wh": [
+      320,
+      180
+    ],
+    "roi_top_px": 45,
+    "sha256": "575f212803f62e523968f22d5177259d59c1bbb4db107588c0559000dae1e913"
+  },
+  "paired-red": {
+    "ambiguous": [
+      "red"
+    ],
+    "detections": {},
+    "frame_wh": [
+      320,
+      180
+    ],
+    "roi_top_px": 45,
+    "sha256": "840d4234f378f0c7ff9b1f604eb1b74c1136f4e534556c36f6226899310dbc0c"
+  },
+  "red-edge": {
+    "ambiguous": [],
+    "detections": {
+      "red": {
+        "area_px": 2380.0,
+        "bounds_xywh": [
+          87,
+          100,
+          71,
+          35
+        ],
+        "center_xy": [
+          122,
+          117
+        ],
+        "shape": "quadrilateral"
+      }
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "roi_top_px": 45,
+    "sha256": "6073a2a16b50b2d0dee8d198fb9be8b31ef1dd5d38c996df1ee3b5a62633e183"
+  },
+  "red-shape": {
+    "ambiguous": [],
+    "detections": {
+      "red": {
+        "area_px": 1584.0,
+        "bounds_xywh": [
+          141,
+          78,
+          45,
+          45
+        ],
+        "center_xy": [
+          163,
+          100
+        ],
+        "shape": "circle"
+      }
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "roi_top_px": 45,
+    "sha256": "58e0f27113445e42163ce0a3e4056b066960afb37807b7fbf4b3117749755182"
+  },
+  "top-only": {
+    "ambiguous": [],
+    "detections": {},
+    "frame_wh": [
+      320,
+      180
+    ],
+    "roi_top_px": 45,
+    "sha256": "c3e8910f828dd54b068f3bdf9ae76029567985ad43271cf354b95d45e0da9a0b"
+  },
+  "yellow": {
+    "ambiguous": [],
+    "detections": {
+      "yellow": {
+        "area_px": 1374.0,
+        "bounds_xywh": [
+          111,
+          80,
+          51,
+          52
+        ],
+        "center_xy": [
+          136,
+          106
+        ],
+        "shape": "triangle"
+      }
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "roi_top_px": 45,
+    "sha256": "64d039f22fb359a72b801dd537a36fba598059d7de470039e1190255f3072503"
+  }
+}

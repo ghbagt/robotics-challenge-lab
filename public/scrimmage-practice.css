@@ -1,0 +1,44 @@
+.learning-scrimmage { display: grid; gap: 14px; min-width: 0; }
+.scrimmage-controls, .scrimmage-results { display: grid; gap: 9px; min-width: 0; }
+.scrimmage-results[hidden] { display: none; }
+.scrimmage-controls textarea { width: 100%; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: .93rem; }
+.scrimmage-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.scrimmage-round-table { max-width: 100%; overflow-x: auto; }
+.scrimmage-round-table table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.scrimmage-round-table caption { padding: 4px 0 8px; text-align: left; font-weight: 700; }
+.scrimmage-round-table th, .scrimmage-round-table td { border-bottom: 1px solid #d8e4ef; padding: 6px; text-align: left; }
+.scrimmage-round-table td:last-child { font-weight: 720; font-variant-numeric: tabular-nums; }
+.scrimmage-round-table .btn { min-height: 38px; padding: 3px 7px; white-space: nowrap; font-size: inherit; }
+.scrimmage-round-table [aria-pressed="true"] { background: var(--learn-brand); color: #fff; border-color: var(--learn-brand); }
+.scrimmage-board { margin: 4px 0; }
+.scrimmage-grid { display: grid; grid-template-columns: repeat(var(--grid-columns, 7), minmax(0, 1fr)); gap: 3px; width: min(100%, 400px); padding: 7px; border-radius: 10px; background: #e6eef5; }
+.scrimmage-grid > span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 4px; background: #fff; font-weight: 700; color: #384d62; }
+.scrimmage-grid .wall { background: #334b61; }
+.scrimmage-grid .checkpoint { background: #fff1cc; }
+.scrimmage-grid .reached { background: #d3e9df; color: #15533c; }
+.scrimmage-grid .blocked { outline: 2px solid #bb4137; outline-offset: -2px; }
+.scrimmage-grid .robot { background: #1d5c92; color: #fff; font-size: 1.1rem; }
+.scrimmage-board figcaption { margin-top: 5px; }
+.scrimmage-playback { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.scrimmage-playback label { display: grid; gap: 1px; }
+.scrimmage-playback input { width: 100%; min-height: 26px; accent-color: var(--learn-brand); }
+.scrimmage-event { padding: 7px 10px; border-left: 3px solid var(--learn-brand); background: #fff; }
+.learning-scrimmage footer { border-top: 1px solid #d8e4ef; padding-top: 4px; }
+@media (min-width: 1100px) {
+  .scrimmage-results {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    grid-template-areas: 'rounds board' 'rounds replay' 'rounds event' 'rounds scoring';
+    align-items: start;
+    column-gap: 18px;
+  }
+  .scrimmage-round-table { grid-area: rounds; }
+  .scrimmage-board { grid-area: board; }
+  .scrimmage-grid { width: 100%; }
+  .scrimmage-playback { grid-area: replay; }
+  .scrimmage-event { grid-area: event; }
+  [data-sc-scoring] { grid-area: scoring; }
+}
+@media (max-width: 480px) {
+  .scrimmage-round-table th, .scrimmage-round-table td { padding: 4px; }
+  .scrimmage-playback .btn { padding-inline: 6px; }
+}

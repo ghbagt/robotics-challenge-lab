@@ -1,0 +1,5 @@
+{
+  "minipi-dance-clip": {"count":4,"span_s":0.1,"first_rad":0,"last_rad":0.6},
+  "minipi-dance-train": {"target_rad":0.425,"reward":0.6875,"ending":"running"},
+  "minipi-dance-replay": {"coverage":0.25,"mae_rad":0,"status":"fallen"}
+}

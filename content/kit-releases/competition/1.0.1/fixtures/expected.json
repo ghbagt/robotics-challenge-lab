@@ -1,0 +1,59 @@
+{
+  "raicom-scene": {
+    "action": "stop",
+    "reason": "observation_timed_out"
+  },
+  "penalty-prepare": {
+    "offset_px": 32,
+    "relative_error": 0.1,
+    "direction": "right"
+  },
+  "slalom-prepare": {
+    "min_clearance_cm": 16,
+    "clearance_ok": false,
+    "late_triggers": 2
+  },
+  "sprint-prepare": {
+    "elapsed_s": 5,
+    "frames": 125
+  },
+  "embodied-task": {
+    "next": "pause",
+    "reason": "observation_missing"
+  },
+  "raicom-video": {
+    "required_sequence_ok": true,
+    "missing_in_order": []
+  },
+  "penalty-video": {
+    "required_sequence_ok": true,
+    "missing_in_order": [],
+    "offset_px": 9,
+    "relative_error": 0.03,
+    "direction": "on_axis"
+  },
+  "slalom-video": {
+    "required_sequence_ok": true,
+    "missing_in_order": [],
+    "min_clearance_cm": 20,
+    "clearance_ok": true,
+    "late_triggers": 0
+  },
+  "sprint-video": {
+    "required_sequence_ok": true,
+    "missing_in_order": [],
+    "elapsed_s": 4,
+    "frames": 240
+  },
+  "embodied-video": {
+    "required_sequence_ok": true,
+    "missing_in_order": [],
+    "fault_response": "stop"
+  },
+  "rookie-scrimmage": {
+    "baseline_count": 3,
+    "variant_count": 1,
+    "baseline_mean": 6,
+    "has_required_runs": true
+  }
+}

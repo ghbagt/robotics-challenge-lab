@@ -1,0 +1,14 @@
+{
+  "source": "2026-07-30 绕桩交付材料 / provincial_slalom_2026_official_sprint_20260531_130252 / reference_official_race_logs",
+  "run_local_date": "2026-05-31",
+  "source_event_rows": 186,
+  "source_distance_rows": 48,
+  "sources": {
+    "competition_legacy_joy_sprint_20260531_130252.jsonl": "09f05e872b6b49225dfdc4f4bfc4982d154cd6ddc3c6f59ca6fabe67da51c9c9",
+    "competition_legacy_joy_sprint_20260531_130252_rush_distance.csv": "8d5f147ece74b67297318f3754ab70f38486f19976d72de0d93460e5779f533b"
+  },
+  "projected_sha256": {
+    "events.jsonl": "e3b5a5d0165db098456c493a3c023d4f6769c95cbe9838db5e89e057db51c795",
+    "distances.csv": "e10966c06f2e84c7b4714dda4d153d1b68594021d673095b3c7e648560e78e6a"
+  }
+}

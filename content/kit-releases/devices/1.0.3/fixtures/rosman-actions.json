@@ -1,0 +1,4 @@
+{
+  "frames": [{"hip": 5, "knee": 15}, {"hip": 7, "knee": 22}],
+  "limits": {"hip": [0, 12], "knee": [0, 20]}
+}

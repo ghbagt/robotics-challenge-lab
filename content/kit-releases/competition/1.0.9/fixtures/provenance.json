@@ -1,0 +1,28 @@
+{
+  "data": "Generated course fixtures, not original camera or match records",
+  "sourceInventory": [
+    {
+      "source": "人工智能大赛26年归档 · 点球 · TonyPi",
+      "filename": "82.py",
+      "sha256": "5052d28856ed8f318b1a19410a7d6ccc35aed5fd07f81f72f89f0a7d12ec022f",
+      "inventoryId": "7b53781ee1bd5d88f755004a",
+      "concepts": ["HSV purple mask", "contour size and circularity", "goal stripe width/height", "4-frame stability", "asymmetric image targets"]
+    },
+    {
+      "source": "人工智能大赛26年归档 · 点球 · TonyPi",
+      "filename": "727.py",
+      "sha256": "654ed3e269c6458094242cfe78eee3744823fb949eb33718e9e380194d17405b",
+      "inventoryId": "ff2bab009ad9264dff8e2f21",
+      "concepts": ["Independent purple range", "candidate circles from mask", "temporary target loss"]
+    },
+    {
+      "source": "人工智能大赛26年归档 · 点球 · TonyPi",
+      "filename": "README.md",
+      "inventoryId": "08db8d11c358b72a5460b5f7",
+      "concepts": ["ball stage before goal stage", "goal confirmation", "operator-visible stop"]
+    }
+  ],
+  "generator": "build_fixture.py with fixtures/blueprint.json",
+  "detector": "vision.py from the pinned local OpenCV environment",
+  "frameHashManifest": "fixtures/vision/detections.json"
+}

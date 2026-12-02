@@ -1,0 +1,9 @@
+{
+  "now_s": 0.5,
+  "last_update_s": 0.13,
+  "timeout_s": 0.28,
+  "requested": {
+    "linear_x": 0.04,
+    "angular_z": 0.7
+  }
+}

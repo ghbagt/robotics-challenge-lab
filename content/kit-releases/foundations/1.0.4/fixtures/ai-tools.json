@@ -1,0 +1,10 @@
+{
+  "baseline_failures": [
+    "dark_ball",
+    "glare"
+  ],
+  "candidate_failures": [
+    "glare",
+    "white_line"
+  ]
+}

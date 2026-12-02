@@ -1,0 +1,23 @@
+<svg viewBox="0 0 780 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description">
+<title id="title">图像观测、两帧确认与异常退出</title>
+<desc id="description">观察 [80,92] 和 [105,102]，距离 35 像素可确认，50 像素的新检测重新作为候选，丢失到 3 秒时退出。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#294c73"/></marker></defs>
+<rect width="780" height="292" rx="18" fill="#edf4f9"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#15375d">
+<text x="25" y="42" font-size="25" font-weight="bold">两帧确认与丢失退出</text>
+<g fill="#fff" stroke="#7f9cb8" stroke-width="1.5">
+<rect x="26" y="81" width="157" height="127" rx="11"/><rect x="216" y="81" width="157" height="127" rx="11"/>
+<rect x="406" y="81" width="157" height="127" rx="11"/><rect x="596" y="81" width="157" height="127" rx="11"/>
+</g>
+<g text-anchor="middle">
+<g font-size="19" font-weight="bold"><text x="105" y="115">首帧</text><text x="295" y="115">第二帧</text>
+<text x="485" y="115">位置突变</text><text x="675" y="115">丢失</text></g>
+<g font-size="15"><text x="105" y="149">[80, 92]</text><text x="295" y="149">[105, 102]</text>
+<text x="485" y="149">[155, 102]</text><text x="675" y="149">无可用中心</text>
+<text x="105" y="178">候选</text><text x="295" y="178">35 px，确认</text>
+<text x="485" y="178">50 px，重置候选</text><text x="675" y="178">等待，到期退出</text></g>
+</g>
+<g stroke="#294c73" stroke-width="2" marker-end="url(#arrow)">
+<path d="M188 145 H207"/><path d="M378 145 H397"/><path d="M568 145 H587"/></g>
+<text x="26" y="253" font-size="16">从最近一次确认开始计时。两帧须连续并小于 50 px。</text>
+</g></svg>

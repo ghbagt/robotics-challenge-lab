@@ -1,0 +1,9 @@
+{
+  "time_unit":"ms",
+  "actions":{
+    "dance1":{"frames":136,"total_ms":50400,"min_ms":100,"max_ms":1400},
+    "dance2":{"frames":227,"total_ms":67140,"min_ms":50,"max_ms":1500},
+    "dance3":{"frames":182,"total_ms":81100,"min_ms":100,"max_ms":1800},
+    "dance4":{"frames":138,"total_ms":55500,"min_ms":100,"max_ms":1100}
+  }
+}

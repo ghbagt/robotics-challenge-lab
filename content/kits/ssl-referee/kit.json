@@ -1,0 +1,54 @@
+{
+  "id": "ssl-referee",
+  "title": "RoboCup 小型组裁判通信",
+  "version": "1.0.0",
+  "summary": "在离线裁判记录中识别旧包、冲突和过期，再决定是否开放普通追球策略。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "离线教程",
+      "description": "字段、终端、样例与排错"
+    },
+    {
+      "path": "lab.py",
+      "label": "教学源码",
+      "description": "裁判包归并及策略门"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "公开测试",
+      "description": "新旧指令、重复包、冲突和时效"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "预期输出",
+      "description": "课堂基线的状态"
+    }
+  ],
+  "lessons": {
+    "ssl-referee-gate": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "用比赛记录决定是否开放普通追球策略。",
+      "commands": [
+        "py -3 -B lab.py ssl-referee-gate",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"status\":\"open_play\"}",
+      "inputs": [
+        "packets",
+        "now_ms",
+        "max_age_ms"
+      ],
+      "outputs": [
+        "status"
+      ],
+      "guideFiles": [
+        "README.md",
+        "lab.py",
+        "test_lab.py",
+        "fixtures/expected.json"
+      ]
+    }
+  }
+}

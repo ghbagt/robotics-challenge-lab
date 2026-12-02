@@ -1,0 +1,44 @@
+{
+  "source": "synthetic_course_fixture",
+  "description": "Procedural 320x240 teaching stills. No historical camera frames or match outcomes are represented.",
+  "cases": {
+    "left-ball": {"kind": "ball", "seed": 11, "objects": [
+      {"shape": "circle", "center": [171, 161], "radius": 13, "hsv": [145, 205, 158]},
+      {"shape": "rect", "from": [10, 70], "to": [94, 81], "hsv": [144, 199, 142]}
+    ]},
+    "right-ball": {"kind": "ball", "seed": 12, "objects": [
+      {"shape": "circle", "center": [242, 176], "radius": 15, "hsv": [146, 190, 185]}
+    ]},
+    "aligned-a": {"kind": "ball", "seed": 13, "objects": [
+      {"shape": "circle", "center": [207, 174], "radius": 15, "hsv": [145, 200, 180]}
+    ]},
+    "aligned-b": {"kind": "ball", "seed": 14, "objects": [
+      {"shape": "circle", "center": [210, 177], "radius": 17, "hsv": [151, 188, 90]}
+    ]},
+    "aligned-c": {"kind": "ball", "seed": 15, "objects": [
+      {"shape": "circle", "center": [214, 178], "radius": 16, "hsv": [143, 196, 163]}
+    ]},
+    "purple-strip": {"kind": "ball", "seed": 16, "objects": [
+      {"shape": "rect", "from": [45, 100], "to": [155, 110], "hsv": [146, 180, 167]}
+    ]},
+    "clipped-ball": {"kind": "ball", "seed": 17, "objects": [
+      {"shape": "circle", "center": [315, 172], "radius": 23, "hsv": [146, 196, 173]}
+    ]},
+    "goal-a": {"kind": "goal", "seed": 21, "objects": [
+      {"shape": "rect", "from": [134, 58], "to": [142, 132], "hsv": [0, 0, 210]},
+      {"shape": "rect", "from": [171, 156], "to": [290, 162], "hsv": [0, 0, 203]}
+    ]},
+    "goal-b": {"kind": "goal", "seed": 22, "objects": [
+      {"shape": "rect", "from": [138, 55], "to": [146, 132], "hsv": [0, 0, 200]}
+    ]},
+    "goal-c": {"kind": "goal", "seed": 23, "objects": [
+      {"shape": "rect", "from": [141, 57], "to": [149, 132], "hsv": [0, 0, 198]}
+    ]},
+    "goal-d": {"kind": "goal", "seed": 24, "objects": [
+      {"shape": "rect", "from": [139, 58], "to": [147, 132], "hsv": [0, 0, 214]}
+    ]},
+    "horizontal-stripe": {"kind": "goal", "seed": 25, "objects": [
+      {"shape": "rect", "from": [101, 163], "to": [251, 170], "hsv": [0, 0, 218]}
+    ]}
+  }
+}

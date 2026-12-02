@@ -1,0 +1,23 @@
+{
+  "scope": "classroom_apng_timing",
+  "source_sha256": "7d6f2f92587c916ad6fe5c12d72fc561105481581b9e7679b98fc7a0ad9cbba1",
+  "frame_count": 8,
+  "start_frame": 1,
+  "finish_frame": 5,
+  "frames": 4,
+  "start_s": 0.08,
+  "finish_s": 0.66,
+  "elapsed_s": 0.58,
+  "variable_frame_intervals": true,
+  "uniform_assumption_s": 0.515,
+  "display_start_s": [
+    0.0,
+    0.08,
+    0.2,
+    0.44,
+    0.5,
+    0.66,
+    0.76,
+    0.88
+  ]
+}

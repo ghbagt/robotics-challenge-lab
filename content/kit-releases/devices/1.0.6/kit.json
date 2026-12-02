@@ -1,0 +1,167 @@
+{
+  "id": "devices",
+  "version": "1.0.6",
+  "title": "首次实机 · 停稳证据与两轮对照",
+  "summary": "用课堂标注与真实历史日志厘清证据差异。现场证据整理使用确切 ZIP、逐帧标注和匹配的原片。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "运行入口",
+      "description": "普通电脑复算、原件和通过要求。"
+    },
+    {
+      "path": "guide/rookie-physical.md",
+      "label": "图文实训讲义",
+      "description": "分开记录三个停机时点并理解真实历史证据边界。"
+    },
+    {
+      "path": "figures/stop-evidence.png",
+      "label": "停稳证据原理图",
+      "description": "用课堂时间线解释连续外部观察。"
+    },
+    {
+      "path": "lab.py",
+      "label": "默认实验入口",
+      "description": "计算课堂对照的位移差。"
+    },
+    {
+      "path": "stop_evidence.py",
+      "label": "完整测量复算源码",
+      "description": "验证原片标注时序、参考位置和可见停稳区间。"
+    },
+    {
+      "path": "fixtures/rookie-physical.json",
+      "label": "两组课堂标注",
+      "description": "同条件的合成样例，分别移动 11.0 和 11.5 cm。"
+    },
+    {
+      "path": "fixtures/occluded.json",
+      "label": "遮挡对照",
+      "description": "回执仍在，第二轮停稳证据缺失。"
+    },
+    {
+      "path": "fixtures/historical-stop.json",
+      "label": "真实历史命令片段",
+      "description": "初始于已有绕桩课程归档，只可证明程序报告。"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "默认预期报告",
+      "description": "可复算时点、位移与差值。"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "独立单元测试",
+      "description": "覆盖录像遮挡、不同条件、片段相交和证据拒绝。"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "依赖版本",
+      "description": "Python 3.11+ 标准库。"
+    },
+    {
+      "path": "hardware/README.md",
+      "label": "现场工位手册",
+      "description": "批准参数、实际录像与撤收。",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/capture.py",
+      "label": "现场清单源码",
+      "description": "核对视频标注、工位及确切 ZIP 摘要。",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/annotations.template.json",
+      "label": "原片观测模板",
+      "description": "现场填写实际单位、测量限值、时间和帧。",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/station.template.json",
+      "label": "场地与版本模板",
+      "description": "现场审批、记录人和实际结果。",
+      "hardwareOnly": true
+    }
+  ],
+  "lessons": {
+    "rookie-physical": {
+      "entry": "stop_evidence.py",
+      "mode": "hardware",
+      "description": "比较停止请求、可见控制回执与外部共同参考点的静止观察。先离线练习，再按工位规定完成实际录像。",
+      "commands": [
+        "py -3 -B lab.py rookie-physical",
+        "py -3 -B stop_evidence.py --input fixtures/occluded.json",
+        "py -3 -B stop_evidence.py --history fixtures/historical-stop.json",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "两组课堂测量可比较，差为 0.5 cm。遮挡对照无可靠差值。历史命令仅能确认程序报告站立完成。",
+      "inputs": [
+        "录制范围内不同帧的时间与独立参考点读数",
+        "停机请求与可选控制回执的时间点",
+        "机型、环境、相同测量条件与判据"
+      ],
+      "outputs": [
+        "停止请求、回执、开始停稳及确认时刻",
+        "两次同条件完整试验的位移差",
+        "缺失证据或条件不一致的提示"
+      ],
+      "parameters": [
+        {
+          "name": "rest_window_ms",
+          "meaning": "至少持续多久才算可观察区间。现场必须按设备和工位规定填写。"
+        },
+        {
+          "name": "max_gap_ms",
+          "meaning": "允许的最大相邻实测帧间隔。遮挡或大间隔将截断连续区间。"
+        },
+        {
+          "name": "tolerance / minimum_movement",
+          "meaning": "按当前标尺和机位选用的观测误差与最小可辨运动，单位为 cm 或 deg。"
+        }
+      ],
+      "files": [
+        "README.md",
+        "guide/rookie-physical.md",
+        "figures/stop-evidence.png",
+        "lab.py",
+        "stop_evidence.py",
+        "fixtures/rookie-physical.json",
+        "fixtures/occluded.json",
+        "fixtures/historical-stop.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ],
+      "hardware": {
+        "models": [
+          "ROSMan",
+          "TonyPi Pro",
+          "SpiderPi",
+          "ROSpider",
+          "Mini Pi+"
+        ],
+        "entry": "hardware/README.md",
+        "environment": "使用当前资产实测的硬件修订、固件、OS、ROS 和控制软件版本。按厂家说明辨认型号与现场操作模式。",
+        "station": "仅限预约和确认后的工位，指导人员核对净空、人员站位、停机手段、参考标记与固定机位。",
+        "preflight": [
+          "核对机型、资产号、工作区域、线束及电池。",
+          "指导员确认可执行动作与当次外部位置观察方法。"
+        ],
+        "procedure": [
+          "由教师安排两次同条件低速试验，操作与观察分工。",
+          "在原片标注操作、停止请求和可见控制回执。保留停机后的连续清晰帧。"
+        ],
+        "observation": [
+          "条件匹配且持续清楚时再核对停稳与位移差。标注遮挡、异常和中止。"
+        ],
+        "shutdown": [
+          "遵循现场批准的停机与撤收步骤。保留异常记录，完成归位、归还和签退。"
+        ],
+        "evidence": [
+          "在教师后台关联确切 ZIP、设施及操作人；上传带时间的两次可复核观测与对应原片。"
+        ]
+      }
+    }
+  }
+}

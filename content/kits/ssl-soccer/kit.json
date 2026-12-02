@@ -1,0 +1,24 @@
+{
+  "id": "ssl-soccer",
+  "title": "RoboCup 小型组足球入门",
+  "version": "1.0.0",
+  "summary": "用裁判状态和球观测回放练习控制流程，核心练习使用 Python 标准库。",
+  "files": [
+    {"path": "README.md", "label": "离线讲义", "description": "命令、字段、计算和复跑"},
+    {"path": "lab.py", "label": "教学源码", "description": "球观测时效和停止条件"},
+    {"path": "test_lab.py", "label": "公开测试", "description": "裁判、缺失和时间边界"},
+    {"path": "fixtures/expected.json", "label": "基线输出", "description": "公开样例的预期输出"}
+  ],
+  "lessons": {
+    "ssl-ball-freshness": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "控制器以裁判状态和观测年龄决定是否接近。",
+      "commands": ["py -3 -B lab.py ssl-ball-freshness", "py -3 -B -m unittest -v"],
+      "expected": "{\"action\":\"approach\"}",
+      "inputs": ["running", "capture_ms", "now_ms", "max_age_ms"],
+      "outputs": ["action"],
+      "guideFiles": ["README.md", "lab.py", "test_lab.py", "fixtures/expected.json"]
+    }
+  }
+}

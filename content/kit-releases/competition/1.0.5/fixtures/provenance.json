@@ -1,0 +1,11 @@
+{
+  "scope": "archive_inspired_synthetic_instruction",
+  "field_verification": "pending",
+  "sources": {
+    "local_rospider_guide": {"name": "具身智能任务赛实现引导手册.docx", "sha256": "671c2a599097e13dbe4b56d11669f89d5b3edb4a202c150b219a9dbc44b661a8", "use": "stages_and_read_only_setup"},
+    "archived_rospider_orchestration": {"name": "craic_competition.py", "sha256": "8a3541b76bc1fc0d0920580bd8aa81c5502be510a607d397cba913b5c6111c14", "use": "operation_boundaries_and_order"},
+    "archived_spiderpi_pipeline": {"name": "main.py", "sha256": "612426e3b23d59a031b3f55768124461e2acc3a386bbb8bd23f8ab0b348c1b1b", "use": "different_non_ros_pipeline"},
+    "archived_spiderpi_lab": {"name": "catch.py", "sha256": "f422713e7fbec3c8e74500befbac8f2d32d2ec2c0bc91ebf7df8ba3db60ef1ab", "use": "lab_color_ranges_and_minimum_area"},
+    "archived_spiderpi_matching": {"name": "match.py", "sha256": "aefc89e41c136f47f199f2ce23af954f1e78bc7b31ad4adc39560fcb50e338a", "use": "capture_separate_command_and_result"}
+  }
+}

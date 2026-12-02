@@ -1,0 +1,35 @@
+{
+  "events": [
+    {
+      "at_ms": 0,
+      "event": "preflight",
+      "run_id": "offline-timeout",
+      "safe": true
+    },
+    {
+      "at_ms": 50,
+      "event": "frame",
+      "run_id": "offline-timeout",
+      "sample": "red-a"
+    },
+    {
+      "at_ms": 800,
+      "event": "frame",
+      "run_id": "offline-timeout",
+      "sample": "blind-a"
+    },
+    {
+      "at_ms": 3000,
+      "event": "frame",
+      "run_id": "offline-timeout",
+      "sample": "blind-b"
+    },
+    {
+      "at_ms": 3200,
+      "confirmed": true,
+      "event": "stop",
+      "run_id": "offline-timeout"
+    }
+  ],
+  "run_id": "offline-timeout"
+}

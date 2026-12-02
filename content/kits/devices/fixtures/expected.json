@@ -1,0 +1,54 @@
+{
+  "safety": {
+    "ready": false,
+    "failed_checks": [
+      "battery"
+    ]
+  },
+  "device-motion": {
+    "primary_output": "position",
+    "control_style": "teaching"
+  },
+  "image-setup": {
+    "checksum_ok": true,
+    "target_ok": true,
+    "ready": true
+  },
+  "rosman-actions": {
+    "ready": false,
+    "unsafe": [
+      {
+        "frame": 2,
+        "joint": "knee"
+      }
+    ]
+  },
+  "tonypi-actions": {
+    "changed": [
+      "light"
+    ],
+    "controlled": true,
+    "detected_delta": -2
+  },
+  "sixleg-walk": {
+    "alternating_support": true,
+    "out_of_bounds_steps": [
+      2
+    ],
+    "ready": false
+  },
+  "minipi-motion": {
+    "linear_x": 0,
+    "angular_z": 0,
+    "stale": true
+  },
+  "hardware-video": {
+    "sequence_ok": true,
+    "missing_in_order": [],
+    "environment_recorded": true
+  },
+  "rookie-physical": {
+    "complete_runs": 2,
+    "range_cm": 2
+  }
+}

@@ -1,0 +1,2 @@
+# Desktop verification: CPython 3.12 and Python standard library.
+# Read-only host tooling: Python 3.8+ with stdlib sqlite3.

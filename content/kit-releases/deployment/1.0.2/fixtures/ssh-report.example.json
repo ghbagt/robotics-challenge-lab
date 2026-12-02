@@ -1,0 +1,10 @@
+{
+  "source": "offline_fixture",
+  "challenge": "00000000",
+  "authorized": true,
+  "verification_method": "instructor_fingerprint",
+  "host_identity_confirmed": true,
+  "relative_path": "lab-practice/connection-check.txt",
+  "read_marker": "CLASSROOM_SAMPLE",
+  "signed_out": true
+}

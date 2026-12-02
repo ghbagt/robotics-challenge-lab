@@ -1,0 +1,336 @@
+{
+  "id": "competition",
+  "version": "1.0.9",
+  "title": "点球 · 对正与实际结果证据",
+  "summary": "保留原有连续对正回放，添加独立的课堂门线投影、结果复核及现场标注工具。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "课程入口",
+      "description": "完整的标准库回放和 OpenCV 复现方式"
+    },
+    {
+      "path": "lab.py",
+      "label": "时序复盘源码",
+      "description": "核对球心位置、白线连续窗口和停车标注"
+    },
+    {
+      "path": "vision.py",
+      "label": "OpenCV 提取源码",
+      "description": "读取本地图片，计算紫球和白线候选"
+    },
+    {
+      "path": "session.py",
+      "label": "本地图像批处理",
+      "description": "处理现场照片清单并保存原图摘要"
+    },
+    {
+      "path": "build_fixture.py",
+      "label": "合成场景生成器",
+      "description": "从确定的图样参数生成课件图片"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "独立测试",
+      "description": "验证图片、误检、重复帧、过期和证据绑定"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "回放依赖",
+      "description": "Python 3.11 及以上标准库"
+    },
+    {
+      "path": "requirements-vision.lock",
+      "label": "图像依赖",
+      "description": "可选的锁定 OpenCV 和 NumPy 版本"
+    },
+    {
+      "path": "guide/penalty-video.md",
+      "label": "点球验收讲义",
+      "description": "连续白线、触球和停车的证据核对"
+    },
+    {
+      "path": "guide/sources.md",
+      "label": "来源和证据边界",
+      "description": "本地 TonyPi 技术参考与合成图样说明"
+    },
+    {
+      "path": "fixtures/blueprint.json",
+      "label": "图样参数",
+      "description": "合成纹理、颜色和对象形状"
+    },
+    {
+      "path": "fixtures/provenance.json",
+      "label": "来源摘要",
+      "description": "两份历史源脚本摘要和编目编号"
+    },
+    {
+      "path": "fixtures/lineup-trace.json",
+      "label": "课堂时序样例",
+      "description": "连贯白线和停车的合成时间轴"
+    },
+    {
+      "path": "fixtures/dropout-trace.json",
+      "label": "丢失反例",
+      "description": "只改变一个白线帧"
+    },
+    {
+      "path": "fixtures/vision/detections.json",
+      "label": "检测结果",
+      "description": "OpenCV 提取的坐标、候选结果与 PNG 摘要"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "基线参考输出",
+      "description": "两关程序输出的对照结果"
+    },
+    {
+      "path": "hardware/README.md",
+      "label": "工位手册",
+      "description": "TonyPi Pro 树莓派 5 版现场步骤",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/capture.py",
+      "label": "原件绑定",
+      "description": "核对现场包并绑定录像资料摘要",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/station.example.json",
+      "label": "工位记录表",
+      "description": "本次设备状态、条件与结果",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/observations.example.json",
+      "label": "帧清单模板",
+      "description": "批量图片分析使用的输入格式",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/observations.template.csv",
+      "label": "录像记录模板",
+      "description": "记录实际观察、帧时间及停车",
+      "hardwareOnly": true
+    },
+    {
+      "path": "fixtures/vision/frames/aligned-a.png",
+      "label": "aligned-a.png",
+      "description": "320×240 程序生成图样，包含纹理与受控的形态特征"
+    },
+    {
+      "path": "fixtures/vision/frames/aligned-b.png",
+      "label": "aligned-b.png",
+      "description": "320×240 程序生成图样，包含纹理与受控的形态特征"
+    },
+    {
+      "path": "fixtures/vision/frames/aligned-c.png",
+      "label": "aligned-c.png",
+      "description": "320×240 程序生成图样，包含纹理与受控的形态特征"
+    },
+    {
+      "path": "fixtures/vision/frames/clipped-ball.png",
+      "label": "clipped-ball.png",
+      "description": "320×240 程序生成图样，包含纹理与受控的形态特征"
+    },
+    {
+      "path": "fixtures/vision/frames/goal-a.png",
+      "label": "goal-a.png",
+      "description": "320×240 程序生成图样，包含纹理与受控的形态特征"
+    },
+    {
+      "path": "fixtures/vision/frames/goal-b.png",
+      "label": "goal-b.png",
+      "description": "320×240 程序生成图样，包含纹理与受控的形态特征"
+    },
+    {
+      "path": "fixtures/vision/frames/goal-c.png",
+      "label": "goal-c.png",
+      "description": "320×240 程序生成图样，包含纹理与受控的形态特征"
+    },
+    {
+      "path": "fixtures/vision/frames/goal-d.png",
+      "label": "goal-d.png",
+      "description": "320×240 程序生成图样，包含纹理与受控的形态特征"
+    },
+    {
+      "path": "fixtures/vision/frames/horizontal-stripe.png",
+      "label": "horizontal-stripe.png",
+      "description": "320×240 程序生成图样，包含纹理与受控的形态特征"
+    },
+    {
+      "path": "fixtures/vision/frames/left-ball.png",
+      "label": "left-ball.png",
+      "description": "320×240 程序生成图样，包含纹理与受控的形态特征"
+    },
+    {
+      "path": "fixtures/vision/frames/purple-strip.png",
+      "label": "purple-strip.png",
+      "description": "320×240 程序生成图样，包含纹理与受控的形态特征"
+    },
+    {
+      "path": "fixtures/vision/frames/right-ball.png",
+      "label": "right-ball.png",
+      "description": "320×240 程序生成图样，包含纹理与受控的形态特征"
+    },
+    {
+      "path": "goal_review.py",
+      "label": "完整结果复核源码",
+      "description": "分开检查触球前对正与球门区域外部证据。"
+    },
+    {
+      "path": "build_goal_frames.py",
+      "label": "课堂图样生成源码",
+      "description": "从 JSON 标注坐标复现五张原始投影。"
+    },
+    {
+      "path": "fixtures/goal-clear.json",
+      "label": "独立清晰投影",
+      "description": "保持对正记录，外部两帧观测清楚。"
+    },
+    {
+      "path": "fixtures/goal-partial.json",
+      "label": "尾缘仍靠近边界",
+      "description": "区分球心与球体尾缘位置。"
+    },
+    {
+      "path": "fixtures/goal-occluded.json",
+      "label": "门线被遮挡",
+      "description": "有对正及停车标注，外部结果仍待查。"
+    },
+    {
+      "path": "fixtures/goal-outside.json",
+      "label": "越出门区对照",
+      "description": "球过参考线方向但不在门区框内。"
+    },
+    {
+      "path": "fixtures/expected-goal.json",
+      "label": "清晰样例输出",
+      "description": "课堂支持帧为第 10 与第 11 帧。"
+    },
+    {
+      "path": "figures/goal-review.png",
+      "label": "结果观察原理图",
+      "description": "比较来球、球心越线、完整越线。"
+    },
+    {
+      "path": "figures/before.png",
+      "label": "球体在线前",
+      "description": "第 8 帧原始课堂投影。"
+    },
+    {
+      "path": "figures/tail-on-line.png",
+      "label": "球心越过参考线",
+      "description": "第 9 帧仍与参考线相交。"
+    },
+    {
+      "path": "figures/clear.png",
+      "label": "球体完整越线",
+      "description": "第 10 帧可见球与门区关系。"
+    },
+    {
+      "path": "figures/occluded.png",
+      "label": "遮挡反例",
+      "description": "同一时点的独立观察缺失。"
+    },
+    {
+      "path": "figures/outside.png",
+      "label": "门区外反例",
+      "description": "球体在参考线后但偏出门区。"
+    },
+    {
+      "path": "test_goal_review.py",
+      "label": "独立结果测试",
+      "description": "边界、重复、遮挡、时间与图片可重建性。"
+    },
+    {
+      "path": "hardware/outcome.template.csv",
+      "label": "实训原片标注表",
+      "description": "记录真实帧、时钟、机位、结果与不确定性。",
+      "hardwareOnly": true
+    }
+  ],
+  "lessons": {
+    "penalty-video": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "保留触球前对正时序。对比外部画面中球心、球尾缘、门区和遮挡，解释为什么需要原片。",
+      "commands": [
+        "py -3 -B lab.py penalty-video",
+        "py -3 -B lab.py penalty-video --trace fixtures/dropout-trace.json",
+        "py -3 -B goal_review.py",
+        "py -3 -B goal_review.py --case fixtures/goal-occluded.json",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "合成连贯时间轴提供 3 张接近帧、4 张白线和停车记录。仅替换一张为横线以后报告白线未稳定。 清晰投影下第 10 与第 11 帧支持课堂观察。遮挡、尾缘未过或偏出门区时不确定。",
+      "inputs": [
+        "对应相机帧的检测结果",
+        "有时间戳的观察事件",
+        "实机使用对应预约时的真实录像",
+        "有稳定参考的外部画面与投影样例"
+      ],
+      "outputs": [
+        "球对正连续帧数",
+        "白线窗口",
+        "缺失、过期和未停车的原因",
+        "独立画面的支持帧和具体缺证原因"
+      ],
+      "parameters": [
+        {
+          "name": "time_ms",
+          "meaning": "与实际视频或合成记录统一基准的毫秒值。"
+        },
+        {
+          "name": "goal_window_x_px",
+          "meaning": "接触前白线连续窗的有效横向像素坐标。"
+        },
+        {
+          "name": "stop_mark",
+          "meaning": "观察者从录像独立标出的停止时间。"
+        }
+      ],
+      "files": [
+        "guide/penalty-video.md",
+        "goal_review.py",
+        "figures/goal-review.png",
+        "build_goal_frames.py",
+        "lab.py",
+        "vision.py",
+        "session.py",
+        "fixtures/lineup-trace.json",
+        "fixtures/dropout-trace.json",
+        "test_lab.py"
+      ],
+      "hardware": {
+        "models": [
+          "TonyPi Pro"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "TonyPi Pro 树莓派 5 已登记工位，核对相机、控制软件、固件和实际动作组版本。",
+        "station": "实验室已批准的场地、设备和监督人员。",
+        "preflight": [
+          "核对台账、ZIP 摘要、实际相机与标定资料。",
+          "在待机状态采集已标注左右的球图、白线、遮挡和无球对照。"
+        ],
+        "procedure": [
+          "先用现场批准的控制界面分段找球、对正和停止。",
+          "完成工位安全与对正核对后才在批准范围内触球。"
+        ],
+        "observation": [
+          "分别保存图像偏差、连续可见、真实触球和停车，计分资料使用当届实际证据。",
+          "保持同批图片、录像位置与时序记录。",
+          "核对原片标注的接触、球与门区的相对位置、视线遮挡和停止。"
+        ],
+        "shutdown": [
+          "确认已经停止并依照该工位说明复位。",
+          "交还设备并完成签退。"
+        ],
+        "evidence": [
+          "保存实际录像、图片和对应测量表。",
+          "在复测后台用原始真机 ZIP 与原件登记完成、失败或中止。"
+        ]
+      }
+    }
+  }
+}

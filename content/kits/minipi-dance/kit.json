@@ -1,0 +1,35 @@
+{
+  "id": "minipi-dance",
+  "title": "Mini Pi+ 舞蹈 · 参考动作、跟踪与复核",
+  "version": "1.0.0",
+  "summary": "三个可本机复跑的动作分析实验。使用 Python 标准库和显式标注的课堂输入。",
+  "files": [
+    {"path":"README.md","label":"课程命令与复跑","description":"入口、参数、预期输出和进阶依赖"},
+    {"path":"lab.py","label":"完整实验源码","description":"裁剪、单步追踪和回放指标"},
+    {"path":"test_lab.py","label":"公开测试","description":"样例、边界和终止条件"},
+    {"path":"fixtures/expected.json","label":"基线结果","description":"各入口预期的 JSON 输出"}
+  ],
+  "lessons": {
+    "minipi-dance-clip": {
+      "entry":"lab.py","mode":"local","description":"裁一段单关节的参考动作，核对时间和方向。",
+      "commands":["py -3 -B lab.py minipi-dance-clip","py -3 -B -m unittest -v"],
+      "expected":"{\"count\":4,\"span_s\":0.1,\"first_rad\":0,\"last_rad\":0.6}",
+      "inputs":["frames","start","end","fps","sign","offset_rad"],"outputs":["count","span_s","first_rad","last_rad"],
+      "guideFiles":["README.md","lab.py","test_lab.py","fixtures/expected.json"]
+    },
+    "minipi-dance-train": {
+      "entry":"lab.py","mode":"local","description":"复算一次策略输出的目标、奖励和结束原因。",
+      "commands":["py -3 -B lab.py minipi-dance-train","py -3 -B -m unittest -v"],
+      "expected":"{\"target_rad\":0.425,\"reward\":0.6875,\"ending\":\"running\"}",
+      "inputs":["default_rad","scale_rad","action","pose_error_rad","prev_action","fallen","elapsed_s","limit_s"],"outputs":["target_rad","reward","ending"],
+      "guideFiles":["README.md","lab.py","test_lab.py","fixtures/expected.json"]
+    },
+    "minipi-dance-replay": {
+      "entry":"lab.py","mode":"local","description":"复算对齐轨迹的覆盖、误差和跌倒状态。",
+      "commands":["py -3 -B lab.py minipi-dance-replay","py -3 -B -m unittest -v"],
+      "expected":"{\"coverage\":0.25,\"mae_rad\":0,\"status\":\"fallen\"}",
+      "inputs":["reference_rad","actual_rad","fallen","limit_rad"],"outputs":["coverage","mae_rad","status"],
+      "guideFiles":["README.md","lab.py","test_lab.py","fixtures/expected.json"]
+    }
+  }
+}

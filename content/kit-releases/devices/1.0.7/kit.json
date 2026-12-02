@@ -1,0 +1,240 @@
+{
+  "id": "devices",
+  "version": "1.0.7",
+  "title": "六足支撑、主控预检与现场观察",
+  "summary": "对照原有步态限制、支撑多边形和观察误差，再按 SpiderPi 或 ROSpider 的实际主控检查工位和停止过程。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "工程入口",
+      "description": "解压、运行、示例对照和测试"
+    },
+    {
+      "path": "guide/sixleg-walk.md",
+      "label": "六足步态实验讲义",
+      "description": "相位、坐标、边界、源代码和故障判断"
+    },
+    {
+      "path": "lab.py",
+      "label": "桌面步态检查",
+      "description": "解析 JSON，验证支撑组合，找出越界步号"
+    },
+    {
+      "path": "preflight.py",
+      "label": "只读环境预检",
+      "description": "检验机型资料分支、Linux 版本、ROS 2 环境及示例安装文件"
+    },
+    {
+      "path": "fixtures/sixleg-walk.json",
+      "label": "步态样例输入",
+      "description": "互补支撑组与一个越界步"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "步态预期输出",
+      "description": "样例基线的完整输出"
+    },
+    {
+      "path": "fixtures/preflight-pi.example.json",
+      "label": "只读预检演练输入",
+      "description": "仅用于电脑复现 ROSpider 树莓派版预检"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "自动化测试",
+      "description": "支撑边界、主控匹配、ROS 覆盖层及实测材料校验"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "运行环境",
+      "description": "桌面与随厂商镜像运行的 Python 版本"
+    },
+    {
+      "path": "hardware/README.md",
+      "label": "六足真机工位手册",
+      "description": "分机型安装版本、动作选择、停止复位、判据和交付",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/capture.py",
+      "label": "现场复测摘要工具",
+      "description": "检查现场预检及实际硬件 ZIP，计算材料摘要",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/station.example.json",
+      "label": "现场条件登记",
+      "description": "设备、版本、工位、条件、判据与结果模板",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/observations.csv",
+      "label": "原始动作记录表",
+      "description": "按时间记录支撑相位、位移、停车和异常",
+      "hardwareOnly": true
+    },
+    {
+      "path": "support_geometry.py",
+      "label": "足端支撑几何",
+      "description": "从触地点求凸包，计算投影到最近边距离并识别遮挡"
+    },
+    {
+      "path": "test_support_geometry.py",
+      "label": "支撑几何测试",
+      "description": "覆盖跨侧、同侧、临边、遮挡、退化点和旧步态输入"
+    },
+    {
+      "path": "guide/support-sources.md",
+      "label": "厂商和研究参考",
+      "description": "编号视角、厂商资料、平面假设和本地资料出处"
+    },
+    {
+      "path": "figures/support-footprint.png",
+      "label": "支撑多边形原理图",
+      "description": "跨两侧、同侧和临边使用同一课堂图幅尺度"
+    },
+    {
+      "path": "fixtures/support-baseline.json",
+      "label": "两组三角与六足过渡",
+      "description": "课堂合成触地点、质心投影和观测误差"
+    },
+    {
+      "path": "fixtures/support-same-side.json",
+      "label": "同侧支撑反例",
+      "description": "腿号互补也可能出现投影在外"
+    },
+    {
+      "path": "fixtures/support-edge.json",
+      "label": "临边观察反例",
+      "description": "比较 +2、0、−2 mm 的课堂近边情况"
+    },
+    {
+      "path": "fixtures/support-occluded.json",
+      "label": "接触遮挡反例",
+      "description": "单脚看不清时保留未知"
+    },
+    {
+      "path": "fixtures/expected-support.json",
+      "label": "支撑预期输出",
+      "description": "完整基线几何报告"
+    },
+    {
+      "path": "hardware/support-observation.template.csv",
+      "label": "工位足端观察空表",
+      "description": "按视频时间记六足接触、投影来源、观察误差和停车事件",
+      "hardwareOnly": true
+    }
+  ],
+  "lessons": {
+    "sixleg-walk": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "延续原桌面步态检查，再练习投影、最近边、临边误差和遮挡，最后对照机型开展现场观察。",
+      "commands": [
+        "py -3 -B lab.py sixleg-walk",
+        "py -3 -B support_geometry.py",
+        "py -3 -B support_geometry.py --input fixtures/support-same-side.json",
+        "py -3 -B support_geometry.py --input fixtures/support-edge.json",
+        "py -3 -B support_geometry.py --input fixtures/support-occluded.json",
+        "py -3 -B preflight.py --profile rospider-pi5 --fixture fixtures/preflight-pi.example.json",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"alternating_support\":true,\"out_of_bounds_steps\":[2],\"ready\":false}",
+      "inputs": [
+        "每相支撑腿编号",
+        "单轴足端工作区（mm）",
+        "各步足端目标（mm）",
+        "所选主控与预检环境",
+        "每帧六足可见接触、足端二维坐标、质心投影和观察误差（mm）"
+      ],
+      "outputs": [
+        "支撑组是否互补",
+        "越界步的序号",
+        "桌面约束判断",
+        "主控和 ROS 2 环境预检清单",
+        "支撑凸包、投影到最近边的带符号距离、临边或遮挡状态"
+      ],
+      "parameters": [
+        {
+          "name": "support_phases",
+          "meaning": "两组各有三只不同的腿，共同覆盖编号 1 至 6。"
+        },
+        {
+          "name": "workspace_mm",
+          "meaning": "样例中的对称单轴边界，等于边界时可通过桌面判断。"
+        },
+        {
+          "name": "targets_mm",
+          "meaning": "每步在同一参考轴上的带符号目标值，步号从 1 开始。"
+        },
+        {
+          "name": "--profile",
+          "meaning": "选择 SpiderPi 树莓派 5、ROSpider 树莓派 5、ROSpider Jetson Nano 或 ROSpider Jetson Orin 分支。"
+        },
+        {
+          "name": "feet_mm",
+          "meaning": "课堂俯视坐标。横向右为正，纵向图面上为正。同一帧的点使用相同原点和单位。"
+        },
+        {
+          "name": "contacts",
+          "meaning": "每一足填写 contact、swing 或 unknown；遮挡使用 unknown。"
+        },
+        {
+          "name": "observation_error_mm",
+          "meaning": "课堂样例的位置观察带，不能作为真实机型阈值。"
+        }
+      ],
+      "files": [
+        "guide/sixleg-walk.md",
+        "support_geometry.py",
+        "test_support_geometry.py",
+        "guide/support-sources.md",
+        "figures/support-footprint.png",
+        "fixtures/support-baseline.json",
+        "fixtures/support-same-side.json",
+        "fixtures/support-edge.json",
+        "fixtures/support-occluded.json",
+        "fixtures/expected-support.json",
+        "lab.py",
+        "preflight.py",
+        "fixtures/sixleg-walk.json",
+        "fixtures/preflight-pi.example.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ],
+      "hardware": {
+        "models": [
+          "SpiderPi",
+          "ROSpider"
+        ],
+        "entry": "hardware/README.md",
+        "environment": "SpiderPi 核对厂商 SpiderPi 上位机与对应树莓派镜像。ROSpider 按实际主控选择 Pi 5、Jetson Nano 或 Jetson Orin 分支，核对 Ubuntu 22.04、ROS 2 Humble 和厂商工作区。",
+        "station": "在预订工位，由指导人员确认操作区、防夹脚边界、围观距离和可触及的现场停机入口。",
+        "preflight": [
+          "确认资产铭牌、主控、镜像、固件、工位与硬件 ZIP SHA-256。按手册运行 preflight.py 并保存原始 JSON。",
+          "核对电池、舵机初姿、线缆与地面，在手持停机控制前清理动作范围。",
+          "对照硬件手册查看动作组或 ROS 2 示例，现场指导人员审核主控分支、程序和有效停止方式。"
+        ],
+        "procedure": [
+          "SpiderPi 使用对应上位机，在不循环的情况下，由指导人员单次执行已确认的短程步态动作组。",
+          "ROSpider 由指导人员按对应主控手册使用已审批的三角步态示例，并检查可预期的停止路径。"
+        ],
+        "observation": [
+          "记录腿编号映射、两段支撑相位、行走时长、位移、偏转与停车结果。",
+          "发现翻倒趋势、异常声响、越过边界或无法停止等情况立即按现场流程停止，并记录失败或中止原因。",
+          "用工位观察空表按视频时间标记真实腿号、触地、不确定、地面尺度与停车。只有可用的测量依据才填写投影或误差。"
+        ],
+        "shutdown": [
+          "从批准的界面停止动作并确认机身静止。重新检查指令输入、姿态和设备状态。",
+          "按工位规程恢复初始状态，下电，归还配件并签退。"
+        ],
+        "evidence": [
+          "保留同一 ZIP SHA-256、资产和机型、主控、镜像、固件、ROS、工位、判据、记录人和日期。",
+          "上传只读预检 JSON、原始观测表和完整视频。用 hardware/capture.py 生成包与原始材料的摘要。",
+          "离线样例、图示和夹带的模板不能作为现场原始材料。"
+        ]
+      }
+    }
+  }
+}

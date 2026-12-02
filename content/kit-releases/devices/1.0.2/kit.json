@@ -1,0 +1,59 @@
+{
+  "id": "devices",
+  "title": "Mini Pi+ · Twist、本机回环与 Orin 预检",
+  "version": "1.0.2",
+  "summary": "用桌面样例检查速度超时，用 Noetic 本机话题观察第一条 Twist，并按 Mini Pi+ Orin 的版本和工位记录现场证据。",
+  "files": [
+    { "path": "README.md", "label": "工程入口", "description": "解压、运行、源码目录与参考资料" },
+    { "path": "guide/minipi-motion.md", "label": "逐步实验讲义", "description": "从速度字段、过期边界到三终端回环和证据记录" },
+    { "path": "lab.py", "label": "离线超时教学源码", "description": "查看速度请求、时钟比较和超时归零" },
+    { "path": "first_twist.py", "label": "第一条 Twist", "description": "离线看消息计划，在本机独立 ROS 练习图观察短时发布和全零收尾" },
+    { "path": "listen_velocity.py", "label": "本机接收日志", "description": "用 JSONL 记录实际接收的前向与偏航速度" },
+    { "path": "ros_course.py", "label": "本机练习约束", "description": "核对 Noetic、回环地址、专用话题与唯一监听者" },
+    { "path": "course_env.sh", "label": "Noetic 练习环境", "description": "在每个终端选同一个本机 Master 并保留独立 ROS 日志" },
+    { "path": "requirements.lock", "label": "环境和依赖", "description": "标准库离线练习与 Noetic 教学镜像的依赖" },
+    { "path": "fixtures/minipi-motion.json", "label": "超时样例输入", "description": "含当前时刻、上次更新时间、超时阈值和速度请求" },
+    { "path": "fixtures/expected.json", "label": "样例预期输出", "description": "核对超时后的两个零值和 stale 标记" },
+    { "path": "test_lab.py", "label": "复现与边界测试", "description": "本机样例、精确边界、消息方向、常规中断、图隔离和现场工具测试" },
+    { "path": "hardware/README.md", "label": "实机预检与登记", "description": "适用固件、系统、只读命令、台架记录与操作回收", "hardwareOnly": true },
+    { "path": "hardware/site_preflight.py", "label": "Orin 只读预检", "description": "检查参考版控制包与获准工位的本机 Noetic 话题图", "hardwareOnly": true },
+    { "path": "hardware/capture.py", "label": "实机证据摘要工具", "description": "绑定当前实机 ZIP、机型工位和原始材料摘要", "hardwareOnly": true },
+    { "path": "hardware/station.example.json", "label": "实机工位记录模板", "description": "填写实际机型、系统、控制器、工位、判据和观察结果", "hardwareOnly": true }
+  ],
+  "lessons": {
+    "minipi-motion": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "对照速度超时边界，用本机 Noetic 指定话题验证前向、偏航和全零停止请求。",
+      "commands": [ "py -3 -B lab.py minipi-motion", "py -3 -B first_twist.py --motion turn", "py -3 -B -m unittest -v" ],
+      "expected": "{\"linear_x\":0,\"angular_z\":0,\"stale\":true}",
+      "inputs": ["now_s", "last_update_s", "timeout_s", "requested"],
+      "outputs": ["linear_x（m/s）", "angular_z（rad/s）", "stale"],
+      "parameters": [
+        { "name": "last_update_s", "meaning": "最后一次更新的速度请求时刻，使用与 now_s 同起点的秒值。" },
+        { "name": "timeout_s", "meaning": "练习使用的时间阈值，达到时立即归零。现场保护值由工位实际版本确认。" },
+        { "name": "--motion", "meaning": "forward 验证前向，turn 验证偏航。离线预览和回环发送均使用相同消息计划。" }
+      ],
+      "files": ["guide/minipi-motion.md", "lab.py", "first_twist.py", "listen_velocity.py", "ros_course.py", "course_env.sh",
+        "fixtures/minipi-motion.json", "fixtures/expected.json", "test_lab.py", "requirements.lock"],
+      "hardware": {
+        "models": ["Mini Pi+"],
+        "entry": "hardware/site_preflight.py",
+        "environment": "Mini Pi+ Orin 单机，参考厂商 motion-orin-2.1.2-20260203、ROS 1 Noetic 及同批次控制镜像。版本或架构不同先由教师匹配设备手册。",
+        "station": "已预约、教师在场的实验工位。记录实际资产号、主控板、镜像、工位和独立停止方式。",
+        "preflight": [
+          "对照现场包 SHA‑256，检查设备编号、线束、供电、起始站姿和停止入口。",
+          "用 site_preflight.py 检查对应版本的厂家文件。命令及预期字段见硬件说明。",
+          "用 --inspect-ros 只读核对已确认的本机图。观察 Twist 类型、控制器订阅者和当前速度发布者。"
+        ],
+        "procedure": [
+          "碰到版本、话题、控制器或同时发布的差异时暂停运动，请现场教师复核。",
+          "按当批教师审批的厂商入口执行短时测试，确认独立停机、手柄接管及动作净空。"
+        ],
+        "observation": ["分别记录速度请求、可见停稳、动作耗时和异常。", "保持录像连续，能看见设备台账编号、动作前状态、动作和停机。"],
+        "shutdown": ["现场人员调用获准独立停止入口并确认停稳。", "按站点要求恢复控制权、退出并交还工位，登记异常中止情况。"],
+        "evidence": ["保存预检 JSON、必要的实测日志或原始录像。", "用 capture.py 生成独立 JSON 摘要，上传同一 ZIP 对应的原件和摘要。"]
+      }
+    }
+  }
+}

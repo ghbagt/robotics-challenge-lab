@@ -1,0 +1,5 @@
+[
+  {"op": "move", "cells": 2},
+  {"op": "move", "cells": 4},
+  {"op": "stop"}
+]

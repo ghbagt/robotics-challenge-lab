@@ -1,0 +1,20 @@
+{
+  "runs": [
+    {
+      "variant": "baseline",
+      "score": 5
+    },
+    {
+      "variant": "baseline",
+      "score": 6
+    },
+    {
+      "variant": "baseline",
+      "score": 7
+    },
+    {
+      "variant": "changed",
+      "score": 5
+    }
+  ]
+}

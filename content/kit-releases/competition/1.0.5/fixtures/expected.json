@@ -1,0 +1,157 @@
+{
+  "embodied-task": {
+    "ambiguous": {
+      "paired-red": [
+        "red"
+      ]
+    },
+    "observations": {
+      "blank": {},
+      "blue": {
+        "light_blue": {
+          "area_px": 968.0,
+          "bounds_xywh": [
+            64,
+            95,
+            45,
+            23
+          ],
+          "center_xy": [
+            86,
+            106
+          ],
+          "shape": "quadrilateral"
+        }
+      },
+      "blue-recovery": {
+        "light_blue": {
+          "area_px": 968.0,
+          "bounds_xywh": [
+            73,
+            100,
+            45,
+            23
+          ],
+          "center_xy": [
+            95,
+            111
+          ],
+          "shape": "quadrilateral"
+        }
+      },
+      "noise": {},
+      "paired-red": {},
+      "red-edge": {
+        "red": {
+          "area_px": 2380.0,
+          "bounds_xywh": [
+            87,
+            100,
+            71,
+            35
+          ],
+          "center_xy": [
+            122,
+            117
+          ],
+          "shape": "quadrilateral"
+        }
+      },
+      "red-shape": {
+        "red": {
+          "area_px": 1584.0,
+          "bounds_xywh": [
+            141,
+            78,
+            45,
+            45
+          ],
+          "center_xy": [
+            163,
+            100
+          ],
+          "shape": "circle"
+        }
+      },
+      "top-only": {},
+      "yellow": {
+        "yellow": {
+          "area_px": 1374.0,
+          "bounds_xywh": [
+            111,
+            80,
+            51,
+            52
+          ],
+          "center_xy": [
+            136,
+            106
+          ],
+          "shape": "triangle"
+        }
+      }
+    },
+    "spiderpi": {
+      "accepted_requests": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ],
+      "completed_stages": [
+        "color_target",
+        "edge",
+        "shape_match"
+      ],
+      "faults": [],
+      "ignored": [],
+      "physical_verdict": "requires_original_evidence_and_teacher",
+      "status": "completed",
+      "stopped": true
+    }
+  },
+  "embodied-video": {
+    "failure": {
+      "accepted_requests": [
+        "lost",
+        "retry"
+      ],
+      "completed_stages": [],
+      "faults": [
+        {
+          "at_ms": 560,
+          "reason": "missing_ack"
+        },
+        {
+          "at_ms": 2225,
+          "reason": "missing_completion"
+        }
+      ],
+      "ignored": [
+        "unexpected:ack",
+        "unexpected:complete"
+      ],
+      "physical_verdict": "requires_original_evidence_and_teacher",
+      "status": "failed",
+      "stopped": true
+    },
+    "rospider": {
+      "accepted_requests": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ],
+      "completed_stages": [
+        "pillars",
+        "s_path",
+        "lines",
+        "shapes"
+      ],
+      "faults": [],
+      "ignored": [],
+      "physical_verdict": "requires_original_evidence_and_teacher",
+      "status": "completed",
+      "stopped": true
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "age_ms": 90,
+  "ball": {
+    "status": "ok",
+    "center_px": [
+      96,
+      96
+    ]
+  },
+  "line": {
+    "status": "ok",
+    "orientation_deg": 81.383,
+    "row_support": 123
+  }
+}

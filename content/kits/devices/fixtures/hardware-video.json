@@ -1,0 +1,26 @@
+{
+  "asset_id": "training-demo",
+  "firmware": "example",
+  "timeline": [
+    {
+      "event": "preflight",
+      "time_s": 0
+    },
+    {
+      "event": "start",
+      "time_s": 2
+    },
+    {
+      "event": "move",
+      "time_s": 3
+    },
+    {
+      "event": "stop",
+      "time_s": 5
+    },
+    {
+      "event": "cleanup",
+      "time_s": 9
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "source_projection_sha256": "e3b5a5d0165db098456c493a3c023d4f6769c95cbe9838db5e89e057db51c795",
+  "scope": "historical_command_log_excerpt",
+  "events": [
+    {
+      "time_ms": 32863.747,
+      "event": "final_stand_done",
+      "mission_index": 2
+    },
+    {
+      "time_ms": 32863.926,
+      "event": "final_done",
+      "mission_index": 2
+    },
+    {
+      "time_ms": 32864.028,
+      "event": "competition_done",
+      "mission_index": 2
+    }
+  ],
+  "archive_date": "2026-05-31",
+  "source_kit": "competition 1.0.2"
+}

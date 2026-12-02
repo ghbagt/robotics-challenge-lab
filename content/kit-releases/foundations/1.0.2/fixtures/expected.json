@@ -1,0 +1,40 @@
+{
+  "docker": {
+    "scope": "offline_oci_layout",
+    "same_reference": true,
+    "same_platform": true,
+    "changed": [
+      "manifest_digest",
+      "config_digest",
+      "layer_blob_digest",
+      "layer_diff_id",
+      "observation_sha256"
+    ],
+    "samples": [
+      {
+        "scope": "offline_oci_layout",
+        "reference": "lesson-v1",
+        "platform": "linux/amd64",
+        "archive_sha256": "sha256:c1731e2d6d003f384fda9e142f057a1b9254de6209206e3d18c19a47f97fcc10",
+        "manifest_digest": "sha256:f2228ea59f5d30e339509ca2f76d22d3887d97c5cee3bca5c7c9fe3972278081",
+        "config_digest": "sha256:edec64489b127f084664c8f1f8b947c146a60e4778ae1d90c7aa09739a4af4c2",
+        "layer_blob_digest": "sha256:37b0de5ad2304cf77d6829ff3533b65fed95ccc4fa92086700b7a191d8676e86",
+        "layer_diff_id": "sha256:3d7de44bdc22f7ce38e29c83371f1dc017c777b1c3bc598ddfee6554dd12dada",
+        "observation_sha256": "sha256:14e1f245e939477d2435fd318aa79de9fcb722a32798a442a1829b9b50d0c764",
+        "observation": "course sensor ready=1\n"
+      },
+      {
+        "scope": "offline_oci_layout",
+        "reference": "lesson-v1",
+        "platform": "linux/amd64",
+        "archive_sha256": "sha256:3cc0e35a35d4001386c1ce47c3fb9196258c873e4077906a7cc01e98070fb98a",
+        "manifest_digest": "sha256:1fbbf93bc7d44c026efeaacc0cb65bc51e2718964affacb307a009e674c6b706",
+        "config_digest": "sha256:8c919009e543f9be0f870fafc54ff9c661c4f8e01e101bc4a8413084a6f0d264",
+        "layer_blob_digest": "sha256:012590304d7da9a01f3b936f512cb9a6e74939e8ca67fe7d0e7184d99d0b3579",
+        "layer_diff_id": "sha256:013b56f38f036f2df387858e0d6baa99adcea659041391d8240d3bd8705f95ad",
+        "observation_sha256": "sha256:5c57a8806a4bd669451b19980637fbf20763ec490722ba3a3487aacc34f49b7f",
+        "observation": "course sensor ready=0\n"
+      }
+    ]
+  }
+}

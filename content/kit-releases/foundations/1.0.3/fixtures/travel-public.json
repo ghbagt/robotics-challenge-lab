@@ -1,0 +1,7 @@
+[
+  { "id": "forward", "speed": 0.18, "duration": 0.75, "expected_m": 0.135 },
+  { "id": "reverse", "speed": -0.12, "duration": 1.25, "expected_m": -0.15 },
+  { "id": "zero-speed", "speed": 0, "duration": 2.4, "expected_m": 0 },
+  { "id": "zero-time", "speed": -0.4, "duration": 0, "expected_m": 0 },
+  { "id": "small-fraction", "speed": 0.0123, "duration": 0.4567, "expected_m": 0.00561741 }
+]

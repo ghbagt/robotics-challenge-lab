@@ -1,0 +1,125 @@
+{
+  "cases": {
+    "arena-both": {
+      "hue_bands": [
+        [
+          0,
+          10
+        ],
+        [
+          170,
+          179
+        ]
+      ],
+      "input": "arena",
+      "legacy_shape_candidate": {
+        "area_px2": null,
+        "center_px": null,
+        "status": "missing"
+      },
+      "mask_centroid_px": [
+        149.26,
+        194.045
+      ],
+      "mask_pixels": 16702,
+      "raw_pixels_per_band": [
+        12,
+        16754
+      ],
+      "reference_object": "red_cylinder",
+      "sat_min": 110,
+      "value_min": 70
+    },
+    "camera-both": {
+      "hue_bands": [
+        [
+          0,
+          10
+        ],
+        [
+          170,
+          179
+        ]
+      ],
+      "input": "camera",
+      "legacy_shape_candidate": {
+        "area_px2": 8437.5,
+        "center_px": [
+          123.75,
+          50.4
+        ],
+        "status": "ok"
+      },
+      "mask_centroid_px": [
+        123.761,
+        50.369
+      ],
+      "mask_pixels": 8621,
+      "raw_pixels_per_band": [
+        7,
+        8646
+      ],
+      "reference_object": "red_cylinder",
+      "sat_min": 110,
+      "value_min": 70
+    },
+    "camera-low-only": {
+      "hue_bands": [
+        [
+          0,
+          10
+        ]
+      ],
+      "input": "camera",
+      "legacy_shape_candidate": {
+        "area_px2": null,
+        "center_px": null,
+        "status": "missing"
+      },
+      "mask_centroid_px": null,
+      "mask_pixels": 0,
+      "raw_pixels_per_band": [
+        7
+      ],
+      "reference_object": "red_cylinder",
+      "sat_min": 110,
+      "value_min": 70
+    },
+    "camera-relaxed-s": {
+      "hue_bands": [
+        [
+          0,
+          10
+        ],
+        [
+          170,
+          179
+        ]
+      ],
+      "input": "camera",
+      "legacy_shape_candidate": {
+        "area_px2": null,
+        "center_px": null,
+        "status": "missing"
+      },
+      "mask_centroid_px": [
+        226.783,
+        136.195
+      ],
+      "mask_pixels": 59823,
+      "raw_pixels_per_band": [
+        50718,
+        9573
+      ],
+      "reference_object": "red_cylinder",
+      "sat_min": 30,
+      "value_min": 70
+    }
+  },
+  "inputs": {
+    "arena": "3ef6d1977a5ea57f55ce8e3305d1c253c7fbc24460e7581e3fdc4692fcf35635",
+    "camera": "5fc16390c4eae212499b37156e8a01893c4e854fc4ec9f7cb7dbc95535bd9d31"
+  },
+  "opencv": "4.11.0",
+  "scope": "archived_crops_pixel_comparison"
+}

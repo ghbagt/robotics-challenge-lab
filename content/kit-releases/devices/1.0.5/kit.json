@@ -1,0 +1,177 @@
+{
+  "id": "devices",
+  "version": "1.0.5",
+  "title": "镜像、目标介质与首次启机",
+  "summary": "用同尺寸文本对照核验 SHA-256，独立核对主控板、目标介质及回退。现场写入由指定工位人员监督。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "运行入口",
+      "description": "离线预检、边界和复现方法"
+    },
+    {
+      "path": "guide/image-setup.md",
+      "label": "逐步讲义",
+      "description": "只读预检、镜像分支、参数和排查"
+    },
+    {
+      "path": "figures/image-preflight.png",
+      "label": "写入前后原理图",
+      "description": "文件、介质与冷启动三处独立核对"
+    },
+    {
+      "path": "lab.py",
+      "label": "完整预检源码",
+      "description": "读取样例字节并逐项比较"
+    },
+    {
+      "path": "fixtures/training.txt",
+      "label": "相符的样例文件",
+      "description": "同一长度对照的一号文本文件"
+    },
+    {
+      "path": "fixtures/altered.txt",
+      "label": "同尺寸不同内容的样例",
+      "description": "只修改内容后的二号文本文件"
+    },
+    {
+      "path": "fixtures/reference.json",
+      "label": "课件参考值",
+      "description": "外部给定范围、身份和预期摘要"
+    },
+    {
+      "path": "fixtures/observation.json",
+      "label": "课件观察",
+      "description": "独立填写的设备和标签观察"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "预期报告",
+      "description": "默认命令产生的可复查结果"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "独立测试",
+      "description": "校验边界、写保护提示及归档门槛"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "依赖锁定",
+      "description": "标准库，Python 3.11+"
+    },
+    {
+      "path": "hardware/README.md",
+      "label": "监督下的实训流程",
+      "description": "实际主控、介质、写入、冷启动和恢复",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/capture.py",
+      "label": "证据清单源码",
+      "description": "校对现场原件与工位 ZIP",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/reference.template.json",
+      "label": "批准值模板",
+      "description": "从官方说明及备份台账填写",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/observation.template.json",
+      "label": "现场观察模板",
+      "description": "独立读取目标和原始介质标签",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/first-boot.template.json",
+      "label": "首次启动模板",
+      "description": "记录实际验写与冷启动现象",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/station.template.json",
+      "label": "后台现场记录模板",
+      "description": "设备与工位环境、通过判据及结果",
+      "hardwareOnly": true
+    }
+  ],
+  "lessons": {
+    "image-setup": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "离线逐项核对已知文件和工位观察。改变一个变量，看待检查的项目如何变化。",
+      "commands": [
+        "py -3 -B lab.py image-setup",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "正常练习的 scope 为 classroom_fixture，preflight_match 为 true。换成同尺寸的 altered.txt 后，只有 sha256 不匹配，退出码为 1。",
+      "inputs": [
+        "普通文件的实际字节",
+        "批准参考中的 SHA-256、文件字节数、机型、主控和台账编号",
+        "独立观察的工位、目标标签、原件及是否为启动/系统盘"
+      ],
+      "outputs": [
+        "实际文件摘要与字节数",
+        "逐项对照与不一致字段",
+        "classroom_fixture 或 station_observation 范围"
+      ],
+      "parameters": [
+        {
+          "name": "expected_sha256",
+          "meaning": "从发布或指导员确认的参考取得的 64 位十六进制摘要。"
+        },
+        {
+          "name": "target_id / original_id",
+          "meaning": "台账中分别对应空白备件和保留的原始启动介质，现场独立识别。"
+        },
+        {
+          "name": "controller / storage_type",
+          "meaning": "按板卡版本匹配启动介质。ROSpider 树莓派 5 用 microSD，Jetson Orin 用 M.2 NVMe SSD。"
+        }
+      ],
+      "files": [
+        "README.md",
+        "guide/image-setup.md",
+        "figures/image-preflight.png",
+        "lab.py",
+        "fixtures/training.txt",
+        "fixtures/altered.txt",
+        "fixtures/reference.json",
+        "fixtures/observation.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ],
+      "hardware": {
+        "models": [
+          "ROSMan",
+          "TonyPi Pro",
+          "SpiderPi",
+          "ROSpider",
+          "Mini Pi+"
+        ],
+        "entry": "hardware/README.md",
+        "environment": "按已预约设备查实际主控、固件、系统和 ROS。ROSpider 对照对应厂商分支，其他型号按当前设备手册及工位台账确认。",
+        "station": "老师分配的备件与写入工位。保留已知能启动的原件或受控备件，现场独立识别目标和系统盘。",
+        "preflight": [
+          "确认授权镜像版本、实际文件 SHA-256 与字节数。",
+          "核对台账机身、主控、介质类型及标签，确认目标不是系统盘或原始介质。"
+        ],
+        "procedure": [
+          "指导员复核通过后，按该主控专用厂商手册操作并等工具完成写入校验。",
+          "按机型规范保持安全状态冷启动，记录显示、系统、ROS 及异常。"
+        ],
+        "observation": [
+          "留存现场写入验证、实机启动画面或原始日志，并记录目标与原始介质的编号。"
+        ],
+        "shutdown": [
+          "异常时停止，保留失败日志；按指导员流程下电还原原件，完成工位台账。"
+        ],
+        "evidence": [
+          "上传实际工位的只读预检、首次启动记录、现场原件及对应 ZIP SHA-256。允许登记失败或中止。"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "authorized": true,
+  "before": {"resource_alias": "training-check", "status": 403, "result": "denied"},
+  "after": {"resource_alias": "training-check", "status": 200, "result": "course_page"}
+}

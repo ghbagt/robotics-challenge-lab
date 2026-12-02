@@ -1,0 +1,225 @@
+{
+  "ai-tools": {
+    "scenario-v2": {
+      "assessment": {
+        "version": "scenario-v2",
+        "type": "multi_choice",
+        "intro": "审查一次 AI 辅助排错记录，判断证据是否足以支持代码改动。",
+        "questions": [
+          {
+            "id": "prompt",
+            "prompt": "视觉练习在一张授权样图上给出 0 个白线点，预期大于 15。什么材料适合给辅助工具分析？",
+            "options": [
+              "带课程账号和原始内网路径的完整调试录像",
+              "已脱敏的最小代码片段、样图类别、当前阈值、预期与实际输出",
+              "未公开赛题和整份训练数据，便于工具猜目标"
+            ],
+            "correct": "已脱敏的最小代码片段、样图类别、当前阈值、预期与实际输出",
+            "feedback": "只传递可公开的最小输入与失败证据，按同一条件记录阈值、预期和实际输出。"
+          },
+          {
+            "id": "comparison",
+            "prompt": "AI 建议同时改色彩通道和裁剪窗口。怎样判断究竟是哪一个改动起作用？",
+            "options": [
+              "选择描述更详细的建议，不需要运行",
+              "换一张更容易检测的图片，改完两个参数再比较",
+              "保持原样图与配置，先分别只改一个变量，再比较掩膜和支撑点"
+            ],
+            "correct": "保持原样图与配置，先分别只改一个变量，再比较掩膜和支撑点",
+            "feedback": "找出独立的假设和证伪条件。输入与其余参数保持不变才能判定单项影响。"
+          },
+          {
+            "id": "evidence",
+            "prompt": "修改后原样图从 0 点变成 28 点。哪份提交记录更完整？",
+            "options": [
+              "提供修改前后输出、预期通过条件以及至少一张无目标样图的检查结果",
+              "只写 AI 解释通顺，因此结论可靠",
+              "只记录 28 点，省略原始结果和边界输入"
+            ],
+            "correct": "提供修改前后输出、预期通过条件以及至少一张无目标样图的检查结果",
+            "feedback": "成功样例验证下限，无目标样例可检查是否引入误检。记录两类观测帮助复查。"
+          }
+        ]
+      },
+      "prompt": "审查一次 AI 辅助排错记录，判断证据是否足以支持代码改动。"
+    }
+  },
+  "safety": {
+    "scenario-v2": {
+      "assessment": {
+        "version": "scenario-v2",
+        "type": "multi_choice",
+        "intro": "根据工位检查记录判断哪些步骤可以继续，并为实际操作留下可复核的证据。",
+        "questions": [
+          {
+            "id": "battery",
+            "prompt": "断电检查时发现电池外壳鼓胀，外接充电器尚未连接。下一步是什么？",
+            "options": [
+              "先用充电器判断电池能否正常充电",
+              "停止上电和充电，保持安全距离并报告助教",
+              "把电池装回去，只做一次短动作"
+            ],
+            "correct": "停止上电和充电，保持安全距离并报告助教",
+            "feedback": "复查上电前异常的处置顺序。电池外观异常时，作业必须停留在断电检查阶段。"
+          },
+          {
+            "id": "space",
+            "prompt": "电池外观正常，电压标签与台账一致。但同组同学正在伸手调整动作范围内的一根线。此时如何处理？",
+            "options": [
+              "等待人员和线材退出运动范围，由助教复核初姿与急停",
+              "保持原状，以最低速度开始动作",
+              "由同学握住线材，同时让机器人做短动作"
+            ],
+            "correct": "等待人员和线材退出运动范围，由助教复核初姿与急停",
+            "feedback": "核对夹点、人员位置、线材和急停。低速无法取消人手处于运动区域时的风险。"
+          },
+          {
+            "id": "trace",
+            "prompt": "哪条记录能让下一班复核本次用前检查和签退？",
+            "options": [
+              "只记「设备一切正常」",
+              "只保存动作视频，不记是否断电",
+              "记录设备和电池编号、检查结果、就地停机方式以及结束状态"
+            ],
+            "correct": "记录设备和电池编号、检查结果、就地停机方式以及结束状态",
+            "feedback": "从下一位使用者的角度核对设备、电池、用前状态和恢复状态是否都能对应。"
+          }
+        ]
+      },
+      "prompt": "根据工位检查记录判断哪些步骤可以继续，并为实际操作留下可复核的证据。"
+    }
+  },
+  "rookie-first": {
+    "auto-multi_choice-v1": {
+      "assessment": {
+        "type": "multi_choice",
+        "questions": [
+          {
+            "id": "file",
+            "prompt": "找不到 hello.py，第一件事做什么？",
+            "options": [
+              "检查当前目录和文件名",
+              "去实验室重启机器人",
+              "忽略提示直接进入下一课"
+            ],
+            "correct": "检查当前目录和文件名"
+          },
+          {
+            "id": "run",
+            "prompt": "保存新的 print 内容后，应怎样验证改动？",
+            "options": [
+              "重新运行 hello.py 并检查输出",
+              "只改终端历史命令",
+              "关闭终端即可"
+            ],
+            "correct": "重新运行 hello.py 并检查输出"
+          }
+        ]
+      },
+      "prompt": "根据练习结果回答每一道题，全部正确后通过。"
+    }
+  },
+  "linux": {
+    "scenario-v2": {
+      "assessment": {
+        "version": "scenario-v2",
+        "type": "multi_choice",
+        "intro": "在自己的练习目录判断命令结果。目标文件固定为 lab-practice/result.txt，样例内容为 robot ready。",
+        "questions": [
+          {
+            "id": "relative",
+            "prompt": "终端当前目录已经是 /home/student/lab-practice。哪条命令可直接读出 robot ready？",
+            "options": [
+              "cat lab-practice/result.txt",
+              "cat ../result.txt",
+              "cat ./result.txt"
+            ],
+            "correct": "cat ./result.txt",
+            "feedback": "先用 pwd 确认当前目录，区分文件在本级、子目录或父目录。"
+          },
+          {
+            "id": "permissions",
+            "prompt": "ls -l result.txt 显示 -rw-------，文件属主是 student。以 student 运行时可确定哪件事？",
+            "options": [
+              "能读取和修改文件，普通非属主没有从此文件权限位取得读权限",
+              "所有组员都能读取，但只有 student 能执行",
+              "student 只能执行，不能读文本"
+            ],
+            "correct": "能读取和修改文件，普通非属主没有从此文件权限位取得读权限",
+            "feedback": "把权限位按属主、组和其他人分组。r、w、x 分别对应读、写、执行。"
+          },
+          {
+            "id": "evidence",
+            "prompt": "已执行 cd .. 返回 /home/student。哪组证据同时核对了当前工作目录、相对路径和真实内容？",
+            "options": [
+              "ls 的输出中出现 lab-practice，截图到此为止",
+              "依次保存 pwd、ls -l lab-practice/result.txt 和 cat lab-practice/result.txt 的输出",
+              "只保存 mkdir -p lab-practice 的命令，不运行它"
+            ],
+            "correct": "依次保存 pwd、ls -l lab-practice/result.txt 和 cat lab-practice/result.txt 的输出",
+            "feedback": "目录的存在并不能确认文件已写入。检查路径、目标文件和实际输出三个层级。"
+          }
+        ]
+      },
+      "prompt": "在自己的练习目录判断命令结果。目标文件固定为 lab-practice/result.txt，样例内容为 robot ready。"
+    }
+  },
+  "python": {
+    "dataset-v2": {
+      "assessment": {
+        "version": "dataset-v2",
+        "type": "json",
+        "intro": "对每组恒定速度与非负持续时间计算带符号的理想位移，按 6 位小数舍入。每个案例提交含数字 travel_m 的对象。speed 的单位为 m/s，duration 为 s。 案例输入可另存为 JSON。课程包根目录运行 py -3 -B lab.py python --input case.json，分别计算各案例，再按案例 ID 汇总为一个 JSON 对象。",
+        "cases": [
+          {
+            "id": "forward",
+            "title": "恒速正向行程",
+            "input": {
+              "speed": 0.125,
+              "duration": 1.6
+            }
+          },
+          {
+            "id": "reverse",
+            "title": "反向行程保留符号",
+            "input": {
+              "speed": -0.14,
+              "duration": 0.75
+            }
+          },
+          {
+            "id": "stationary",
+            "title": "速度为零",
+            "input": {
+              "speed": 0,
+              "duration": 4.25
+            }
+          },
+          {
+            "id": "zero-time",
+            "title": "时间为零",
+            "input": {
+              "speed": 0.75,
+              "duration": 0
+            }
+          }
+        ],
+        "expected": {
+          "forward": {
+            "travel_m": 0.2
+          },
+          "reverse": {
+            "travel_m": -0.105
+          },
+          "stationary": {
+            "travel_m": 0
+          },
+          "zero-time": {
+            "travel_m": 0
+          }
+        }
+      },
+      "prompt": "对每组恒定速度与非负持续时间计算带符号的理想位移，按 6 位小数舍入。每个案例提交含数字 travel_m 的对象。speed 的单位为 m/s，duration 为 s。 案例输入可另存为 JSON。课程包根目录运行 py -3 -B lab.py python --input case.json，分别计算各案例，再按案例 ID 汇总为一个 JSON 对象。"
+    }
+  }
+}

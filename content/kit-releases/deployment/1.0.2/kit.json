@@ -1,0 +1,79 @@
+{
+  "id": "deployment",
+  "title": "课程连接验证",
+  "version": "1.0.2",
+  "summary": "用本地公钥和回环 HTTP 观察练习 SSH 与 VPN 验收，再到教师分配的环境完成授权操作。",
+  "files": [
+    {"path": "README.md", "label": "解包与运行", "description": "从空目录开始，说明每关入口和观察范围"},
+    {"path": "lab.py", "label": "完整比较程序", "description": "本地 Ed25519 摘要、SSH 指纹和课程页面观测对照"},
+    {"path": "course_report.py", "label": "验收记录整理", "description": "把人工观察转换为网页验收所需的最少字段"},
+    {"path": "vpn_loopback.py", "label": "回环 HTTP 对照", "description": "同一本机 URL 的成功页、登录页和重定向"},
+    {"path": "example-ssh.conf", "label": "OpenSSH 本机查看配置", "description": "用于 -G 检查严格核对与独立信任文件"},
+    {"path": "requirements.lock", "label": "环境版本", "description": "本地验证使用的 Python 版本"},
+    {"path": "test_lab.py", "label": "复现与边界测试", "description": "覆盖样例、错误指纹、授权和页面差异"},
+    {"path": "guide/ssh.md", "label": "SSH 实验讲义", "description": "计算指纹、查看有效配置和课程授权读取"},
+    {"path": "guide/vpn.md", "label": "VPN 实验讲义", "description": "从回环对照到真实课程页面的单变量验证"},
+    {"path": "fixtures/ssh.json", "label": "匹配指纹样例", "description": "完整 OpenSSH SHA256 摘要"},
+    {"path": "fixtures/ssh-mismatch.json", "label": "不匹配指纹样例", "description": "使用另一公开测试向量的摘要验证拦截"},
+    {"path": "fixtures/offline-host.pub", "label": "公开测试向量", "description": "OpenSSH 格式的 RFC 8032 Ed25519 公开向量"},
+    {"path": "fixtures/offline-known-hosts.txt", "label": "示例信任条目", "description": "只供无效保留域名配置的本机说明"},
+    {"path": "fixtures/vpn.json", "label": "匹配课程页样例", "description": "同一课程资源接入前后观察"},
+    {"path": "fixtures/vpn-login.json", "label": "只到登录页样例", "description": "仍得 200，利用页面特征辨别未完成"},
+    {"path": "fixtures/expected.json", "label": "默认期望输出", "description": "与两个关卡的基线运行结果对照"},
+    {"path": "fixtures/ssh-report.example.json", "label": "SSH 记录模板", "description": "公开标记、身份核对方法和退出记录的示例"},
+    {"path": "fixtures/vpn-report.example.json", "label": "VPN 记录模板", "description": "资源代号、前后条件及公开页面标记的示例"}
+  ],
+  "lessons": {
+    "ssh": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "在本机计算一份公开示例公钥的 SHA256 摘要，练习独立确认 SSH 主机身份。教师分配主机后完成文件读取并提交证据。",
+      "commands": [
+        "py -3 -B lab.py ssh",
+        "py -3 -B lab.py ssh --input fixtures/ssh-mismatch.json",
+        "py -3 -B lab.py ssh --public-key fixtures/offline-host.pub",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": [
+        "相同摘要且有授权时 identity_match 和 may_proceed 均为 true",
+        "不匹配的摘要使两个判断均为 false",
+        "Python 计算的完整摘要与 OpenSSH 本机输出一致"
+      ],
+      "inputs": ["教师独立发布的指纹、客户端观察的指纹、课程授权", "可选的本地 Ed25519 公钥"],
+      "outputs": ["指纹一致性、授权后是否可继续", "公钥摘要与填写好的验收报告"],
+      "parameters": [
+        {"name": "instructor_fingerprint", "meaning": "学员根据教师渠道记录的完整公钥摘要"},
+        {"name": "client_fingerprint", "meaning": "客户端显示或从本地公钥算出的完整摘要"},
+        {"name": "authorized", "meaning": "仅在课程已经明确分配目标时填写 true"}
+      ],
+      "files": ["guide/ssh.md", "lab.py", "example-ssh.conf", "course_report.py", "fixtures/ssh.json",
+        "fixtures/ssh-mismatch.json", "fixtures/offline-host.pub", "fixtures/offline-known-hosts.txt",
+        "fixtures/ssh-report.example.json", "fixtures/expected.json", "test_lab.py", "requirements.lock"]
+    },
+    "vpn": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "用本机 HTTP 回环观察同一资源的前后状态，识别 200 登录页或重定向。再在教师指定的课程 VPN 使用同一方法记录。",
+      "commands": [
+        "py -3 -B lab.py vpn",
+        "py -3 -B vpn_loopback.py --after ready --output ready.json",
+        "py -3 -B lab.py vpn --input ready.json",
+        "py -3 -B vpn_loopback.py --after login"
+      ],
+      "expected": [
+        "默认样例的 same_resource、access_changed、observed_authorized_access 均为 true",
+        "登录页也会给出 200，页面结果字段可判定课程内容尚未出现"
+      ],
+      "inputs": ["课程授权，访问同一资源的两份页面记录", "可选本机 HTTP 场景"],
+      "outputs": ["前后是否为同一资源、是否变化、接入后是否观察到课程页", "课程提交摘要"],
+      "parameters": [
+        {"name": "resource_alias", "meaning": "教师指定的短资源代号，前后记录相同"},
+        {"name": "status", "meaning": "真实返回的 HTTP 状态，无响应则写 null"},
+        {"name": "result", "meaning": "根据页面实际内容填写课程、登录、重定向等状态"}
+      ],
+      "files": ["guide/vpn.md", "lab.py", "vpn_loopback.py", "course_report.py", "fixtures/vpn.json",
+        "fixtures/vpn-login.json", "fixtures/vpn-report.example.json", "fixtures/expected.json",
+        "test_lab.py", "requirements.lock"]
+    }
+  }
+}

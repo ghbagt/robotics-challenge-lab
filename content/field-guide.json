@@ -1,0 +1,605 @@
+{
+  "track": {
+    "id": "rookie-to-race",
+    "title": "零基础到上场 · 机器人项目训练营",
+    "category": "新手必修",
+    "description": "从在电脑运行第一段程序开始，经过桌面模拟、视觉与ROS、项目复现、现场操作和模拟赛验收，交付队友能独立复跑的参赛版本。",
+    "hardware": "普通电脑起步，实机阶段使用赛道指定机器人",
+    "software": "Python · ROS · OpenCV · Git",
+    "models": [
+      "Mini Pi+"
+    ],
+    "requirement": "完成自动验收与四项视频验收后，再按实际机型选专项路线、参加组队并用当届规则做评分对照。",
+    "lessons": [
+      "rookie-first",
+      "safety",
+      "rookie-route",
+      "rookie-python-travel",
+      "rookie-message",
+      "rookie-vision-record",
+      "rookie-reproduce",
+      "rookie-decision",
+      "rookie-physical",
+      "rookie-scrimmage"
+    ],
+    "requiredLessons": [
+      "rookie-first",
+      "safety",
+      "rookie-route",
+      "rookie-message",
+      "rookie-vision-record",
+      "rookie-reproduce",
+      "rookie-physical",
+      "rookie-scrimmage"
+    ],
+    "teamEligible": false
+  },
+  "lessons": [
+    {
+      "id": "rookie-first",
+      "title": "零基础第一课 · 打开终端并运行程序",
+      "description": "用一台普通电脑完成第一条指令，理解目录、程序和输出。",
+      "body": [
+        "终端是输入指令的窗口，当前目录决定命令到哪里找文件。本关先写一份自己的程序，再运行下载工程，用两次结果区分命令、输入和输出。只需要一台普通电脑。"
+      ],
+      "steps": [
+        {
+          "title": "打开终端，检查 Python",
+          "action": "Windows 按 Win 键搜索 PowerShell，打开后输入 py -3 --version。macOS 用聚焦搜索打开「终端」，Linux 从应用菜单打开「终端」，输入 python3 --version。输入命令后按回车。",
+          "expected": "出现 Python 3.x 即可继续。平台工程的复现报告使用 Python 3.12。"
+        },
+        {
+          "title": "找不到命令时安装或修复 Python",
+          "action": "Windows 先试 python --version，也能输出版本时，后续用 python 代替 py -3。两条命令均不可用时，从下方官方页面安装 Python 3，传统安装程序可选 Add Python to PATH。macOS 下载官方 macOS 安装包并按提示安装。Linux 用发行版的软件管理器安装 python3 包，公共机房电脑可请助教安装。退出并重新打开终端后再次检查版本。",
+          "expected": "版本查询成功后记住有效的启动命令，后续用同一命令运行代码。"
+        },
+        {
+          "title": "保存程序",
+          "action": "先在自己的文档目录新建 robot-lab 文件夹。用记事本或代码编辑器新建纯文本，输入一行 print(\"robot ready\")。在 robot-lab 文件夹保存为 hello.py，记事本另存为请选择“所有文件”。",
+          "expected": "文件名是 hello.py，内容以英文括号和英文引号书写。"
+        },
+        {
+          "title": "执行与对照",
+          "action": "Windows 在 robot-lab 文件夹的资源管理器地址栏输入 powershell 并回车，再输入 py -3 hello.py。macOS 或 Linux 打开终端，先输入 cd 加一个空格，把 robot-lab 文件夹拖入终端并回车，再输入 python3 hello.py。把引号内文字改成 hello lab，重新保存和运行。",
+          "expected": "第一次输出 robot ready，第二次输出你保存的新文字。"
+        },
+        {
+          "title": "解压并运行课程工程",
+          "action": "从「完整源码」下载 ZIP。Windows 在 ZIP 上右键选择「全部解压缩」，macOS 双击 ZIP，Linux 用文件管理器解压。打开解压后能看见 lab.py 的那一层目录。在该层启动终端，用 dir（Windows）或 ls（macOS/Linux）确认文件，再运行 py -3 -B lab.py rookie-first 或 python3 -B lab.py rookie-first。",
+          "expected": "输出的 message 为 hello, robot team，characters 为 10。打开 fixtures/expected.json 可核对这两个字段。"
+        },
+        {
+          "title": "改一处输入并重新运行",
+          "action": "打开工程中的 fixtures/rookie-first.json，把 name 值改为 Ada，保留英文双引号，再运行上一条命令。随后将样例值改回原样，检查能否恢复基线结果。",
+          "expected": "修改后 message 为 hello, Ada，characters 为 3。改回后恢复基线。"
+        }
+      ],
+      "deliverable": "保留 hello.py 和包含运行命令与输出的终端截图。",
+      "assessment": {
+        "type": "multi_choice",
+        "questions": [
+          {
+            "id": "file",
+            "prompt": "找不到 hello.py，第一件事做什么？",
+            "options": [
+              "检查当前目录和文件名",
+              "去实验室重启机器人",
+              "忽略提示直接进入下一课"
+            ],
+            "correct": "检查当前目录和文件名"
+          },
+          {
+            "id": "run",
+            "prompt": "保存新的 print 内容后，应怎样验证改动？",
+            "options": [
+              "重新运行 hello.py 并检查输出",
+              "只改终端历史命令",
+              "关闭终端即可"
+            ],
+            "correct": "重新运行 hello.py 并检查输出"
+          }
+        ]
+      },
+      "kind": "auto",
+      "sources": [
+        {
+          "title": "Python 官方教程",
+          "url": "https://docs.python.org/3.12/tutorial/"
+        },
+        {
+          "title": "小派入门教程 · Python",
+          "url": "https://github.com/ghbagt/minipi-guide/blob/main/docs/02-python.md"
+        },
+        {
+          "title": "Python 官方下载",
+          "url": "https://www.python.org/downloads/"
+        },
+        {
+          "title": "Python 官方安装指南 · Windows",
+          "url": "https://docs.python.org/3.12/using/windows.html#installation-steps"
+        },
+        {
+          "title": "Python 官方安装指南 · macOS",
+          "url": "https://docs.python.org/3.12/using/mac.html#getting-and-installing-python"
+        },
+        {
+          "title": "Python 官方安装指南 · Linux",
+          "url": "https://docs.python.org/3.12/using/unix.html#on-linux"
+        }
+      ],
+      "mistakes": [
+        "Windows 可能隐藏文件扩展名。若文件实际是 hello.py.txt，请在资源管理器打开扩展名显示。",
+        "如果提示 SyntaxError，检查引号是否成对，括号是否为英文字符。",
+        "如果提示 can't open file，先运行 dir 或 ls。看到 ZIP 却看不到 lab.py 时，请进入解压目录。路径带空格时可把文件夹拖入终端获取路径，或用英文双引号包住路径。"
+      ],
+      "prompt": "根据练习结果回答每一道题，全部正确后通过。"
+    },
+    {
+      "id": "rookie-route",
+      "title": "桌面模拟 · 编排第一条机器人路线",
+      "description": "在网页先练移动、转向、避障和停车，再连接实机。",
+      "kind": "auto",
+      "sources": [
+        {
+          "title": "进阶参考 · Nav2 按顺序执行导航点",
+          "url": "https://github.com/ros-navigation/navigation2/blob/main/nav2_waypoint_follower/README.md"
+        }
+      ],
+      "assessment": {
+        "type": "robot_route"
+      },
+      "simulation": {
+        "width": 7,
+        "height": 5,
+        "start": [
+          0,
+          4
+        ],
+        "heading": "E",
+        "walls": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "targets": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            6,
+            0
+          ]
+        ],
+        "maxCommands": 18
+      },
+      "body": [
+        "地图左上角是 (0,0)，x 向右增加，y 向下增加。机器人从 (0,4) 面向右方开始，必须按顺序到达三个目标，在最后一个目标停车。每次移动都会逐格检查障碍。",
+        "move 表示向前移动 N 格，N 为 1 到 5。turn 输入 90 为右转，-90 为左转，180 为掉头。stop 只能放在最后。整段路线最多 18 条指令。"
+      ],
+      "steps": [
+        {
+          "title": "手算第一段",
+          "action": "在纸上标出出发点和第一面墙。把机器人的面朝方向画成箭头。先规划到第 1 个点。",
+          "expected": "你能说明第一条 move 会经过哪些格子。"
+        },
+        {
+          "title": "提交一段指令",
+          "action": "把动作写成 JSON。先提交短路线读反馈，再补齐后三个动作。",
+          "expected": "反馈指出经过的目标数，碰撞时给出格子坐标。"
+        },
+        {
+          "title": "验证停车",
+          "action": "从头复算，检查停止时坐标与第 3 个目标一致。",
+          "expected": "全部目标按序命中，无越界或碰撞，且终点主动停车。"
+        }
+      ],
+      "starterCode": "[\n  { \"op\": \"move\", \"cells\": 1 },\n  { \"op\": \"turn\", \"degrees\": -90 },\n  { \"op\": \"stop\" }\n]",
+      "deliverable": "一段可从初始位置确定性复跑的 JSON 动作序列。",
+      "prompt": "提交 JSON 动作序列。move 用 cells，turn 用 degrees，stop 无参数。可以从提供的起步代码继续写。",
+      "mistakes": [
+        "地图的上方对应 y 减小。转向角要相对于当前朝向计算。",
+        "只检查 move 的终点会漏掉中途碰撞，必须逐格核对。"
+      ]
+    },
+    {
+      "id": "rookie-python-travel",
+      "title": "第一段 Python 控制计算 · 写位移函数",
+      "description": "把速度和持续时间转换成带符号的位移，练习参数、返回值和边界用例。",
+      "kind": "auto",
+      "assessment": {
+        "type": "python",
+        "exercise": "travel"
+      },
+      "body": [
+        "如果速度单位是米每秒，持续时间单位是秒，二者相乘得到位移（米）。速度为负表示沿相反方向。函数应通过 return 把数值交给上层程序。"
+      ],
+      "steps": [
+        {
+          "title": "计算一个样例",
+          "action": "手算 0.05 m/s × 0.8 s，再检查单位。",
+          "expected": "得到 0.040 m。"
+        },
+        {
+          "title": "完成函数",
+          "action": "以 def travel(speed, duration): 起头，下一行缩进四个空格。返回计算所得的数值。",
+          "expected": "travel(0.05, 0.8) 返回约 0.04。"
+        },
+        {
+          "title": "构造边界值",
+          "action": "解压带自测工具的源码包。补全 exercises/travel.py 后运行 py -3 -B check_travel.py exercises/travel.py。旧包可在终端逐次调用函数检查。",
+          "expected": "公开自测显示 5/5。报告分别列出正向、反向、零速度、零时长和小数精度，失败时会指出哪一步需复查。"
+        },
+        {
+          "title": "上传实际测试的文件",
+          "action": "进入「提交与验收」，选取刚刚检查的 .py 文件，核对文本框中的内容后提交。",
+          "expected": "站内给出独立评测结果。可以从提交记录查看历次状态。"
+        }
+      ],
+      "deliverable": "一个可以被测试程序调用的 travel(speed, duration) 函数。",
+      "prompt": "提交 Python 代码。验收会调用 travel(speed, duration)，并检查正速度、负速度、零速度和零时长。代码运行限时，不需要依赖包。",
+      "starterCode": "def travel(speed, duration):\n    # 在这里返回计算出的位移\n    pass",
+      "sources": [
+        {
+          "title": "Python 官方教程 · 定义函数",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions"
+        },
+        {
+          "title": "Python 官方教程 · 浮点数",
+          "url": "https://docs.python.org/3.12/tutorial/floatingpoint.html"
+        },
+        {
+          "title": "小派示例 · motion_values.py",
+          "url": "https://github.com/ghbagt/minipi-guide/blob/main/examples/basics/motion_values.py"
+        }
+      ],
+      "mistakes": [
+        "print 只在屏幕上显示文本。评测通过 return 取得函数结果。",
+        "不要写死样例里的 0.04，也不要用 int 提前截断。"
+      ]
+    },
+    {
+      "id": "rookie-message",
+      "title": "控制消息 · 核对速度、单位与方向",
+      "description": "学习 SSH、ROS 发布订阅和 Twist，接收练习消息并提交角速度换算代码。",
+      "relatedLesson": { "track": "foundations", "lesson": "ros" },
+      "body": [
+        "Twist 的 linear 和 angular 各有 x、y、z 三个分量。按 ROS 的机身轴约定，x 向前、y 向左、z 向上。线速度用 m/s，角速度用 rad/s。线速度零时仍可以转向。",
+        "可以在普通电脑运行本机回环实验，也可以在备有 ROS 的课程环境中用练习话题收发。网络发出、订阅逻辑接受和实际运动分别记录。"
+      ],
+      "steps": [
+        {
+          "title": "看同一份报文里的两组速度",
+          "action": "解压带本机收发的包，运行 py -3 -B lab.py rookie-message --export normal-receipt。打开 capture.json 对照两帧。",
+          "expected": "第一帧 linear.x 为 0 且 angular.z 为 0.18。第二帧六项为零，received_zero 为 true。"
+        },
+        {
+          "title": "对照缺少全零与没有发布端",
+          "action": "按讲义分别运行 spin-without-zero.json 和 --without-publisher，比较捕获报文数、received_zero、simulator_zeroed 与最终原因。",
+          "expected": "缺全零时接受一帧，原因是 missing_stop。无发布端时没有帧，原因是 accept_timeout。两轮只有本机模拟清零。"
+        },
+        {
+          "title": "独立完成反向转向变体",
+          "action": "先运行 starter/turn-right.json。复制它，保留反向转向帧并补一帧全零。若仍使用旧包，先用 --input 更改 linear_x 与 angular_z，比较数值。",
+          "expected": "能说明角速度负值表示反向，并在最终接收端看到有效全零。回到网站提交角速度换算函数。"
+        }
+      ],
+      "deliverable": "提交 angular_z 函数。保留消息发送、接收和全零日志供实操核验。",
+      "prompt": "实现 angular_z(yaw_deg_s, stopped)。停止标志为 True 时返回 0，否则返回每秒角度对应的每秒弧度，保留符号与小数。",
+      "starterCode": "import math\n\ndef angular_z(yaw_deg_s, stopped):\n    # 先处理停止，再换算单位。用 return 返回数字。\n    raise NotImplementedError\n",
+      "assessment": {
+        "type": "python",
+        "exercise": "rookie-angular-z",
+        "version": "python-rookie-angular-z-v1"
+      },
+      "kind": "auto",
+      "sources": [
+        {
+          "title": "ROS Noetic · geometry_msgs/Twist",
+          "url": "https://github.com/ros/common_msgs/blob/noetic-devel/geometry_msgs/msg/Twist.msg"
+        },
+        {
+          "title": "ROS 2 Humble · geometry_msgs/msg/Twist",
+          "url": "https://github.com/ros2/common_interfaces/blob/humble/geometry_msgs/msg/Twist.msg"
+        },
+        {
+          "title": "ROS REP‑103 · 标准单位与坐标",
+          "url": "https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst"
+        },
+        {
+          "title": "小派教程 · ROS 1",
+          "url": "https://github.com/ghbagt/minipi-guide/blob/main/docs/03-ros1.md"
+        },
+        {
+          "title": "Mini Pi+ 足球官方开发指南",
+          "url": "https://hightorque-robotics.github.io/mini-pi-soccer-docs/tutorials/"
+        }
+      ],
+      "mistakes": [
+        "模拟器已清零和订阅端收到六项全零是两条证据。对照报文数量、接受数量和停止原因。",
+        "到设备前用各机型资料确认 ROS 版本、实际话题和停机方式。"
+      ],
+      "prompt": "根据练习结果回答每一道题，全部正确后通过。"
+    },
+    {
+      "id": "rookie-vision-record",
+      "title": "视觉实作 · 找到球与场地线",
+      "description": "用三张测试图建立可复现的检测和对照结果。",
+      "body": [
+        "计算机看到的是像素数组。将图像转到 HSV 后，色相 H 描述颜色类别，饱和度 S 描述颜色纯度，明度 V 描述亮暗。先做能解释的颜色检测，再对照目标检测模型结果。"
+      ],
+      "steps": [
+        {
+          "title": "复现样图",
+          "action": "在“动手实操”的视觉流水线终端输入样图路径与输出目录，打开掩膜和叠加图。按课包步骤运行本机程序也能复核这些结果。",
+          "expected": "示例图能输出球心和拟合线。输入图、二值掩膜与标注图可逐一对应。"
+        },
+        {
+          "title": "测三种情况",
+          "action": "用课程样图、不同亮度的图和无球图各跑一次。记录球心坐标或未检出，写下使用的阈值。",
+          "expected": "每张图都有可复现输出，无球图能检查误检。"
+        },
+        {
+          "title": "定位错误",
+          "action": "只改一个阈值再运行。如果红色分成两段，分别检查两个色相区间。若使用 YOLO，记录模型、置信度和检查结果。",
+          "expected": "能用原图和掩膜解释至少一次正确检测或失败。"
+        }
+      ],
+      "deliverable": "站内可提交保存的三张样图运行记录和暗光单变量对照。用本机程序完成时，上传连续录屏，展示命令、球心或未检出、掩膜和白线结果。",
+      "rubric": [
+        "可复现。视频展示执行入口、输入文件和可见输出。",
+        "有对照。包含常规、亮度变化、无球三种测试并逐项说明。",
+        "能解释。说明一个错误来源及调整前后的变化。"
+      ],
+      "kind": "video",
+      "sources": [
+        {
+          "title": "OpenCV · HSV 阈值与 inRange",
+          "url": "https://docs.opencv.org/4.x/da/d97/tutorial_threshold_inRange.html"
+        },
+        {
+          "title": "Ultralytics · Predict 模式",
+          "url": "https://docs.ultralytics.com/modes/predict/"
+        },
+        {
+          "title": "小派教程 · 经典视觉",
+          "url": "https://github.com/ghbagt/minipi-guide/blob/main/docs/04-classical-vision.md"
+        }
+      ],
+      "mistakes": [
+        "原始红色的色相可能跨越范围的两端。只用一个区间时应检查是否丢失一部分。",
+        "识别到的像素不是机器人的前进距离。连接控制器前先建立方向映射。"
+      ],
+      "prompt": "上传一段包含关键操作、观测结果与说明的连续录制视频。逐项展示验收依据。"
+    },
+    {
+      "id": "rookie-reproduce",
+      "title": "项目复现 · 从 GitHub 运行到改动",
+      "description": "从陌生项目找清启动步骤、模型和数据版本，留下能由队友复跑的记录。",
+      "relatedLesson": { "track": "foundations", "lesson": "project-repro" },
+      "body": [
+        "从 README 找入口，从依赖文件找版本，从示例找最小输入。从一个能运行的结果出发，每次只改一个因素。在本关可以完成小派示例的版本核对、两次模拟运行和独立复跑，再保存记录交接。完成电脑上的实际项目复跑时，可另提交录屏和说明供教师审核。"
+      ],
+      "steps": [
+        {
+          "title": "锁定基线",
+          "action": "从关联实验检出固定的小派教程提交。运行 git rev-parse HEAD 核对完整提交，记录 Python、Git 和系统版本。",
+          "expected": "队友能凭提交号和安装说明找到同一份代码。"
+        },
+        {
+          "title": "跑通最小示例",
+          "action": "按关联实验运行同一 Python 入口，用 0.8 秒、左转方向建立基线。也可使用教师指定的项目。保留实际命令、输出与输入样本。",
+          "expected": "再次运行得到相同结果或能解释依赖与数据变化。"
+        },
+        {
+          "title": "改一个变量",
+          "action": "把示例时长从 0.8 秒改为 1.0 秒，保持方向、速度和文件版本。使用教师指定项目时也只改变一个输入。让队友在新目录用原命令复跑。",
+          "expected": "版本记录、原始结果和改动结果完整对应。"
+        }
+      ],
+      "deliverable": "录制实际基线和一次改动对照。展示完整仓库提交号、两次输出与队友复跑所需文件。",
+      "rubric": [
+        "能定位。展示仓库地址或名称、版本及启动命令。",
+        "能复跑。展示基线输入输出与依赖记录。",
+        "能交接。解释一次最小改动和可见效果。"
+      ],
+      "kind": "video",
+      "sources": [
+        {
+          "title": "Pro Git · 记录每次更新到仓库",
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+        },
+        {
+          "title": "小派运动量示例 · 固定提交",
+          "url": "https://github.com/ghbagt/minipi-guide/blob/2dc469a5f22b55d5a193621ebd8ef74b6e64c1b8/examples/basics/motion_values.py"
+        }
+      ],
+      "mistakes": [
+        "不要把账号、私钥、比赛内部数据或实验室网络截图带入提交。",
+        "改动不生效时先确认运行目录、当前分支和实际读入的配置。"
+      ],
+      "prompt": "上传一段包含关键操作、观测结果与说明的连续录制视频。逐项展示验收依据。"
+    },
+    {
+      "id": "rookie-decision",
+      "title": "比赛程序实作 · 让机器人知道下一步做什么",
+      "description": "写一个可测的比赛决策函数，将视觉观测转换成寻找、左转、右转、前进或停车。",
+      "kind": "auto",
+      "assessment": {
+        "type": "python",
+        "exercise": "decision"
+      },
+      "body": [
+        "本练习把策略层和实机控制层分开。策略函数只接收观测并返回动作名称。offset 是目标相对于图像中心的归一化偏差，左为负，右为正。distance 是估计距离，单位为米。现场接入时还需单独处理观测过期、现场限速和紧急停机。",
+        "按顺序判断。没看到目标时返回 search。看得到且 offset < -0.1 时返回 turn_left，offset > 0.1 时返回 turn_right。已对齐且 distance > 0.30 时返回 forward，其余已对齐的情况返回 stop。offset = ±0.1 属于已对齐，distance = 0.30 属于停车。"
+      ],
+      "steps": [
+        {
+          "title": "先写表再写代码",
+          "action": "给没有目标、左偏、右偏、对齐且远、对齐且近各写一个输入和预期输出。",
+          "expected": "五种基本状态各有一例，边界 ±0.1 和 0.30 各有覆盖。"
+        },
+        {
+          "title": "实现决策",
+          "action": "用 if 和 return 按优先级实现 decide(visible, offset, distance)，命中一个条件即返回相应字符串。",
+          "expected": "decide(True, -0.24, 1.05) 返回 turn_left。decide(False, -0.24, 1.05) 返回 search。"
+        },
+        {
+          "title": "验证边界",
+          "action": "运行自测，再提交给后台。根据反馈检查 if 放在何处、比较符号是否包含边界。",
+          "expected": "离散输出与题意一致。看不见目标时，历史或占位的 offset 不改变结果。"
+        }
+      ],
+      "starterCode": "def decide(visible, offset, distance):\n    # 先判断是否看到目标，再判断方向和距离\n    pass",
+      "deliverable": "提交一个返回动作字符串的 Python 函数 decide(visible, offset, distance)。先在本机用自己构造的边界输入检查函数。",
+      "prompt": "提交 Python 函数 decide(visible, offset, distance)。函数返回动作字符串。后台验证五种动作和阈值边界。",
+      "sources": [
+        {
+          "title": "Python 官方教程 · 控制流",
+          "url": "https://docs.python.org/3.12/tutorial/controlflow.html"
+        },
+        {
+          "title": "Mini Pi+ 足球官方开发指南",
+          "url": "https://hightorque-robotics.github.io/mini-pi-soccer-docs/tutorials/"
+        }
+      ],
+      "mistakes": [
+        "若先判断偏差，丢球后的旧坐标可能触发转向。先判断 visible。",
+        "转向与前进的阈值分别用偏差和距离。把策略函数直接连到实机会跳过现场的限速和紧急停机逻辑。"
+      ]
+    },
+    {
+      "id": "rookie-physical",
+      "title": "首次实机 · 低速动作、停机与排障",
+      "description": "先在本机练习判断停稳证据，再由教师指导完成两轮可对照的实操。",
+      "body": [
+        "把停车请求、可见的控制回执、外部画面停稳分开记录。比较本机样例时，找到停止后连续可见的观测区间。遮挡或时钟不一致时，保留原始记录并注明待复核的结论。",
+        "先通过电池与设备安全关，查看预约和设备状态。校内实训遵循现机规程、指导人员要求和厂商说明。教师确认后只做批准的最小动作，安排操作人员和外部观察人员。"
+      ],
+      "steps": [
+        {
+          "title": "本机 · 为停稳找证据",
+          "action": "在含 stop_evidence.py 的课程包中运行课堂样例、遮挡对照和历史片段。找出停止请求、控制回执与外部停稳时刻各自的依据。",
+          "expected": "课堂样例可复算位移差；遮挡即便保留了回执，也无法确认持续静止。历史程序报告站立结束，仍需外部观测。"
+        },
+        {
+          "title": "检查并记录",
+          "action": "定位签到，完成外观、紧固件、线缆和电池检查。与助教确认场地、操作模式、停止方式和可拍到的参照标记。",
+          "expected": "人员能说明站位、停机方式、机位及观察判据。"
+        },
+        {
+          "title": "执行和停止",
+          "action": "执行教师确认的低速短时动作。操作员主动停止，观察员记录停止请求、能读到的回执以及同一标记的连续画面。",
+          "expected": "说明何时发出停止请求、何时由外部画面确认停稳，以及能否观察到回执。"
+        },
+        {
+          "title": "重复和归位",
+          "action": "从相同初始状态用同一标尺重复动作。两轮观察齐全、条件一致时才报告差值，再按工位规定归位、签退。",
+          "expected": "保留两次操作记录和一条现场排障结论。"
+        }
+      ],
+      "deliverable": "提交两次实机操作的连续视频与条件说明，包含动作前检查及停车。镜头避开旁人、账号和可识别位置凭据。",
+      "rubric": [
+        "确认安全。看到预检查、简短现场口述与全程可停机。",
+        "确认动作。动作方向或目标与事前说明对应，并有主动停车。",
+        "确认重复。保留两次结果，说明偏差或正常状态。"
+      ],
+      "kind": "video",
+      "sources": [
+        {
+          "title": "小派教程 · 基础运控",
+          "url": "https://github.com/ghbagt/minipi-guide/blob/2dc469a5f22b55d5a193621ebd8ef74b6e64c1b8/docs/06-minipi-motion.md"
+        },
+        {
+          "title": "Mini Pi+ 足球官方开发指南",
+          "url": "https://hightorque-robotics.github.io/mini-pi-soccer-docs/tutorials/"
+        },
+        {
+          "title": "高擎动力 · Mini Pi plus 产品使用手册",
+          "url": "https://www.hightorque.cn/chapter/mini-pi%E4%BA%A7%E5%93%81%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C"
+        },
+        {
+          "title": "幻尔 ROSMan · 第 1.5 节初次启动与检查",
+          "url": "https://wiki.hiwonder.com/projects/ROSMan/en/latest/docs/1.ROS_Robot_Introductory_Course.html"
+        }
+      ],
+      "mistakes": [
+        "出现异常噪声、损坏或电池异常时，按现场安全流程停机并报告。"
+      ],
+      "prompt": "上传一段包含关键操作、观测结果与说明的连续录制视频。逐项展示验收依据。"
+    },
+    {
+      "id": "rookie-scrimmage",
+      "title": "模拟赛 · 把规则变成测试与验收",
+      "description": "交付一套可给队友与指导老师复跑的比赛版本。",
+      "body": [
+        "先用课堂格点规则练习固定条件下的三轮基线和一轮变化，再从当届赛道规则提取任务、得分、失败、超时和边界条件。每项规则至少写一项能观察的测试。"
+      ],
+      "steps": [
+        {
+          "title": "在网页试跑四轮并定位失败",
+          "action": "运行示例动作，打开变化轮并回放遇障动作。读出最后有效位置和尝试进入的位置，再调整路线绕过挡板。下载自己的控制器 JSON，用 1.0.7 教学包的 lab.py 与 --plan 复跑。",
+          "expected": "示例三轮基线各 9 分，变化轮 1 分。挡板在 [3,2]，最后有效位置是 [2,2]。四轮的起点、规则和控制器一致。"
+        },
+        {
+          "title": "写一页规则与测试对照表",
+          "action": "选本届赛道，记录规则版本。把每个主要得分动作拆成触发条件、行为、成功标准和失败恢复。",
+          "expected": "每条主规则都有编号、可观测结果与测试条件。"
+        },
+        {
+          "title": "按固定布置跑三轮",
+          "action": "冻结代码版本，在同一布置跑三轮，按当届办法分别记录分项、用时、失败点和故障恢复。再加一轮改变光照、起点或障碍物。",
+          "expected": "保留四次记录，有失败也如实保存。"
+        },
+        {
+          "title": "交付队友可以接手的版本",
+          "action": "分配操作与停机、视觉与场地、程序与评分记录三类职责，一人可兼多项。写清开机、启动、校准、比赛流程、停机和恢复。找未参与编写启动程序的队员，从冷启动独立复跑。",
+          "expected": "交付版本号、说明、评分表、故障处理记录和演示视频。"
+        }
+      ],
+      "deliverable": "提交模拟赛记录视频，并在其中展示规则版本、代码版本、计分表、三次基线与一次变化条件的结果。可将表格放在画面中展示。",
+      "rubric": [
+        "规则可核验。当届版本和得分依据明确。",
+        "结果可复核。固定布局三次和变化条件一次，分别记录分数、耗时及故障。",
+        "团队可接手。其他队员能按说明冷启动、运行、回退和安全结束。"
+      ],
+      "kind": "video",
+      "sources": [
+        {
+          "title": "Mini Pi+ 足球官方开发指南",
+          "url": "https://hightorque-robotics.github.io/mini-pi-soccer-docs/tutorials/"
+        },
+        {
+          "title": "RoboCup 人形组 · 官方裁判盒项目",
+          "url": "https://github.com/RoboCup-HumanoidSoccerLeague/GameController"
+        }
+      ],
+      "mistakes": [
+        "过往赛题可用于练习，当届打分必须以当届规程为准。",
+        "只展示成功片段会看不到失败率和恢复时间。保留失败样本以便制定下轮改动。"
+      ],
+      "prompt": "上传一段包含关键操作、观测结果与说明的连续录制视频。逐项展示验收依据。"
+    }
+  ]
+}

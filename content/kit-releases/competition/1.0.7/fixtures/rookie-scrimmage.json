@@ -1,0 +1,25 @@
+{
+  "arena": {
+    "width": 7,
+    "height": 5,
+    "start": [0, 2],
+    "heading": "E",
+    "walls": [[3, 1], [3, 3]],
+    "targets": [[2, 2], [4, 2], [6, 2]]
+  },
+  "rules": {
+    "id": "classroom-v1",
+    "timeout_ms": 9000,
+    "move_ms": 400,
+    "turn_ms": 250,
+    "stop_ms": 100,
+    "points_per_target": 2,
+    "stop_bonus": 3,
+    "blocked_penalty": 1,
+    "timeout_penalty": 2,
+    "max_commands": 18
+  },
+  "controller": [{"op": "move", "cells": 2}, {"op": "move", "cells": 4}, {"op": "stop"}],
+  "variation": {"type": "add_obstacle", "cell": [3, 2]},
+  "runs": {"baseline": ["baseline-01", "baseline-02", "baseline-03"], "variation": "variation-01"}
+}

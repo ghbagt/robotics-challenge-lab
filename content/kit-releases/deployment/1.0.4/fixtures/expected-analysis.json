@@ -1,0 +1,57 @@
+{
+  "scope": "archived_simulation_analysis",
+  "official_commit": "6a71f08177e0488122264250dbd1bfd4af70097f",
+  "recorded_environment": {
+    "os": "Windows",
+    "python": "3.12.10",
+    "mujoco": "3.3.2",
+    "numpy": "2.5.5",
+    "torch": "2.13.0+cpu",
+    "inference": "cpu"
+  },
+  "window": {
+    "start_s": 1.0,
+    "end_s": 4.0,
+    "actor_period_s": 0.02,
+    "control_cycles": 150
+  },
+  "stability_rule": {
+    "minimum_base_height_m": 0.3,
+    "maximum_tilt_deg": 45
+  },
+  "trials": [
+    {
+      "file": "amp-hold.json",
+      "sha256": "d439a7271f5a7d7e6e3c65e73dcf0927d90c97638e8839637b5dc9d91b921c22",
+      "requested_vx_m_s": 0.0,
+      "distance_x_m": -0.000709,
+      "mean_vx_m_s": -0.000236,
+      "mean_vx_minus_command_m_s": -0.000236,
+      "minimum_base_height_m": 0.360203,
+      "maximum_tilt_deg": 0.153675,
+      "stable_frames": 150
+    },
+    {
+      "file": "amp-middle.json",
+      "sha256": "ed3473aa69b0198314a9b2fced510f5a7f1cce0960f88b6c108c42c9e9bb52bb",
+      "requested_vx_m_s": 0.25,
+      "distance_x_m": 0.652709,
+      "mean_vx_m_s": 0.21757,
+      "mean_vx_minus_command_m_s": -0.03243,
+      "minimum_base_height_m": 0.354769,
+      "maximum_tilt_deg": 6.326695,
+      "stable_frames": 150
+    },
+    {
+      "file": "amp-forward.json",
+      "sha256": "04705af93b6536401115a0fc64599a3e9add9b22d841ae40a31fcbf64913b3a1",
+      "requested_vx_m_s": 0.5,
+      "distance_x_m": 1.472506,
+      "mean_vx_m_s": 0.490835,
+      "mean_vx_minus_command_m_s": -0.009165,
+      "minimum_base_height_m": 0.357887,
+      "maximum_tilt_deg": 7.225283,
+      "stable_frames": 150
+    }
+  ]
+}

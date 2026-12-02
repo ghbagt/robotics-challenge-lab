@@ -1,0 +1,311 @@
+{
+  "above-roi": {
+    "ball": {
+      "active_pixels": 1789,
+      "area_px2": 1722.0,
+      "center_px": [
+        96.0,
+        96.0
+      ],
+      "status": "ok"
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "line": {
+      "coverage": 0.02909,
+      "direction": [
+        0.14973,
+        0.98873
+      ],
+      "discarded_rows": 3,
+      "orientation_deg": 81.389,
+      "point_px": [
+        209.404,
+        119.5
+      ],
+      "rms_px": 0.216,
+      "roi_top_px": 57,
+      "row_support": 120,
+      "status": "ok"
+    },
+    "source_sha256": "018dd8a22f292bdd9dfcb85103662b43b29a94a0e26e3cac7bd22085a511d75e"
+  },
+  "ambiguous-ball": {
+    "ball": {
+      "active_pixels": 3438,
+      "area_px2": null,
+      "center_px": null,
+      "status": "ambiguous"
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "line": {
+      "coverage": 0.02856,
+      "direction": [
+        0.14983,
+        0.98871
+      ],
+      "discarded_rows": 0,
+      "orientation_deg": 81.383,
+      "point_px": [
+        209.175,
+        118.0
+      ],
+      "rms_px": 0.214,
+      "roi_top_px": 57,
+      "row_support": 123,
+      "status": "ok"
+    },
+    "source_sha256": "bdf88d2d96bf81972b1c12b76fac73d4bd3b16af7eca949bbcca8d6b4701ff5d"
+  },
+  "dark-ball": {
+    "ball": {
+      "active_pixels": 0,
+      "area_px2": null,
+      "center_px": null,
+      "status": "missing"
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "line": {
+      "coverage": 0.02856,
+      "direction": [
+        0.14983,
+        0.98871
+      ],
+      "discarded_rows": 0,
+      "orientation_deg": 81.383,
+      "point_px": [
+        209.175,
+        118.0
+      ],
+      "rms_px": 0.214,
+      "roi_top_px": 57,
+      "row_support": 123,
+      "status": "ok"
+    },
+    "source_sha256": "6ea7e8eed5a0d8b845897eb721237d03e093f0b6b5c435c2eecd881540c2abbb"
+  },
+  "glare": {
+    "ball": {
+      "active_pixels": 1789,
+      "area_px2": 1722.0,
+      "center_px": [
+        96.0,
+        96.0
+      ],
+      "status": "ok"
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "line": {
+      "coverage": 0.7236,
+      "direction": null,
+      "discarded_rows": 0,
+      "orientation_deg": null,
+      "point_px": null,
+      "rms_px": null,
+      "roi_top_px": 57,
+      "row_support": 0,
+      "status": "glare"
+    },
+    "source_sha256": "a0d100f0c2c110439df269ae9e5c8312e93f748774e01c7f087b028f5158f5a7"
+  },
+  "line-pair": {
+    "ball": {
+      "active_pixels": 1789,
+      "area_px2": 1722.0,
+      "center_px": [
+        96.0,
+        96.0
+      ],
+      "status": "ok"
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "line": {
+      "coverage": 0.05648,
+      "direction": null,
+      "discarded_rows": 123,
+      "orientation_deg": null,
+      "point_px": null,
+      "rms_px": null,
+      "roi_top_px": 57,
+      "row_support": 0,
+      "status": "ambiguous"
+    },
+    "source_sha256": "103433d4272bdbec97a4d4d572a3e7729390b31579216f0431549097bb25fa20"
+  },
+  "no-ball": {
+    "ball": {
+      "active_pixels": 0,
+      "area_px2": null,
+      "center_px": null,
+      "status": "missing"
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "line": {
+      "coverage": 0.02856,
+      "direction": [
+        0.14983,
+        0.98871
+      ],
+      "discarded_rows": 0,
+      "orientation_deg": 81.383,
+      "point_px": [
+        209.175,
+        118.0
+      ],
+      "rms_px": 0.214,
+      "roi_top_px": 57,
+      "row_support": 123,
+      "status": "ok"
+    },
+    "source_sha256": "e29b84e42ace66e333e3013f5e149811ff11f70dfaead7b14f7908b8e4061a03"
+  },
+  "occluded": {
+    "ball": {
+      "active_pixels": 1789,
+      "area_px2": 1722.0,
+      "center_px": [
+        96.0,
+        96.0
+      ],
+      "status": "ok"
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "line": {
+      "coverage": 0.02083,
+      "direction": [
+        0.14975,
+        0.98872
+      ],
+      "discarded_rows": 0,
+      "orientation_deg": 81.388,
+      "point_px": [
+        209.111,
+        117.633
+      ],
+      "rms_px": 0.218,
+      "roi_top_px": 57,
+      "row_support": 90,
+      "status": "ok"
+    },
+    "source_sha256": "014eb12c66c1da50c3127488c50417dbedfbb4f66625a26fd8715cf238cbc8b9"
+  },
+  "reference": {
+    "ball": {
+      "active_pixels": 1789,
+      "area_px2": 1722.0,
+      "center_px": [
+        96.0,
+        96.0
+      ],
+      "status": "ok"
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "line": {
+      "coverage": 0.02856,
+      "direction": [
+        0.14983,
+        0.98871
+      ],
+      "discarded_rows": 0,
+      "orientation_deg": 81.383,
+      "point_px": [
+        209.175,
+        118.0
+      ],
+      "rms_px": 0.214,
+      "roi_top_px": 57,
+      "row_support": 123,
+      "status": "ok"
+    },
+    "source_sha256": "44d23f3237a5ddf8f92f7426f2a53c878a1404da09699363a4ca5f777319a493"
+  },
+  "right": {
+    "ball": {
+      "active_pixels": 1789,
+      "area_px2": 1722.0,
+      "center_px": [
+        133.0,
+        96.0
+      ],
+      "status": "ok"
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "line": {
+      "coverage": 0.02856,
+      "direction": [
+        0.14983,
+        0.98871
+      ],
+      "discarded_rows": 0,
+      "orientation_deg": 81.383,
+      "point_px": [
+        209.175,
+        118.0
+      ],
+      "rms_px": 0.214,
+      "roi_top_px": 57,
+      "row_support": 123,
+      "status": "ok"
+    },
+    "source_sha256": "38c797e10104c65bb49a9b88ddc3ef2d5145e6d78fde7128f9a4b1e75ce2737c"
+  },
+  "vertical": {
+    "ball": {
+      "active_pixels": 1789,
+      "area_px2": 1722.0,
+      "center_px": [
+        96.0,
+        96.0
+      ],
+      "status": "ok"
+    },
+    "frame_wh": [
+      320,
+      180
+    ],
+    "line": {
+      "coverage": 0.02792,
+      "direction": [
+        -0.0,
+        1.0
+      ],
+      "discarded_rows": 0,
+      "orientation_deg": 90.0,
+      "point_px": [
+        194.0,
+        118.0
+      ],
+      "rms_px": 0.0,
+      "roi_top_px": 57,
+      "row_support": 123,
+      "status": "ok"
+    },
+    "source_sha256": "35dfb04168e5a211c745be22a0aae5f1b92984460b379bd4bc5126d79bd39348"
+  }
+}

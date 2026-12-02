@@ -1,0 +1,17 @@
+{
+  "frames": [
+    {"index": 10, "ms": 400, "sample": "center"},
+    {"index": 11, "ms": 440, "sample": "left"},
+    {"index": 12, "ms": 480, "sample": "reflection"},
+    {"index": 13, "ms": 520, "sample": "one-edge"},
+    {"index": 14, "ms": 560, "sample": "reacquired"},
+    {"index": 15, "ms": 600, "sample": "stripe-a"},
+    {"index": 16, "ms": 640, "sample": "stripe-b"},
+    {"index": 17, "ms": 680, "sample": "stripe-c"},
+    {"index": 18, "ms": 720, "sample": "stopped"}
+  ],
+  "marks": {
+    "ready_frame": 10, "start_frame": 11, "finish_frame": 17, "stop_frame": 18,
+    "boundary_crossed": false, "fall": false
+  }
+}

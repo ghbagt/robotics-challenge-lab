@@ -1,0 +1,69 @@
+{
+  "rookie-first": {
+    "message": "hello, robot team",
+    "characters": 10
+  },
+  "linux": {
+    "directory": "/course/exercise",
+    "absolute_file": "/course/exercise/notes/run.txt",
+    "inspect": [
+      "pwd",
+      "cat notes/run.txt"
+    ]
+  },
+  "python": {
+    "travel_m": 0.06
+  },
+  "python-function": {
+    "segments_m": [
+      0.06,
+      -0.02
+    ],
+    "net_m": 0.04,
+    "total_path_m": 0.08
+  },
+  "rookie-python-travel": {
+    "segments_m": [
+      0.02,
+      -0.01,
+      0
+    ],
+    "net_m": 0.01,
+    "total_path_m": 0.03
+  },
+  "git": {
+    "in_next_commit": [
+      "README.md"
+    ],
+    "unstaged": [
+      "config/demo.json"
+    ],
+    "clean": false
+  },
+  "docker": {
+    "remove_container": true,
+    "remove_image": false,
+    "observed_total_minutes": 2.75
+  },
+  "ai-tools": {
+    "repaired": [
+      "dark_ball"
+    ],
+    "regressions": [
+      "white_line"
+    ],
+    "remaining": [
+      "glare"
+    ],
+    "accept": false
+  },
+  "rookie-decision": {
+    "actions": [
+      "search",
+      "turn_left",
+      "turn_right",
+      "forward",
+      "stop"
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "events": [
+    {
+      "at_ms": 0,
+      "event": "preflight",
+      "run_id": "rospider-timeout",
+      "safe": true
+    },
+    {
+      "at_ms": 50,
+      "capture_ms": 45,
+      "event": "observe",
+      "run_id": "rospider-timeout",
+      "sample": "blue"
+    },
+    {
+      "at_ms": 60,
+      "command_id": "lost",
+      "event": "request",
+      "run_id": "rospider-timeout",
+      "stage": "pillars"
+    },
+    {
+      "at_ms": 561,
+      "event": "tick",
+      "run_id": "rospider-timeout"
+    },
+    {
+      "at_ms": 565,
+      "command_id": "lost",
+      "event": "ack",
+      "run_id": "rospider-timeout"
+    },
+    {
+      "at_ms": 570,
+      "confirmed_stopped": true,
+      "event": "recover",
+      "run_id": "rospider-timeout"
+    },
+    {
+      "at_ms": 600,
+      "capture_ms": 592,
+      "event": "observe",
+      "run_id": "rospider-timeout",
+      "sample": "blue-recovery"
+    },
+    {
+      "at_ms": 615,
+      "command_id": "retry",
+      "event": "request",
+      "run_id": "rospider-timeout",
+      "stage": "pillars"
+    },
+    {
+      "at_ms": 725,
+      "command_id": "retry",
+      "event": "ack",
+      "run_id": "rospider-timeout"
+    },
+    {
+      "at_ms": 2226,
+      "event": "tick",
+      "run_id": "rospider-timeout"
+    },
+    {
+      "at_ms": 2230,
+      "command_id": "retry",
+      "event": "complete",
+      "positive": true,
+      "run_id": "rospider-timeout"
+    },
+    {
+      "at_ms": 2240,
+      "event": "stop",
+      "run_id": "rospider-timeout"
+    }
+  ],
+  "model": "ROSpider",
+  "run_id": "rospider-timeout"
+}

@@ -1,0 +1,55 @@
+{
+  "vision-hsv": {
+    "selected": 3,
+    "cx": 0.6667,
+    "cy": 0.6667
+  },
+  "vision-line": {
+    "cx": 2,
+    "cy": 2,
+    "orientation_deg": 90
+  },
+  "rookie-vision-record": {
+    "observations": [
+      {
+        "scene": "left",
+        "ball": {
+          "selected": 1,
+          "cx": 0,
+          "cy": 0
+        },
+        "line": {
+          "cx": 0.5,
+          "cy": 0,
+          "orientation_deg": 0
+        }
+      },
+      {
+        "scene": "right",
+        "ball": {
+          "selected": 1,
+          "cx": 1,
+          "cy": 0
+        },
+        "line": {
+          "cx": 0,
+          "cy": 0.5,
+          "orientation_deg": 90
+        }
+      },
+      {
+        "scene": "empty",
+        "ball": {
+          "selected": 0,
+          "cx": null,
+          "cy": null
+        },
+        "line": {
+          "cx": 0.5,
+          "cy": 0.5,
+          "orientation_deg": 45
+        }
+      }
+    ]
+  }
+}

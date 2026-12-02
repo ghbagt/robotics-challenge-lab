@@ -1,0 +1,12 @@
+{
+  "scope": "station_observation",
+  "model": "",
+  "controller": "",
+  "asset_id": "",
+  "storage_type": "",
+  "target_id": "",
+  "original_id": "",
+  "target_is_system": null,
+  "target_is_boot": null,
+  "original_retained": null
+}

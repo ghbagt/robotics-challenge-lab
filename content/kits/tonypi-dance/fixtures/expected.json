@@ -1,0 +1,4 @@
+{
+  "tonypi-dance-beats": {"status":"fit","trigger_ms":420,"finish_ms":1500,"slack_ms":0},
+  "tonypi-dance-cues": {"status":"accepted","action":"pose_up"}
+}

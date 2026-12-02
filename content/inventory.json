@@ -1,0 +1,191 @@
+{
+  "generatedAt": "2026-11-30T15:19:40.770Z",
+  "sources": [
+    {
+      "id": "ai-contest",
+      "title": "人工智能大赛",
+      "files": 1,
+      "bytes": 10006604,
+      "verified": 1,
+      "review": 0
+    },
+    {
+      "id": "lab-teaching",
+      "title": "实验教学大赛与机型资料",
+      "files": 13,
+      "bytes": 546372393,
+      "verified": 12,
+      "review": 1
+    }
+  ],
+  "files": [
+    {
+      "id": "131523b59f95f13b7c0e4b55",
+      "source": "ai-contest",
+      "title": "具身智能任务赛实现引导手册.docx",
+      "category": "操作手册与课程",
+      "track": "embodied",
+      "model": "",
+      "version": "",
+      "visibility": "verified",
+      "bytes": 10006604,
+      "extension": ".docx"
+    },
+    {
+      "id": "1d5b8e7abef70b27e21b8b73",
+      "source": "lab-teaching",
+      "title": "舵机更换教程.mp4",
+      "category": "硬件与维护",
+      "track": "",
+      "model": "",
+      "version": "",
+      "visibility": "verified",
+      "bytes": 261679756,
+      "extension": ".mp4"
+    },
+    {
+      "id": "5e7fc1f9ac10f634526e98ce",
+      "source": "lab-teaching",
+      "title": "2.1 基础运动控制.pdf",
+      "category": "操作手册与课程",
+      "track": "sixleg",
+      "model": "ROSpider",
+      "version": "",
+      "visibility": "verified",
+      "bytes": 15019178,
+      "extension": ".pdf"
+    },
+    {
+      "id": "5d8f88dac372055956ff5d98",
+      "source": "lab-teaching",
+      "title": "利用VSCODE 搭建远程ssh连接机器人.docx",
+      "category": "操作手册与课程",
+      "track": "rosman",
+      "model": "ROSMan",
+      "version": "",
+      "visibility": "verified",
+      "bytes": 426608,
+      "extension": ".docx"
+    },
+    {
+      "id": "182eb680d63d1edda20665cb",
+      "source": "lab-teaching",
+      "title": "ROSman舵机更换教程.mp4",
+      "category": "硬件与维护",
+      "track": "rosman",
+      "model": "ROSMan",
+      "version": "",
+      "visibility": "verified",
+      "bytes": 261679756,
+      "extension": ".mp4"
+    },
+    {
+      "id": "6eb08db8bd47ea884250a1e2",
+      "source": "lab-teaching",
+      "title": "镜像烧录.docx",
+      "category": "系统镜像",
+      "track": "sixleg",
+      "model": "ROSpider",
+      "version": "",
+      "visibility": "verified",
+      "bytes": 523795,
+      "extension": ".docx"
+    },
+    {
+      "id": "167a9a47bdcdc4c2684000fa",
+      "source": "lab-teaching",
+      "title": "镜像烧录.docx",
+      "category": "系统镜像",
+      "track": "sixleg",
+      "model": "SpiderPi",
+      "version": "",
+      "visibility": "verified",
+      "bytes": 523795,
+      "extension": ".docx"
+    },
+    {
+      "id": "793e79e86a50713f89944d3c",
+      "source": "lab-teaching",
+      "title": "2.1上位机功能说明.pdf",
+      "category": "操作手册与课程",
+      "track": "rosman",
+      "model": "ROSMan",
+      "version": "",
+      "visibility": "verified",
+      "bytes": 485441,
+      "extension": ".pdf"
+    },
+    {
+      "id": "3fdaac8f6e921a3c9a7a0527",
+      "source": "lab-teaching",
+      "title": "6.1动作组调用.pdf",
+      "category": "操作手册与课程",
+      "track": "rosman",
+      "model": "ROSMan",
+      "version": "",
+      "visibility": "verified",
+      "bytes": 174535,
+      "extension": ".pdf"
+    },
+    {
+      "id": "c3129e24a926d0bd0fbeef8e",
+      "source": "lab-teaching",
+      "title": "树莓派镜像的烧录.docx",
+      "category": "系统镜像",
+      "track": "rosman",
+      "model": "ROSMan",
+      "version": "",
+      "visibility": "verified",
+      "bytes": 279694,
+      "extension": ".docx"
+    },
+    {
+      "id": "4eea48437460898bafb3e9ef",
+      "source": "lab-teaching",
+      "title": "ROSman人形机器人调试文档.docx",
+      "category": "操作手册与课程",
+      "track": "rosman",
+      "model": "ROSMan",
+      "version": "",
+      "visibility": "verified",
+      "bytes": 4825222,
+      "extension": ".docx"
+    },
+    {
+      "id": "7a9d27f1435fa0c3455fc43e",
+      "source": "lab-teaching",
+      "title": "7.1.1 上位机功能说明.pdf",
+      "category": "操作手册与课程",
+      "track": "tonypi",
+      "model": "TonyPi Pro",
+      "version": "2025 版",
+      "visibility": "verified",
+      "bytes": 474919,
+      "extension": ".pdf"
+    },
+    {
+      "id": "b830b7467ddd06d1447f9260",
+      "source": "lab-teaching",
+      "title": "树莓派镜像的烧录.docx",
+      "category": "系统镜像",
+      "track": "tonypi",
+      "model": "TonyPi Pro",
+      "version": "2025 版",
+      "visibility": "verified",
+      "bytes": 279694,
+      "extension": ".docx"
+    },
+    {
+      "id": "demo-review-material",
+      "source": "lab-teaching",
+      "title": "内部归档 · 演示条目",
+      "category": "内部归档",
+      "track": "",
+      "model": "",
+      "version": "",
+      "visibility": "review",
+      "bytes": 0,
+      "extension": ".pdf"
+    }
+  ]
+}

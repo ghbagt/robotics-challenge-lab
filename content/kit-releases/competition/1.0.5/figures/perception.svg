@@ -1,0 +1,29 @@
+<svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title detail">
+  <title id="title">感知与分段决策</title>
+  <desc id="detail">从 BGR 到 LAB、清除噪点和比较两类回执</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#284c78"/></marker></defs>
+  <rect x="0" y="0" width="720" height="280" rx="20" fill="#f2f6fb"/>
+  <g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#15375d">
+  <text x="28" y="38" font-size="22" font-weight="bold">一张图如何成为任务观测</text>
+  <g stroke="#7995b0" stroke-width="1.5" fill="#fff">
+    <rect x="28" y="72" width="130" height="116" rx="10"/>
+    <rect x="205" y="72" width="130" height="116" rx="10"/>
+    <rect x="382" y="72" width="130" height="116" rx="10"/>
+    <rect x="560" y="72" width="130" height="116" rx="10"/>
+  </g>
+  <g font-size="17" text-anchor="middle" font-weight="bold">
+    <text x="93" y="108">BGR 图像</text><text x="270" y="108">LAB 掩膜</text>
+    <text x="447" y="108">轮廓与形状</text><text x="625" y="108">阶段资格</text>
+  </g>
+  <g font-size="14" text-anchor="middle">
+    <text x="93" y="141">选取检测区</text><text x="270" y="141">开运算去噪</text>
+    <text x="447" y="141">面积与歧义</text><text x="625" y="141">目标和时间</text>
+    <text x="93" y="164">原图坐标</text><text x="270" y="164">按颜色分层</text>
+    <text x="447" y="164">输出中心点</text><text x="625" y="164">进入回放</text>
+  </g>
+  <g stroke="#284c78" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M164 130 H195"/><path d="M341 130 H372"/><path d="M518 130 H550"/>
+  </g>
+  <text x="28" y="235" font-size="16">同色轮廓接近时保留歧义，等待新观测。</text>
+  </g>
+</svg>

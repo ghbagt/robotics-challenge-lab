@@ -1,0 +1,143 @@
+{
+  "id": "perception",
+  "version": "1.0.7",
+  "title": "控制消息入门 · 第一条转向与完整归零",
+  "summary": "本机双进程报文实验与 ROS 2 Humble 训练话题的完整发布订阅示例。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "从解压到两进程",
+      "description": "标准库运行、原件及关卡入口"
+    },
+    {
+      "path": "guide/rookie-message.md",
+      "label": "第一条速度消息讲义",
+      "description": "六分量、两个进程、对照、保留证据和排查"
+    },
+    {
+      "path": "figures/twist-evidence.png",
+      "label": "两种清零证据原理图",
+      "description": "展示线速度为零仍转向，以及实际收到全零与本机清零的区别"
+    },
+    {
+      "path": "lab.py",
+      "label": "运行、导出和证据检查",
+      "description": "真实本机进程、捕获和 SHA-256 重放"
+    },
+    {
+      "path": "transport.py",
+      "label": "回环发送与接收",
+      "description": "发送端和接收端的完整配套代码"
+    },
+    {
+      "path": "twist.py",
+      "label": "速度处理、话题与类型",
+      "description": "六分量、逻辑时钟和接收状态"
+    },
+    {
+      "path": "fixtures/spin-then-zero.json",
+      "label": "转向后归零",
+      "description": "先只有偏航速度，再发送六项全零"
+    },
+    {
+      "path": "fixtures/spin-without-zero.json",
+      "label": "缺全零的对照",
+      "description": "保留偏航帧，去掉最后一行"
+    },
+    {
+      "path": "fixtures/wrong-topic.json",
+      "label": "错话题对照",
+      "description": "保持同样两帧，仅更改话题"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "基线预期结果",
+      "description": "正常运行的摘要"
+    },
+    {
+      "path": "starter/README.md",
+      "label": "独立实践步骤",
+      "description": "记录反向转向，增补最终全零，再对照验收"
+    },
+    {
+      "path": "starter/turn-right.json",
+      "label": "学生起步数据",
+      "description": "一帧反向角速度，由学生补充零值"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "实际本机回归",
+      "description": "正常、缺全零、错话题、从未连接、变体及证据重放"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "依赖版本",
+      "description": "Python 3.10 或更新，标准库"
+    },
+    {
+      "path": "rookie_ros2_topic.py",
+      "label": "ROS 2 发布订阅源码",
+      "description": "两个终端在本机域使用专用训练话题，观察转向帧和全零帧。"
+    }
+  ],
+  "lessons": {
+    "rookie-message": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "从接收端读出真实到达的课堂报文，核对速度分量、话题和全零，再完成原有字段与场地情境验收。",
+      "commands": [
+        "py -3 -B lab.py rookie-message --export normal-receipt --require-pass",
+        "py -3 -B lab.py rookie-message --input fixtures/spin-without-zero.json --export missing-zero-receipt",
+        "py -3 -B lab.py rookie-message --input fixtures/wrong-topic.json --export wrong-topic-receipt",
+        "py -3 -B lab.py rookie-message --without-publisher --export no-sender-receipt",
+        "py -3 -B lab.py rookie-message --verify normal-receipt --require-pass",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "基线接受两帧，收到完整全零。另三种异常中模拟器安全清零，均未接受全零。",
+      "inputs": [
+        "线速度 linear.x（m/s）和角速度 angular.z（rad/s）",
+        "教学范围内的话题和逻辑时刻"
+      ],
+      "outputs": [
+        "接收原件与接受顺序",
+        "收到全零、模拟器清零、最后原因",
+        "捕获、报告、源码和文件摘要"
+      ],
+      "parameters": [
+        {
+          "name": "linear.x",
+          "meaning": "正值描述沿 x 正向的线速度，零值不代表角速度也为零。"
+        },
+        {
+          "name": "angular.z",
+          "meaning": "绕机身 z 轴的角速度，单位 rad/s。在 REP‑103 轴约定下从上观看正值是逆时针。"
+        },
+        {
+          "name": "received_zero",
+          "meaning": "收到且接受了六项全零的课堂帧。"
+        },
+        {
+          "name": "simulator_zeroed",
+          "meaning": "课堂模拟器本地已清零。失败时也可为真，不能表示实机停止。"
+        }
+      ],
+      "files": [
+        "README.md",
+        "guide/rookie-message.md",
+        "figures/twist-evidence.png",
+        "lab.py",
+        "transport.py",
+        "twist.py",
+        "fixtures/spin-then-zero.json",
+        "fixtures/spin-without-zero.json",
+        "fixtures/wrong-topic.json",
+        "fixtures/expected.json",
+        "starter/README.md",
+        "starter/turn-right.json",
+        "test_lab.py",
+        "requirements.lock",
+        "rookie_ros2_topic.py"
+      ]
+    }
+  }
+}

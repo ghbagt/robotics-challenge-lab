@@ -1,0 +1,9 @@
+{
+  "tonypi-actions": {
+    "changed": [
+      "light"
+    ],
+    "controlled": true,
+    "detected_delta": -2
+  }
+}

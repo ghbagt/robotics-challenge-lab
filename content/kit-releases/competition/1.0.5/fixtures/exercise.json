@@ -1,0 +1,18 @@
+{
+  "request_ms": 740,
+  "capture_ms": 500,
+  "target_color": "light_blue",
+  "target_shape": "quadrilateral",
+  "min_area_px": 900,
+  "observation": {
+    "ambiguous": [],
+    "detections": {
+      "light_blue": {
+        "shape": "quadrilateral",
+        "area_px": 968.0,
+        "bounds_xywh": [64, 95, 45, 23],
+        "center_xy": [86, 106]
+      }
+    }
+  }
+}

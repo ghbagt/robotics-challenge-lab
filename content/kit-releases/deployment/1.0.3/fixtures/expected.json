@@ -1,0 +1,49 @@
+{
+  "project-repro": {
+    "mode": "reference_fixture",
+    "source_rechecked": false,
+    "commit": "2dc469a5f22b55d5a193621ebd8ef74b6e64c1b8",
+    "entry_sha256": "e29cd491a2a3f9bd2e5cda140019b26650d68b1112029e24174706284f4d0dbc",
+    "changed_parameter": "seconds",
+    "seconds": {
+      "baseline": "0.8",
+      "variant": "1.0"
+    },
+    "observations": {
+      "baseline": [
+        {
+          "motion": "forward",
+          "travel_m": "0.040",
+          "yaw_rad": "0.000"
+        },
+        {
+          "motion": "left",
+          "travel_m": "0.000",
+          "yaw_rad": "0.120"
+        },
+        {
+          "motion": "stop",
+          "travel_m": "0.000",
+          "yaw_rad": "0.000"
+        }
+      ],
+      "variant": [
+        {
+          "motion": "forward",
+          "travel_m": "0.050",
+          "yaw_rad": "0.000"
+        },
+        {
+          "motion": "left",
+          "travel_m": "0.000",
+          "yaw_rad": "0.150"
+        },
+        {
+          "motion": "stop",
+          "travel_m": "0.000",
+          "yaw_rad": "0.000"
+        }
+      ]
+    }
+  }
+}

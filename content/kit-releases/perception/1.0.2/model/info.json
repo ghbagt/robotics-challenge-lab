@@ -1,0 +1,23 @@
+{
+  "architecture": "shared_grid_feed_forward_v1",
+  "bytes": 19554,
+  "classes": [
+    "red-cone",
+    "blue-square"
+  ],
+  "grid_wh": [
+    8,
+    8
+  ],
+  "input_wh": [
+    96,
+    96
+  ],
+  "parameters": 4647,
+  "positive_cells": 513,
+  "provenance": "independently_trained_on_synthetic_markers_only",
+  "seed": 712,
+  "sha256": "4fccfb7ccf7e24c1dafd0e50d946918633b1675b0f116431e3844a44f6a8cccb",
+  "steps": 240,
+  "training_images": 360
+}

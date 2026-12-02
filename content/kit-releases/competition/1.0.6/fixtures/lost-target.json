@@ -1,0 +1,29 @@
+{
+  "frames": [
+    {
+      "at_ms": 0,
+      "sample": "red-a"
+    },
+    {
+      "at_ms": 100,
+      "sample": "red-b"
+    },
+    {
+      "at_ms": 160,
+      "sample": "red-jump"
+    },
+    {
+      "at_ms": 800,
+      "sample": "blind-a"
+    },
+    {
+      "at_ms": 3099,
+      "sample": "blind-b"
+    },
+    {
+      "at_ms": 3100,
+      "sample": "blind-c"
+    }
+  ],
+  "stage": "go_around"
+}

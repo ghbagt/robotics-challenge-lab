@@ -1,0 +1,101 @@
+{
+  "penalty-prepare": {
+    "observations": {
+      "aligned-a": {
+        "kind": "ball",
+        "offset_px": -3,
+        "ready_frame": true,
+        "status": "in_window",
+        "x_px": 207
+      },
+      "aligned-b": {
+        "kind": "ball",
+        "offset_px": 0,
+        "ready_frame": true,
+        "status": "in_window",
+        "x_px": 210
+      },
+      "aligned-c": {
+        "kind": "ball",
+        "offset_px": 4,
+        "ready_frame": true,
+        "status": "in_window",
+        "x_px": 214
+      },
+      "clipped-ball": {
+        "kind": "ball",
+        "offset_px": null,
+        "ready_frame": false,
+        "status": "missing",
+        "x_px": null
+      },
+      "goal-a": {
+        "kind": "goal",
+        "offset_px": -6,
+        "status": "in_window",
+        "x_px": 138
+      },
+      "goal-b": {
+        "kind": "goal",
+        "offset_px": -2,
+        "status": "in_window",
+        "x_px": 142
+      },
+      "goal-c": {
+        "kind": "goal",
+        "offset_px": 1,
+        "status": "in_window",
+        "x_px": 145
+      },
+      "goal-d": {
+        "kind": "goal",
+        "offset_px": -1,
+        "status": "in_window",
+        "x_px": 143
+      },
+      "horizontal-stripe": {
+        "kind": "goal",
+        "offset_px": null,
+        "status": "missing",
+        "x_px": null
+      },
+      "left-ball": {
+        "kind": "ball",
+        "offset_px": -39,
+        "ready_frame": false,
+        "status": "left",
+        "x_px": 171
+      },
+      "purple-strip": {
+        "kind": "ball",
+        "offset_px": null,
+        "ready_frame": false,
+        "status": "missing",
+        "x_px": null
+      },
+      "right-ball": {
+        "kind": "ball",
+        "offset_px": 32,
+        "ready_frame": false,
+        "status": "right",
+        "x_px": 242
+      }
+    },
+    "source": "synthetic_course_fixture"
+  },
+  "penalty-video": {
+    "ball_alignment_streak": 3,
+    "contact_mark_ms": 500,
+    "field_release": "awaiting_on_site_review",
+    "goal_window_x_px": [
+      138,
+      142,
+      145,
+      143
+    ],
+    "issues": [],
+    "record_review_ok": true,
+    "source": "synthetic_course_fixture",
+    "stop_mark_ms": 680
+  }
+}

@@ -1,0 +1,3 @@
+# Offline record checking requires CPython 3.12 and uses only its standard library.
+# Capture and independent reproduction were tested with CPython 3.12.10.
+# The separately fetched source requires Git. Capture was tested with Git 2.55.0.windows.4.

@@ -1,0 +1,29 @@
+{
+  "frames": [
+    {
+      "visible": false,
+      "offset": 0,
+      "distance": 0.2
+    },
+    {
+      "visible": true,
+      "offset": -0.3,
+      "distance": 0.5
+    },
+    {
+      "visible": true,
+      "offset": 0.3,
+      "distance": 0.5
+    },
+    {
+      "visible": true,
+      "offset": 0.04,
+      "distance": 0.6
+    },
+    {
+      "visible": true,
+      "offset": 0.1,
+      "distance": 0.3
+    }
+  ]
+}

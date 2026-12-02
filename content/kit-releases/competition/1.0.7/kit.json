@@ -1,0 +1,184 @@
+{
+  "id": "competition",
+  "version": "1.0.7",
+  "title": "模拟赛 · 从规则到四轮可复核证据",
+  "summary": "在独立格点仿真中运行三轮固定场地和一轮新增挡板，逐事件评分，改写绕行控制器后交给队友重放。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "课程入口",
+      "description": "解释任务、文件与五分钟运行"
+    },
+    {
+      "path": "guide/rookie-scrimmage.md",
+      "label": "逐步实验讲义",
+      "description": "规则、输入输出、完整复盘和排障"
+    },
+    {
+      "path": "figures/scrimmage-arena.svg",
+      "label": "两种场地原理图",
+      "description": "合成场地自绘，显示障碍、路径、检查点和停车"
+    },
+    {
+      "path": "guide/sources.md",
+      "label": "课程与历史资料",
+      "description": "格点实现、Mini Pi+ 归档和现行赛规来源"
+    },
+    {
+      "path": "lab.py",
+      "label": "四轮实验入口",
+      "description": "运行、导出 CSV 和 JSONL、复算 SHA‑256"
+    },
+    {
+      "path": "route.py",
+      "label": "格点运动完整源码",
+      "description": "逐格移动、状态时钟、失败和评分事件"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "锁定运行环境",
+      "description": "Python 标准库，无第三方包"
+    },
+    {
+      "path": "fixtures/rookie-scrimmage.json",
+      "label": "课堂赛题与控制器",
+      "description": "布局、规则、样例命令与四轮编号"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "自动复算期望",
+      "description": "三轮基线和一次故障摘要"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "七项可执行测试",
+      "description": "路线、验收边界、课堂 ZIP 绑定和重放"
+    },
+    {
+      "path": "starter/README.md",
+      "label": "学生独立练习",
+      "description": "绕行控制器、队友冷启动与提交材料"
+    },
+    {
+      "path": "starter/controller.json",
+      "label": "学生起步文件",
+      "description": "同一课堂控制器的可改副本"
+    },
+    {
+      "path": "starter/check.py",
+      "label": "练习判题入口",
+      "description": "实际计算两种场地四轮完成状态"
+    },
+    {
+      "path": "hardware/README.md",
+      "label": "五类机型工位手册",
+      "description": "按设备版本进行预检、观察和原件录制",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/capture.py",
+      "label": "真实证据登记入口",
+      "description": "校验实机 ZIP 并绑定原件摘要",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/station.example.json",
+      "label": "工位和环境登记表",
+      "description": "机型、资产号、版本、工况、判据和记录人",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/trace.template.csv",
+      "label": "现场录像事件表",
+      "description": "实际得分、异常和录像偏移",
+      "hardwareOnly": true
+    }
+  ],
+  "lessons": {
+    "rookie-scrimmage": {
+      "entry": "lab.py",
+      "mode": "simulation",
+      "description": "用确定性课堂仿真实际计算竞赛练习的四轮结果，导出 CSV、JSONL 和 SHA‑256，再独立修正路线。",
+      "commands": [
+        "py -3 -B lab.py rookie-scrimmage",
+        "py -3 -B lab.py rookie-scrimmage --export baseline-evidence",
+        "py -3 -B lab.py rookie-scrimmage --verify baseline-evidence",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "固定场地连续三轮各 9 分、2500 ms。新增挡板后尝试进入 [3,2]，在 [2,2] 停止，1200 ms、1 分。",
+      "inputs": [
+        "格点布局、顺序检查点与课堂规则",
+        "四轮共用的动作序列",
+        "仅在变化轮新增一块训练挡板"
+      ],
+      "outputs": [
+        "每轮检查点、停机原因、耗时和分项",
+        "CSV 对照表、四份 JSONL 事件、冻结输入和文件 SHA‑256",
+        "队友重放并检出文件变化"
+      ],
+      "parameters": [
+        {
+          "name": "controller",
+          "meaning": "move 走 1–5 格，turn 为 −90、90 或 180 度，末尾 stop 才可得完成分。"
+        },
+        {
+          "name": "variation.cell",
+          "meaning": "第 4 轮新增且仅新增一个挡板，其他参数保持一致。"
+        },
+        {
+          "name": "timeout_ms",
+          "meaning": "课堂时间上限 9000 ms。最后一步恰好到点仍可完成。"
+        }
+      ],
+      "files": [
+        "README.md",
+        "guide/rookie-scrimmage.md",
+        "figures/scrimmage-arena.svg",
+        "guide/sources.md",
+        "lab.py",
+        "route.py",
+        "requirements.lock",
+        "fixtures/rookie-scrimmage.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "starter/README.md",
+        "starter/controller.json",
+        "starter/check.py",
+        "hardware/README.md",
+        "hardware/capture.py",
+        "hardware/station.example.json",
+        "hardware/trace.template.csv"
+      ],
+      "hardware": {
+        "models": [
+          "ROSMan",
+          "TonyPi Pro",
+          "SpiderPi",
+          "ROSpider",
+          "Mini Pi+"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "逐工位登记实际固件、系统、ROS 及经教师批准的本机控制程序。四轮使用同一个已核准的控制版本。",
+        "station": "完成安全前置、已预约且有教师或助教监督的相应机型工位。",
+        "preflight": [
+          "用前检查，核对同型号资产、固件、镜像、控制器、场地条件与停止权限。",
+          "确认录像字段、判据、负责操作和现场停止的人员。"
+        ],
+        "procedure": [
+          "读取已核验机型与控制器的状态，由指导人员用本机批准且低风险的动作执行同一场地条件下的三轮。",
+          "场地仅改变一种已获准的因素，留出实际停止和恢复范围。"
+        ],
+        "observation": [
+          "同一时基记录触发、实际结果、评分、异常和原始录像中的偏移。"
+        ],
+        "shutdown": [
+          "指导人员按本机经过确认的规程停止和复位，完成用后检查、异常登记及签退。"
+        ],
+        "evidence": [
+          "使用当前实机 ZIP、现场版本表、连续原始录像和事件表。",
+          "采用教师批准的真实判据和工位信息，填写准确日期、操作记录人和观察结果。"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "classroom_fixture",
+  "model": "ROSpider",
+  "controller": "Raspberry Pi 5",
+  "asset_id": "fixture-ros-01",
+  "storage_type": "microSD",
+  "target_id": "fixture-spare-01",
+  "original_id": "fixture-original-01",
+  "target_is_boot": false,
+  "target_is_system": false,
+  "original_retained": true
+}

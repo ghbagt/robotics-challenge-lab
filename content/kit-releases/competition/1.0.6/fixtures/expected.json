@@ -1,0 +1,98 @@
+{
+  "raicom-scene": {
+    "archived_action_timing": {
+      "calib": {
+        "frame_count": 3,
+        "max_ms": 1000,
+        "min_ms": 1000,
+        "nominal_ms": 3000
+      },
+      "climb_stairs": {
+        "frame_count": 15,
+        "max_ms": 1200,
+        "min_ms": 300,
+        "nominal_ms": 8000
+      }
+    },
+    "blue_outside_roi": null,
+    "red_outside_roi": [
+      130,
+      8
+    ],
+    "trace": [
+      {
+        "at_ms": 0,
+        "center_px": [
+          80,
+          92
+        ],
+        "sample": "red-a",
+        "state": "candidate"
+      },
+      {
+        "at_ms": 100,
+        "center_px": [
+          105,
+          102
+        ],
+        "sample": "red-b",
+        "state": "confirmed"
+      },
+      {
+        "at_ms": 160,
+        "center_px": [
+          155,
+          102
+        ],
+        "sample": "red-jump",
+        "state": "candidate"
+      },
+      {
+        "at_ms": 800,
+        "center_px": null,
+        "sample": "blind-a",
+        "state": "hold"
+      },
+      {
+        "at_ms": 3099,
+        "center_px": null,
+        "sample": "blind-b",
+        "state": "hold"
+      },
+      {
+        "at_ms": 3100,
+        "center_px": null,
+        "sample": "blind-c",
+        "state": "timeout"
+      }
+    ]
+  },
+  "raicom-video": {
+    "fault": {
+      "completed": [],
+      "issues": [
+        {
+          "at_ms": 3000,
+          "reason": "target_timeout"
+        }
+      ],
+      "physical_verdict": "requires_original_recording_and_teacher",
+      "sequence_complete": false,
+      "stop_confirmed": true
+    },
+    "normal": {
+      "completed": [
+        "go_around",
+        "hurdles",
+        "stairs",
+        "prop_delivery",
+        "transition",
+        "card_match"
+      ],
+      "issues": [],
+      "physical_verdict": "requires_original_recording_and_teacher",
+      "sequence_complete": true,
+      "stop_confirmed": true
+    }
+  }
+}

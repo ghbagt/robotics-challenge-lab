@@ -1,0 +1,35 @@
+{
+  "schema": "whu.project-repro.v1",
+  "record_kind": "reference_capture",
+  "source": {
+    "repository": "https://github.com/ghbagt/minipi-guide.git",
+    "commit": "2dc469a5f22b55d5a193621ebd8ef74b6e64c1b8",
+    "entry": "examples/basics/motion_values.py",
+    "entry_sha256": "e29cd491a2a3f9bd2e5cda140019b26650d68b1112029e24174706284f4d0dbc"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "system": "Windows",
+    "git": "git version 2.55.0.windows.4"
+  },
+  "runs": {
+    "baseline": {
+      "argv": [
+        "--turn",
+        "left",
+        "--seconds",
+        "0.8"
+      ],
+      "sha256": "bd8963d3a637255b3b4a62bf2c801054405dc19ead536c280100dfc23345444b"
+    },
+    "variant": {
+      "argv": [
+        "--turn",
+        "left",
+        "--seconds",
+        "1.0"
+      ],
+      "sha256": "c95ac4a5f121a6aa24bc605b05bedbe74b2c85fa62eb47a9b2881adaa43d3bfd"
+    }
+  }
+}

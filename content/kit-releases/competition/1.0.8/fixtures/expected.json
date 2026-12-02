@@ -1,0 +1,26 @@
+{
+  "sprint-prepare": {
+    "full_glare_rejected": true,
+    "offsets_px": {
+      "center": 0.0,
+      "left": -22.0,
+      "right": 22.0
+    },
+    "one_edge": "left_only",
+    "sample_count": 13,
+    "single_reflection_is_candidate": true,
+    "timing_example": {
+      "elapsed_s": 3.0,
+      "frames": 75
+    }
+  },
+  "sprint-video": {
+    "classroom_evidence_complete": true,
+    "elapsed_s": 0.24,
+    "finish_window_frames": [
+      17
+    ],
+    "manual_finish_frame": 17,
+    "physical_verdict": "requires_supervisor_and_original_video"
+  }
+}

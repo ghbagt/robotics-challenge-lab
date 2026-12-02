@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "at_ms": 0,
+      "sample": "reference"
+    },
+    {
+      "at_ms": 90,
+      "sample": "right"
+    },
+    {
+      "at_ms": 120,
+      "sample": "dark-ball"
+    },
+    {
+      "at_ms": 170,
+      "sample": "occluded"
+    },
+    {
+      "at_ms": 260,
+      "sample": "vertical"
+    },
+    {
+      "at_ms": 280,
+      "sample": "vertical"
+    },
+    {
+      "at_ms": 509
+    },
+    {
+      "at_ms": 510
+    },
+    {
+      "at_ms": 550,
+      "sample": "glare"
+    },
+    {
+      "at_ms": 680,
+      "sample": "line-pair"
+    },
+    {
+      "at_ms": 810,
+      "sample": "ambiguous-ball"
+    }
+  ]
+}

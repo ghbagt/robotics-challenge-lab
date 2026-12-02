@@ -1,0 +1,24 @@
+{
+  "ssh": {
+    "identity_match": true,
+    "may_proceed": true
+  },
+  "vpn": {
+    "same_resource": true,
+    "access_changed": true,
+    "observed_authorized_access": true
+  },
+  "project-repro": {
+    "commit": "123abc0",
+    "changed_parameters": [
+      "gain"
+    ],
+    "controlled": true
+  },
+  "minipi-rl": {
+    "duration_s": 0.3,
+    "stable_frames": 2,
+    "success_rate": 0.6667,
+    "total_reward": 0.75
+  }
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 720 258">
+<title id="title">白线掩膜到可靠拟合</title><desc id="description">只在ROI中抽取单段白线的逐行中心，再核对支撑行数、残差及白色覆盖率。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#365777"/></marker></defs>
+<rect width="720" height="258" rx="16" fill="#edf5fb"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#1a3c61">
+<text x="23" y="37" font-size="23" font-weight="bold">白线掩膜到可靠拟合</text>
+
+<rect x="30" y="64" width="246" height="150" rx="10" fill="#27425d"/>
+<path d="M36 111 H270" stroke="#a9cee4" stroke-dasharray="6 4"/>
+<text x="47" y="103" fill="#fff" font-size="14">ROI 上界</text>
+<path d="M123 121 L155 206" stroke="#f7f9fd" stroke-width="12"/>
+<g fill="#efc269"><circle cx="125" cy="127" r="3"/><circle cx="132" cy="145" r="3"/><circle cx="139" cy="163" r="3"/>
+<circle cx="145" cy="179" r="3"/><circle cx="152" cy="197" r="3"/></g>
+<path d="M293 142 H347" fill="none" stroke="#365777" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="365" y="64" width="322" height="150" rx="10" fill="#fff" stroke="#809fbd"/>
+<text x="391" y="104" font-size="16">逐行只有一个有限宽度的白段</text>
+<text x="391" y="146" font-size="16">支撑点 → 经过点＋方向向量</text>
+<text x="391" y="188" font-size="16">残差、支撑和过曝检查后输出</text>
+</g></svg>

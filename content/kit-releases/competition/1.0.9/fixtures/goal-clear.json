@@ -1,0 +1,77 @@
+{
+  "scope": "classroom_goal_projection",
+  "case": "clear",
+  "geometry": {
+    "width_px": 300,
+    "height_px": 168,
+    "line_px": 158,
+    "mouth_y_px": [
+      43,
+      129
+    ],
+    "margin_px": 2
+  },
+  "continuity_gap_ms": 45,
+  "frames": [
+    {
+      "frame": 7,
+      "time_ms": 510,
+      "view": "control",
+      "reference_visible": true,
+      "ball_xyxy": [
+        160,
+        74,
+        185,
+        99
+      ]
+    },
+    {
+      "frame": 8,
+      "time_ms": 520,
+      "view": "independent_fixed",
+      "reference_visible": true,
+      "ball_xyxy": [
+        126,
+        74,
+        150,
+        98
+      ]
+    },
+    {
+      "frame": 9,
+      "time_ms": 550,
+      "view": "independent_fixed",
+      "reference_visible": true,
+      "ball_xyxy": [
+        148,
+        74,
+        174,
+        100
+      ]
+    },
+    {
+      "frame": 10,
+      "time_ms": 600,
+      "view": "independent_fixed",
+      "reference_visible": true,
+      "ball_xyxy": [
+        164,
+        74,
+        190,
+        100
+      ]
+    },
+    {
+      "frame": 11,
+      "time_ms": 635,
+      "view": "independent_fixed",
+      "reference_visible": true,
+      "ball_xyxy": [
+        174,
+        72,
+        200,
+        98
+      ]
+    }
+  ]
+}

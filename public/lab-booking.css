@@ -1,0 +1,165 @@
+.lab-booking { min-width: 0; }
+.lab-booking-calendar, .lab-booking-results-head, .lab-booking-confirm, .lab-booking-gate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px 13px;
+  flex-wrap: wrap;
+}
+.lab-booking-head { margin-block-end: 14px; }
+.lab-booking-head h2 { color: var(--brand); }
+.lab-practice-access, .lab-practice-mode {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.lab-practice-access {
+  margin-block-end: 14px;
+  padding: 9px 11px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lab-practice-access > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.lab-practice-access p, .lab-practice-mode p { margin: 2px 0 0; color: var(--muted); font-size: .875rem; }
+.lab-practice-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.lab-practice-links .btn { min-height: 38px; }
+[data-lab-focused-record] { scroll-margin-block-start: 86px; }
+.lab-booking-results-head .btn, .lab-booking-calendar .btn { min-height: 36px; padding: 7px 11px; }
+.lab-booking-gate {
+  margin-block-end: 13px;
+  padding: 8px 11px;
+  color: var(--primary-dark);
+  background: var(--primary-tint);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lab-booking-gate .btn { min-height: 36px; padding: 7px 11px; }
+
+.lab-booking-scope {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px 13px;
+  margin-block-end: 13px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.lab-booking-scope strong { color: var(--brand-muted); }
+.lab-booking-scope p { margin: 2px 0 0; color: var(--muted); }
+.lab-booking-scope p span + span { color: var(--warning); }
+.lab-booking-scope-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-booking-scope-actions .btn { min-height: 36px; padding: 7px 11px; }
+.lab-booking-scope[hidden],
+.lab-booking-scope [hidden] { display: none; }
+.lab-booking-handoff:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 12px;
+  margin-block-start: 12px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.lab-booking-handoff .btn { margin: 0; }
+.lab-booking-assessments { border:1px solid var(--line); border-radius:10px; padding:9px 12px; }
+.lab-booking-assessments summary { cursor:pointer; color:var(--primary-dark); font-weight:700; }
+.lab-booking-assessments [data-lab-booking-options] { color:var(--muted); font-size:.9rem; margin-top:8px; }
+.lab-booking-assessments ul { display:grid; gap:9px; padding:0; margin:0; list-style:none; }
+.lab-booking-assessments li { display:grid; justify-items:start; gap:4px; padding:9px 0; border-top:1px solid var(--line); }
+.lab-booking-assessments strong { color:var(--ink); }
+.lab-booking-assessments .btn { margin:5px 0 0; }
+.training-repair-record[id^="lab-repair-"] { scroll-margin-block: 8rem; }
+
+.lab-booking-controls, .lab-booking-slot-controls { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.lab-booking-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 9px 12px;
+  align-items: end;
+}
+.lab-booking-controls .field { color: var(--brand-muted); font-weight: 700; }
+.lab-booking-controls input, .lab-booking-controls select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  border-color: var(--line);
+  background: var(--surface);
+}
+.lab-booking-controls input[type=date] { padding-inline: 8px; }
+.lab-booking-calendar {
+  justify-content: space-between;
+  margin-block: 10px 15px;
+  font-size: 13px;
+}
+.lab-booking-calendar > div { display: flex; gap: 6px; flex-wrap: wrap; }
+.lab-booking-results { border-block-start: 1px solid var(--line); padding-block: 12px; }
+.lab-booking-results-head { margin-bottom: 8px; }
+.lab-booking-results-head [role=status] { font-weight: 650; }
+.lab-booking .lab-booking-device { margin: 12px 0 0; background: #f8fafc; }
+.lab-booking-device legend { color: var(--brand-muted); overflow-wrap: anywhere; }
+.lab-booking-device legend span { margin-inline-start: .3em; font-size: 12px; }
+.lab-booking .lab-booking-slot-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 105px), 1fr)); }
+.lab-booking .lab-booking-slot {
+  min-height: 56px;
+  padding: 6px 4px;
+  background: #eef2f6;
+  color: var(--muted);
+}
+.lab-booking-slot > strong { white-space: nowrap; font-size: 13px; }
+.lab-booking-slot > span { line-height: 1.45; font-size: 12px; }
+.lab-booking .lab-booking-slot[data-state=available] { color: var(--success); background: #eef8f2; border-color: #c1ded0; }
+.lab-booking .lab-booking-slot[data-state=available]:not(:has(input:disabled)):hover { border-color: #76b69a; }
+.lab-booking .lab-booking-slot:is([data-state=blocked],[data-state=conflict]) { color: var(--warning); background: #fbf4e9; }
+.lab-booking .lab-booking-slot[data-state=mine] { color: var(--primary-dark); background: var(--primary-tint); border-color: #bfd0e5; }
+.lab-booking .lab-booking-slot:has(input:checked) {
+  color: var(--primary-dark);
+  background: var(--selected);
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.lab-booking .lab-booking-slot input { border-radius: inherit; }
+.lab-booking-slot-controls:disabled .lab-booking-slot { cursor: default; }
+.lab-booking-error, .lab-booking-empty {
+  padding: 9px 11px;
+  color: var(--muted);
+  background: #f2f6fa;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.lab-booking .lab-booking-error { margin-block: 5px 8px; color: var(--danger); background: #fff1ef; }
+.lab-booking-confirm {
+  margin-block-start: 4px;
+  padding-block: 12px 0;
+  border-block-start: 1px solid var(--line);
+}
+.lab-booking-confirm p { flex: 1 1 9rem; color: var(--brand-muted); font-weight: 700; overflow-wrap: anywhere; }
+.lab-booking:focus-within [data-lab-booking-slots] { scroll-margin-block: 10px; }
+.lab-booking-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 530px) {
+  .lab-booking-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-booking-day { grid-column: 1 / -1; }
+  .lab-booking-confirm .btn { flex: 1 1 100%; }
+  .lab-booking .lab-booking-slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  .lab-booking-controls { grid-template-columns: minmax(0, 1fr); }
+}

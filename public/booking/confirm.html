@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>邮箱验证 - 机器人预约系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <nav class="booking-nav" aria-label="预约系统导航">
+      <a class="button-link btn-secondary" href="/#/home">通关平台</a>
+      <a class="button-link btn-secondary" href="/booking/">预约前台</a>
+      <a class="button-link btn-secondary" href="/#/lab?record=all">实训记录</a>
+      <a class="button-link btn-secondary" href="/booking/manager.html">查看管理</a>
+      <a class="button-link btn-secondary" href="/booking/super_manager.html">超级管理</a>
+    </nav>
+    <section class="card center-card">
+      <h1>邮箱验证</h1>
+      <p class="subtitle">预约使用同一通关平台账号。正式模式下，验证码在平台登录页填写。</p>
+      <div id="confirmMessage" class="notice">正在验证，请稍候……</div>
+      <div class="actions" style="margin-top:16px;">
+        <button class="btn-primary" id="openAccountBtn" type="button">前往平台登录</button>
+        <a class="button-link btn-secondary" href="./">返回预约页面</a>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="common.js"></script>
+  <script defer src="confirm.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "authorized": true,
+  "before": {
+    "resource_alias": "training",
+    "status": 403
+  },
+  "after": {
+    "resource_alias": "training",
+    "status": 200
+  }
+}

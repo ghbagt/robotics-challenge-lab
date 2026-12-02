@@ -1,0 +1,27 @@
+{
+  "id":"tonypi-dance","title":"TonyPi 舞蹈表演 · 拍点与触发","version":"1.0.0",
+  "summary":"可离线复跑的节拍编排与事件验收。只读核对动作组时长。",
+  "files":[
+    {"path":"README.md","label":"离线复跑","description":"命令、输入和故障"},
+    {"path":"lab.py","label":"完整教学源码","description":"动作时间、语音和视觉事件检查"},
+    {"path":"test_lab.py","label":"公开测试","description":"非等距节拍、空事件和优先级"},
+    {"path":"fixtures/expected.json","label":"基线结果","description":"两个课程入口预期字段"},
+    {"path":"fixtures/action-timings.json","label":"本地动作组时长摘要","description":"动作组中 Time 的实际合计与帧数"}
+  ],
+  "lessons":{
+    "tonypi-dance-beats":{
+      "entry":"lab.py","mode":"local","description":"比较动作帧时长和音乐窗口。",
+      "commands":["py -3 -B lab.py tonypi-dance-beats","py -3 -B -m unittest -v"],
+      "expected":"{\"status\":\"fit\",\"trigger_ms\":420,\"finish_ms\":1500,\"slack_ms\":0}",
+      "inputs":["beats_ms","start_beat","duration_beats","action_ms","lead_ms"],"outputs":["status","trigger_ms","finish_ms","slack_ms"],
+      "guideFiles":["README.md","lab.py","test_lab.py","fixtures/expected.json","fixtures/action-timings.json"]
+    },
+    "tonypi-dance-cues":{
+      "entry":"lab.py","mode":"local","description":"从语音或视觉识别生成一次动作请求。",
+      "commands":["py -3 -B lab.py tonypi-dance-cues","py -3 -B -m unittest -v"],
+      "expected":"{\"status\":\"accepted\",\"action\":\"pose_up\"}",
+      "inputs":["mode","observation","last_event_id","occupied","allowed","threshold","max_age_ms"],"outputs":["status","action"],
+      "guideFiles":["README.md","lab.py","test_lab.py","fixtures/expected.json"]
+    }
+  }
+}

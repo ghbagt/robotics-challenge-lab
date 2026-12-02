@@ -1,0 +1,932 @@
+{
+  "id": "competition",
+  "title": "竞赛任务分解、赛道计时与可复测记录",
+  "version": "1.0.0",
+  "summary": "用可重复的场地样例练习睿抗场景、点球、绕桩、赛跑与具身任务。离线脚本和现场作者工具各有独立入口，样例机器参数只用于教学。",
+  "files": [
+    {
+      "path": "lab.py",
+      "label": "完整教学源码",
+      "description": "命令入口及逐关可运行实现"
+    },
+    {
+      "path": "README.md",
+      "label": "工程入口",
+      "description": "运行环境、目录与参考资料"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "依赖版本",
+      "description": "锁定 Python 主次版本，核心演示无外部库"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "样例预期输出",
+      "description": "与实验样例逐项对照"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "复现与边界测试",
+      "description": "检查所有样例与典型边界"
+    },
+    {
+      "path": "hardware/capture.py",
+      "label": "现场证据工具",
+      "description": "收集录制与候选包的摘要",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/station.example.json",
+      "label": "现场配置模板",
+      "description": "录入真实工位和设备版本",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/README.md",
+      "label": "现场登记说明",
+      "description": "取得候选包并验收",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/HISTORICAL.md",
+      "label": "绕桩历史证据摘要",
+      "description": "归档终止事件、版本差异和当前复测要求",
+      "hardwareOnly": true
+    },
+    {
+      "path": "fixtures/raicom-scene.json",
+      "label": "睿抗任务分段与超时退出 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/raicom-scene.md",
+      "label": "睿抗任务分段与超时退出 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/penalty-prepare.json",
+      "label": "点球横向误差与对正 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/penalty-prepare.md",
+      "label": "点球横向误差与对正 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/slalom-prepare.json",
+      "label": "绕桩触发与净空比较 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/slalom-prepare.md",
+      "label": "绕桩触发与净空比较 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/sprint-prepare.json",
+      "label": "比赛录像的起止计时 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/sprint-prepare.md",
+      "label": "比赛录像的起止计时 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/embodied-task.json",
+      "label": "具身任务状态与故障优先级 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/embodied-task.md",
+      "label": "具身任务状态与故障优先级 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/raicom-video.json",
+      "label": "睿抗场景录像事件核对 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/raicom-video.md",
+      "label": "睿抗场景录像事件核对 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/penalty-video.json",
+      "label": "点球录像与接近结果 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/penalty-video.md",
+      "label": "点球录像与接近结果 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/slalom-video.json",
+      "label": "绕桩全链路录像核对 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/slalom-video.md",
+      "label": "绕桩全链路录像核对 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/sprint-video.json",
+      "label": "赛跑完整录像与计分时间 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/sprint-video.md",
+      "label": "赛跑完整录像与计分时间 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/embodied-video.json",
+      "label": "具身交付录像和故障处置 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/embodied-video.md",
+      "label": "具身交付录像和故障处置 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    },
+    {
+      "path": "fixtures/rookie-scrimmage.json",
+      "label": "模拟赛的基线与单变化轮 · 样例输入",
+      "description": "完整示例输入 JSON"
+    },
+    {
+      "path": "guide/rookie-scrimmage.md",
+      "label": "模拟赛的基线与单变化轮 · 实验讲义",
+      "description": "操作解释、检查点与排障"
+    }
+  ],
+  "lessons": {
+    "raicom-scene": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "把观察丢失分临时等待和达到超时。只有有效目标才进入接近任务。",
+      "commands": [
+        "py -3 -B lab.py raicom-scene",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"action\":\"stop\",\"reason\":\"observation_timed_out\"}",
+      "inputs": [
+        "visible",
+        "since_valid_s",
+        "timeout_s"
+      ],
+      "outputs": [
+        "action",
+        "reason"
+      ],
+      "parameters": [
+        {
+          "name": "since_valid_s",
+          "meaning": "距最后有效观测的持续时间。"
+        },
+        {
+          "name": "timeout_s",
+          "meaning": "样例退出条件，现场按赛道风险和设备确认。"
+        }
+      ],
+      "files": [
+        "guide/raicom-scene.md",
+        "lab.py",
+        "fixtures/raicom-scene.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+",
+          "ROSMan",
+          "TonyPi Pro"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按设备内实际记录核对机型/硬件修订、固件、OS、ROS 和控制软件版本。控制界面或端口以该设备的获准手册为准。",
+        "station": "仅在实验室已预约工位，由现场教师确认可用台架、可操作边界和停止方式。",
+        "preflight": [
+          "核对课程包 SHA-256、资产号和当前设备版本；记录实际工位。",
+          "检查线束、电池、工作空间；查找急停或立即停止入口。确保只有当前获准的控制通道。",
+          "核对赛道道具和允许的救援、停止条件。机器人及场地版本须从本次正式材料确认。"
+        ],
+        "procedure": [
+          "把任务分为观察、动作、完成判断和超时退出；先在正式布置的批准区做只读场景观察。",
+          "验证一个正常阶段及一个受控丢失观测场景，再进行全程复测。"
+        ],
+        "observation": [
+          "保存阶段切换时刻、视觉有效性、超时输出与实际停机。"
+        ],
+        "shutdown": [
+          "先使用现场批准的停止入口并确认控制端及机器人均停止。",
+          "归零，从控制软件退出，按手册下电、恢复场地并登记；若异常，在复测记录中保留停机原因。"
+        ],
+        "evidence": [
+          "保留包摘要、机器与环境版本、具体条件、通过判据、记录者和日期。",
+          "录下动作前检查、完整动作、停车以及对应实时或导出记录。连续记录失败或终止结果。"
+        ]
+      }
+    },
+    "penalty-prepare": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "从画面宽度和球心位置计算有符号横向偏差，用容差判稳。",
+      "commands": [
+        "py -3 -B lab.py penalty-prepare",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"offset_px\":32,\"relative_error\":0.1,\"direction\":\"right\"}",
+      "inputs": [
+        "width_px",
+        "center_px",
+        "tolerance_px"
+      ],
+      "outputs": [
+        "offset_px",
+        "relative_error",
+        "direction"
+      ],
+      "parameters": [
+        {
+          "name": "center_px",
+          "meaning": "球心沿图像横轴坐标。"
+        },
+        {
+          "name": "relative_error",
+          "meaning": "偏差除以半幅宽度；只用于视觉检查。"
+        },
+        {
+          "name": "tolerance_px",
+          "meaning": "样例可接受的图像偏移。"
+        }
+      ],
+      "files": [
+        "guide/penalty-prepare.md",
+        "lab.py",
+        "fixtures/penalty-prepare.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+",
+          "ROSMan",
+          "TonyPi Pro"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按设备内实际记录核对机型/硬件修订、固件、OS、ROS 和控制软件版本。控制界面或端口以该设备的获准手册为准。",
+        "station": "仅在实验室已预约工位，由现场教师确认可用台架、可操作边界和停止方式。",
+        "preflight": [
+          "核对课程包 SHA-256、资产号和当前设备版本；记录实际工位。",
+          "检查线束、电池、工作空间；查找急停或立即停止入口。确保只有当前获准的控制通道。",
+          "相机固定，按当届任务确认球、球门及起始点，现场标定画面横向正负与机体转向。"
+        ],
+        "procedure": [
+          "采集左、中、右三处球图，记录球心与根据画面中心的误差。",
+          "清空通行区，在教师批准的低速条件下完成分段对正、稳定后触球和停车。"
+        ],
+        "observation": [
+          "记录像素误差的变化、球是否触碰及停车。两种摆球位置各留一条可复现记录。"
+        ],
+        "shutdown": [
+          "先使用现场批准的停止入口并确认控制端及机器人均停止。",
+          "归零，从控制软件退出，按手册下电、恢复场地并登记；若异常，在复测记录中保留停机原因。"
+        ],
+        "evidence": [
+          "保留包摘要、机器与环境版本、具体条件、通过判据、记录者和日期。",
+          "录下动作前检查、完整动作、停车以及对应实时或导出记录。连续记录失败或终止结果。"
+        ]
+      }
+    },
+    "slalom-prepare": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "用五次数据分开评价转向是否过晚与车身最小净空是否足够。",
+      "commands": [
+        "py -3 -B lab.py slalom-prepare",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"min_clearance_cm\":16,\"clearance_ok\":false,\"late_triggers\":2}",
+      "inputs": [
+        "passages",
+        "required_cm",
+        "trigger_ms",
+        "trigger_limit_ms"
+      ],
+      "outputs": [
+        "min_clearance_cm",
+        "clearance_ok",
+        "late_triggers"
+      ],
+      "parameters": [
+        {
+          "name": "passages",
+          "meaning": "在同一测量坐标记录的最小间距。"
+        },
+        {
+          "name": "trigger_ms",
+          "meaning": "图像决策到开始动作延迟。"
+        },
+        {
+          "name": "required_cm",
+          "meaning": "样例阈值，实机按当前规则标定。"
+        }
+      ],
+      "files": [
+        "guide/slalom-prepare.md",
+        "lab.py",
+        "fixtures/slalom-prepare.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+",
+          "ROSMan",
+          "SpiderPi",
+          "ROSpider"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按设备内实际记录核对机型/硬件修订、固件、OS、ROS 和控制软件版本。控制界面或端口以该设备的获准手册为准。",
+        "station": "仅在实验室已预约工位，由现场教师确认可用台架、可操作边界和停止方式。",
+        "preflight": [
+          "核对课程包 SHA-256、资产号和当前设备版本；记录实际工位。",
+          "检查线束、电池、工作空间；查找急停或立即停止入口。确保只有当前获准的控制通道。",
+          "测量当前赛道左右边界、桩位和可用最小净空。以本次赛事规则及设备实际尺寸作为唯一阈值来源。"
+        ],
+        "procedure": [
+          "先绕单桩评估视觉识别、触发时刻、身体转向和转弯空间。",
+          "更换单一初始位置作对照。经现场批准执行完整赛道并采集完成与越界数据。"
+        ],
+        "observation": [
+          "记录触发、最近距离、绕桩计数与连续越线情况。历史赛跑日志仅供对照。"
+        ],
+        "shutdown": [
+          "先使用现场批准的停止入口并确认控制端及机器人均停止。",
+          "归零，从控制软件退出，按手册下电、恢复场地并登记；若异常，在复测记录中保留停机原因。"
+        ],
+        "evidence": [
+          "保留包摘要、机器与环境版本、具体条件、通过判据、记录者和日期。",
+          "录下动作前检查、完整动作、停车以及对应实时或导出记录。连续记录失败或终止结果。"
+        ]
+      }
+    },
+    "sprint-prepare": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "由真实录制帧率和起终帧差核对赛跑时长。",
+      "commands": [
+        "py -3 -B lab.py sprint-prepare",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"elapsed_s\":5,\"frames\":125}",
+      "inputs": [
+        "start_frame",
+        "finish_frame",
+        "fps"
+      ],
+      "outputs": [
+        "elapsed_s",
+        "frames"
+      ],
+      "parameters": [
+        {
+          "name": "fps",
+          "meaning": "录制帧率，使用恒定帧率轨迹。"
+        },
+        {
+          "name": "start_frame",
+          "meaning": "首次符合起点判据的帧号。"
+        },
+        {
+          "name": "finish_frame",
+          "meaning": "首次符合终点判据的帧号。"
+        }
+      ],
+      "files": [
+        "guide/sprint-prepare.md",
+        "lab.py",
+        "fixtures/sprint-prepare.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+",
+          "ROSMan",
+          "TonyPi Pro"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按设备内实际记录核对机型/硬件修订、固件、OS、ROS 和控制软件版本。控制界面或端口以该设备的获准手册为准。",
+        "station": "仅在实验室已预约工位，由现场教师确认可用台架、可操作边界和停止方式。",
+        "preflight": [
+          "核对课程包 SHA-256、资产号和当前设备版本；记录实际工位。",
+          "检查线束、电池、工作空间；查找急停或立即停止入口。确保只有当前获准的控制通道。",
+          "在获准赛道标出起点、终点和实际安全缓冲区；固定录像采样率和观察角度。"
+        ],
+        "procedure": [
+          "使用已批准的步态与慢速起始动作。先记录局部启停和停止距离，再执行完整计时。",
+          "按同一基准逐帧标注起点、终点及实际停止位置。若设备偏航或停止边界接近，停止复测。"
+        ],
+        "observation": [
+          "明确起终帧、录制帧率和停止缓冲长度，并保存单次完整录像。"
+        ],
+        "shutdown": [
+          "先使用现场批准的停止入口并确认控制端及机器人均停止。",
+          "归零，从控制软件退出，按手册下电、恢复场地并登记；若异常，在复测记录中保留停机原因。"
+        ],
+        "evidence": [
+          "保留包摘要、机器与环境版本、具体条件、通过判据、记录者和日期。",
+          "录下动作前检查、完整动作、停车以及对应实时或导出记录。连续记录失败或终止结果。"
+        ]
+      }
+    },
+    "embodied-task": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "先评估安全，再判断观测与完成状态，确保无效数据进入受控暂停。",
+      "commands": [
+        "py -3 -B lab.py embodied-task",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"next\":\"pause\",\"reason\":\"observation_missing\"}",
+      "inputs": [
+        "safety_ok",
+        "target_valid",
+        "finished"
+      ],
+      "outputs": [
+        "next",
+        "reason"
+      ],
+      "parameters": [
+        {
+          "name": "safety_ok",
+          "meaning": "安全先于其它状态。"
+        },
+        {
+          "name": "target_valid",
+          "meaning": "目标被可信地识别。"
+        },
+        {
+          "name": "finished",
+          "meaning": "以当前任务独立判据判断完成。"
+        }
+      ],
+      "files": [
+        "guide/embodied-task.md",
+        "lab.py",
+        "fixtures/embodied-task.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+",
+          "ROSMan",
+          "TonyPi Pro"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按设备内实际记录核对机型/硬件修订、固件、OS、ROS 和控制软件版本。控制界面或端口以该设备的获准手册为准。",
+        "station": "仅在实验室已预约工位，由现场教师确认可用台架、可操作边界和停止方式。",
+        "preflight": [
+          "核对课程包 SHA-256、资产号和当前设备版本；记录实际工位。",
+          "检查线束、电池、工作空间；查找急停或立即停止入口。确保只有当前获准的控制通道。",
+          "核对相机坐标、机器人基础动作权限及任务物体摆放，设好低速试验边界和可接近范围。"
+        ],
+        "procedure": [
+          "先用现场授权的演示识别目标与状态，导出感知结果到无动作回放；加入缺失观测、失败状态再跑。",
+          "教师确认台架和停止方式后，完成正常链路与一种受控故障。"
+        ],
+        "observation": [
+          "对照输入、状态转换、动作执行反馈和完成判据。丢失观测时核对实际停止。"
+        ],
+        "shutdown": [
+          "先使用现场批准的停止入口并确认控制端及机器人均停止。",
+          "归零，从控制软件退出，按手册下电、恢复场地并登记；若异常，在复测记录中保留停机原因。"
+        ],
+        "evidence": [
+          "保留包摘要、机器与环境版本、具体条件、通过判据、记录者和日期。",
+          "录下动作前检查、完整动作、停车以及对应实时或导出记录。连续记录失败或终止结果。"
+        ]
+      }
+    },
+    "raicom-video": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "检查正常前设、观察、动作、停止及复核的实际顺序。",
+      "commands": [
+        "py -3 -B lab.py raicom-video",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"required_sequence_ok\":true,\"missing_in_order\":[]}",
+      "inputs": [
+        "trace"
+      ],
+      "outputs": [
+        "required_sequence_ok",
+        "missing_in_order"
+      ],
+      "parameters": [
+        {
+          "name": "trace",
+          "meaning": "按时序标注对应录像里的实测动作。"
+        }
+      ],
+      "files": [
+        "guide/raicom-video.md",
+        "lab.py",
+        "fixtures/raicom-video.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+",
+          "ROSMan",
+          "TonyPi Pro"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按设备内实际记录核对机型/硬件修订、固件、OS、ROS 和控制软件版本。控制界面或端口以该设备的获准手册为准。",
+        "station": "仅在实验室已预约工位，由现场教师确认可用台架、可操作边界和停止方式。",
+        "preflight": [
+          "核对课程包 SHA-256、资产号和当前设备版本；记录实际工位。",
+          "检查线束、电池、工作空间；查找急停或立即停止入口。确保只有当前获准的控制通道。",
+          "核对赛道道具和允许的救援、停止条件。机器人及场地版本须从本次正式材料确认。"
+        ],
+        "procedure": [
+          "把任务分为观察、动作、完成判断和超时退出；先在正式布置的批准区做只读场景观察。",
+          "验证一个正常阶段及一个受控丢失观测场景，再进行全程复测。"
+        ],
+        "observation": [
+          "保存阶段切换时刻、视觉有效性、超时输出与实际停机。"
+        ],
+        "shutdown": [
+          "先使用现场批准的停止入口并确认控制端及机器人均停止。",
+          "归零，从控制软件退出，按手册下电、恢复场地并登记；若异常，在复测记录中保留停机原因。"
+        ],
+        "evidence": [
+          "保留包摘要、机器与环境版本、具体条件、通过判据、记录者和日期。",
+          "录下动作前检查、完整动作、停车以及对应实时或导出记录。连续记录失败或终止结果。"
+        ]
+      }
+    },
+    "penalty-video": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "按同一动作链记录定位、对正、触球和停车，并核对当次测得的图像误差。",
+      "commands": [
+        "py -3 -B lab.py penalty-video",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"required_sequence_ok\":true,\"missing_in_order\":[],\"offset_px\":9,\"relative_error\":0.03,\"direction\":\"on_axis\"}",
+      "inputs": [
+        "trace",
+        "image"
+      ],
+      "outputs": [
+        "required_sequence_ok",
+        "missing_in_order",
+        "offset_px",
+        "relative_error",
+        "direction"
+      ],
+      "parameters": [
+        {
+          "name": "image",
+          "meaning": "本次对正时刻的实测画面数据。"
+        },
+        {
+          "name": "trace",
+          "meaning": "记录目标定位到停机的连续片段。"
+        }
+      ],
+      "files": [
+        "guide/penalty-video.md",
+        "lab.py",
+        "fixtures/penalty-video.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+",
+          "ROSMan",
+          "TonyPi Pro"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按设备内实际记录核对机型/硬件修订、固件、OS、ROS 和控制软件版本。控制界面或端口以该设备的获准手册为准。",
+        "station": "仅在实验室已预约工位，由现场教师确认可用台架、可操作边界和停止方式。",
+        "preflight": [
+          "核对课程包 SHA-256、资产号和当前设备版本；记录实际工位。",
+          "检查线束、电池、工作空间；查找急停或立即停止入口。确保只有当前获准的控制通道。",
+          "相机固定，按当届任务确认球、球门及起始点，现场标定画面横向正负与机体转向。"
+        ],
+        "procedure": [
+          "采集左、中、右三处球图，记录球心与根据画面中心的误差。",
+          "清空通行区，在教师批准的低速条件下完成分段对正、稳定后触球和停车。"
+        ],
+        "observation": [
+          "记录像素误差的变化、球是否触碰及停车。两种摆球位置各留一条可复现记录。"
+        ],
+        "shutdown": [
+          "先使用现场批准的停止入口并确认控制端及机器人均停止。",
+          "归零，从控制软件退出，按手册下电、恢复场地并登记；若异常，在复测记录中保留停机原因。"
+        ],
+        "evidence": [
+          "保留包摘要、机器与环境版本、具体条件、通过判据、记录者和日期。",
+          "录下动作前检查、完整动作、停车以及对应实时或导出记录。连续记录失败或终止结果。"
+        ]
+      }
+    },
+    "slalom-video": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "记录从感知到转向再通过的不同阶段，把通过距离与过程稳定性联合验收。",
+      "commands": [
+        "py -3 -B lab.py slalom-video",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"required_sequence_ok\":true,\"missing_in_order\":[],\"min_clearance_cm\":20,\"clearance_ok\":true,\"late_triggers\":0}",
+      "inputs": [
+        "trace",
+        "measures"
+      ],
+      "outputs": [
+        "required_sequence_ok",
+        "missing_in_order",
+        "min_clearance_cm",
+        "clearance_ok",
+        "late_triggers"
+      ],
+      "parameters": [
+        {
+          "name": "measures",
+          "meaning": "当前工位采集的数据。"
+        },
+        {
+          "name": "trace",
+          "meaning": "从检测和转向到停止的录像片段。"
+        }
+      ],
+      "files": [
+        "guide/slalom-video.md",
+        "lab.py",
+        "fixtures/slalom-video.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock",
+        "hardware/HISTORICAL.md"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+",
+          "ROSMan",
+          "SpiderPi",
+          "ROSpider"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按设备内实际记录核对机型/硬件修订、固件、OS、ROS 和控制软件版本。控制界面或端口以该设备的获准手册为准。",
+        "station": "仅在实验室已预约工位，由现场教师确认可用台架、可操作边界和停止方式。",
+        "preflight": [
+          "核对课程包 SHA-256、资产号和当前设备版本；记录实际工位。",
+          "检查线束、电池、工作空间；查找急停或立即停止入口。确保只有当前获准的控制通道。",
+          "测量当前赛道左右边界、桩位和可用最小净空。以本次赛事规则及设备实际尺寸作为唯一阈值来源。"
+        ],
+        "procedure": [
+          "先绕单桩评估视觉识别、触发时刻、身体转向和转弯空间。",
+          "更换单一初始位置作对照。经现场批准执行完整赛道并采集完成与越界数据。"
+        ],
+        "observation": [
+          "记录触发、最近距离、绕桩计数与连续越线情况。历史赛跑日志仅供对照。"
+        ],
+        "shutdown": [
+          "先使用现场批准的停止入口并确认控制端及机器人均停止。",
+          "归零，从控制软件退出，按手册下电、恢复场地并登记；若异常，在复测记录中保留停机原因。"
+        ],
+        "evidence": [
+          "保留包摘要、机器与环境版本、具体条件、通过判据、记录者和日期。",
+          "录下动作前检查、完整动作、停车以及对应实时或导出记录。连续记录失败或终止结果。"
+        ]
+      }
+    },
+    "sprint-video": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "在同一份证据保留起步、终点、停车和完整计时数据。",
+      "commands": [
+        "py -3 -B lab.py sprint-video",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"required_sequence_ok\":true,\"missing_in_order\":[],\"elapsed_s\":4,\"frames\":240}",
+      "inputs": [
+        "trace",
+        "video"
+      ],
+      "outputs": [
+        "required_sequence_ok",
+        "missing_in_order",
+        "elapsed_s",
+        "frames"
+      ],
+      "parameters": [
+        {
+          "name": "video",
+          "meaning": "原始视频帧号及实际录制帧率。"
+        },
+        {
+          "name": "trace",
+          "meaning": "场地记录应核对最终停机。"
+        }
+      ],
+      "files": [
+        "guide/sprint-video.md",
+        "lab.py",
+        "fixtures/sprint-video.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+",
+          "ROSMan",
+          "TonyPi Pro"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按设备内实际记录核对机型/硬件修订、固件、OS、ROS 和控制软件版本。控制界面或端口以该设备的获准手册为准。",
+        "station": "仅在实验室已预约工位，由现场教师确认可用台架、可操作边界和停止方式。",
+        "preflight": [
+          "核对课程包 SHA-256、资产号和当前设备版本；记录实际工位。",
+          "检查线束、电池、工作空间；查找急停或立即停止入口。确保只有当前获准的控制通道。",
+          "在获准赛道标出起点、终点和实际安全缓冲区；固定录像采样率和观察角度。"
+        ],
+        "procedure": [
+          "使用已批准的步态与慢速起始动作。先记录局部启停和停止距离，再执行完整计时。",
+          "按同一基准逐帧标注起点、终点及实际停止位置。若设备偏航或停止边界接近，停止复测。"
+        ],
+        "observation": [
+          "明确起终帧、录制帧率和停止缓冲长度，并保存单次完整录像。"
+        ],
+        "shutdown": [
+          "先使用现场批准的停止入口并确认控制端及机器人均停止。",
+          "归零，从控制软件退出，按手册下电、恢复场地并登记；若异常，在复测记录中保留停机原因。"
+        ],
+        "evidence": [
+          "保留包摘要、机器与环境版本、具体条件、通过判据、记录者和日期。",
+          "录下动作前检查、完整动作、停车以及对应实时或导出记录。连续记录失败或终止结果。"
+        ]
+      }
+    },
+    "embodied-video": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "录像同时展示正常场景和一种可控故障停机，使用输入状态验证所走分支。",
+      "commands": [
+        "py -3 -B lab.py embodied-video",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"required_sequence_ok\":true,\"missing_in_order\":[],\"fault_response\":\"stop\"}",
+      "inputs": [
+        "trace",
+        "fault"
+      ],
+      "outputs": [
+        "required_sequence_ok",
+        "missing_in_order",
+        "fault_response"
+      ],
+      "parameters": [
+        {
+          "name": "fault",
+          "meaning": "一个可控故障下真实遇到的安全和观测状态。"
+        },
+        {
+          "name": "trace",
+          "meaning": "包括正常采集及故障回收。"
+        }
+      ],
+      "files": [
+        "guide/embodied-video.md",
+        "lab.py",
+        "fixtures/embodied-video.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+",
+          "ROSMan",
+          "TonyPi Pro"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按设备内实际记录核对机型/硬件修订、固件、OS、ROS 和控制软件版本。控制界面或端口以该设备的获准手册为准。",
+        "station": "仅在实验室已预约工位，由现场教师确认可用台架、可操作边界和停止方式。",
+        "preflight": [
+          "核对课程包 SHA-256、资产号和当前设备版本；记录实际工位。",
+          "检查线束、电池、工作空间；查找急停或立即停止入口。确保只有当前获准的控制通道。",
+          "核对相机坐标、机器人基础动作权限及任务物体摆放，设好低速试验边界和可接近范围。"
+        ],
+        "procedure": [
+          "先用现场授权的演示识别目标与状态，导出感知结果到无动作回放；加入缺失观测、失败状态再跑。",
+          "教师确认台架和停止方式后，完成正常链路与一种受控故障。"
+        ],
+        "observation": [
+          "对照输入、状态转换、动作执行反馈和完成判据。丢失观测时核对实际停止。"
+        ],
+        "shutdown": [
+          "先使用现场批准的停止入口并确认控制端及机器人均停止。",
+          "归零，从控制软件退出，按手册下电、恢复场地并登记；若异常，在复测记录中保留停机原因。"
+        ],
+        "evidence": [
+          "保留包摘要、机器与环境版本、具体条件、通过判据、记录者和日期。",
+          "录下动作前检查、完整动作、停车以及对应实时或导出记录。连续记录失败或终止结果。"
+        ]
+      }
+    },
+    "rookie-scrimmage": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "核对轮数和版本条件后计算基线平均分。独立保存一轮不同场地因素的对照。",
+      "commands": [
+        "py -3 -B lab.py rookie-scrimmage",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "{\"baseline_count\":3,\"variant_count\":1,\"baseline_mean\":6,\"has_required_runs\":true}",
+      "inputs": [
+        "runs"
+      ],
+      "outputs": [
+        "baseline_count",
+        "variant_count",
+        "baseline_mean",
+        "has_required_runs"
+      ],
+      "parameters": [
+        {
+          "name": "runs",
+          "meaning": "在同一规则版本下记录的分项结果。"
+        },
+        {
+          "name": "variant",
+          "meaning": "baseline 或 changed，事前说明条件。"
+        }
+      ],
+      "files": [
+        "guide/rookie-scrimmage.md",
+        "lab.py",
+        "fixtures/rookie-scrimmage.json",
+        "fixtures/expected.json",
+        "test_lab.py",
+        "requirements.lock",
+        "hardware/README.md",
+        "hardware/capture.py",
+        "hardware/station.example.json"
+      ],
+      "hardware": {
+        "models": [
+          "ROSMan",
+          "TonyPi Pro",
+          "SpiderPi",
+          "ROSpider",
+          "Mini Pi+"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "按设备内实际记录核对机型/硬件修订、固件、OS、ROS 和控制软件版本。控制界面或端口以该设备的获准手册为准。",
+        "station": "仅在实验室已预约工位，由现场教师确认可用台架、可操作边界和停止方式。",
+        "preflight": [
+          "核对课程包 SHA-256、资产号和当前设备版本；记录实际工位。",
+          "检查线束、电池、工作空间；查找急停或立即停止入口。确保只有当前获准的控制通道。",
+          "冻结本次赛项的规则版本、未经修改的源码包摘要、设备及场地布置。"
+        ],
+        "procedure": [
+          "按相同条件做三轮基线。任何一轮只记录实际事件和分数。",
+          "只改变预先指定的一项场地条件并作第四轮对照，记录变化来源。"
+        ],
+        "observation": [
+          "汇总规则版本、三轮基线、变体、原始视频及各项实得分。"
+        ],
+        "shutdown": [
+          "先使用现场批准的停止入口并确认控制端及机器人均停止。",
+          "归零，从控制软件退出，按手册下电、恢复场地并登记；若异常，在复测记录中保留停机原因。"
+        ],
+        "evidence": [
+          "保留包摘要、机器与环境版本、具体条件、通过判据、记录者和日期。",
+          "录下动作前检查、完整动作、停车以及对应实时或导出记录。连续记录失败或终止结果。"
+        ]
+      }
+    }
+  }
+}

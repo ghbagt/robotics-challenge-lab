@@ -1,0 +1,12 @@
+{
+  "required": [
+    "battery",
+    "connector",
+    "stop"
+  ],
+  "observed": {
+    "battery": false,
+    "connector": true,
+    "stop": true
+  }
+}

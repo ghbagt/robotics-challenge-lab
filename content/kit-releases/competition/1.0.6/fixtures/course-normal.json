@@ -1,0 +1,143 @@
+{
+  "events": [
+    {
+      "at_ms": 0,
+      "event": "preflight",
+      "run_id": "offline-normal",
+      "safe": true
+    },
+    {
+      "at_ms": 100,
+      "event": "frame",
+      "run_id": "offline-normal",
+      "sample": "red-a"
+    },
+    {
+      "at_ms": 200,
+      "event": "frame",
+      "run_id": "offline-normal",
+      "sample": "red-b"
+    },
+    {
+      "at_ms": 270,
+      "event": "start",
+      "run_id": "offline-normal",
+      "stage": "go_around"
+    },
+    {
+      "at_ms": 575,
+      "event": "check",
+      "run_id": "offline-normal",
+      "stage": "go_around",
+      "visible_result": true
+    },
+    {
+      "at_ms": 750,
+      "event": "frame",
+      "run_id": "offline-normal",
+      "sample": "blue-a"
+    },
+    {
+      "at_ms": 850,
+      "event": "frame",
+      "run_id": "offline-normal",
+      "sample": "blue-b"
+    },
+    {
+      "at_ms": 920,
+      "event": "start",
+      "run_id": "offline-normal",
+      "stage": "hurdles"
+    },
+    {
+      "at_ms": 1225,
+      "event": "check",
+      "run_id": "offline-normal",
+      "stage": "hurdles",
+      "visible_result": true
+    },
+    {
+      "at_ms": 1400,
+      "event": "frame",
+      "run_id": "offline-normal",
+      "sample": "green-a"
+    },
+    {
+      "at_ms": 1500,
+      "event": "frame",
+      "run_id": "offline-normal",
+      "sample": "green-b"
+    },
+    {
+      "at_ms": 1570,
+      "event": "start",
+      "run_id": "offline-normal",
+      "stage": "stairs"
+    },
+    {
+      "at_ms": 1875,
+      "event": "check",
+      "run_id": "offline-normal",
+      "stage": "stairs",
+      "visible_result": true
+    },
+    {
+      "at_ms": 2050,
+      "event": "frame",
+      "run_id": "offline-normal",
+      "sample": "purple-a"
+    },
+    {
+      "at_ms": 2150,
+      "event": "frame",
+      "run_id": "offline-normal",
+      "sample": "purple-b"
+    },
+    {
+      "at_ms": 2220,
+      "event": "start",
+      "run_id": "offline-normal",
+      "stage": "prop_delivery"
+    },
+    {
+      "at_ms": 2525,
+      "event": "check",
+      "run_id": "offline-normal",
+      "stage": "prop_delivery",
+      "visible_result": true
+    },
+    {
+      "at_ms": 2870,
+      "event": "start",
+      "run_id": "offline-normal",
+      "stage": "transition"
+    },
+    {
+      "at_ms": 3175,
+      "event": "check",
+      "run_id": "offline-normal",
+      "stage": "transition",
+      "visible_result": true
+    },
+    {
+      "at_ms": 3520,
+      "event": "start",
+      "run_id": "offline-normal",
+      "stage": "card_match"
+    },
+    {
+      "at_ms": 3825,
+      "event": "check",
+      "run_id": "offline-normal",
+      "stage": "card_match",
+      "visible_result": true
+    },
+    {
+      "at_ms": 4200,
+      "confirmed": true,
+      "event": "stop",
+      "run_id": "offline-normal"
+    }
+  ],
+  "run_id": "offline-normal"
+}

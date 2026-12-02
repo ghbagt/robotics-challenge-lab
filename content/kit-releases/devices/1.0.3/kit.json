@@ -1,0 +1,57 @@
+{
+  "id": "devices",
+  "version": "1.0.3",
+  "title": "ROSMan 关键帧、动作组与主控预检",
+  "summary": "在电脑检查关键帧，再用只读工具核对 ROSMan 树莓派 5 主机、ROS 1 容器、动作组帧时长、舵机刻度和来源摘要。",
+  "files": [
+    {"path":"README.md","label":"工程入口","description":"解包、运行、示例对照和测试"},
+    {"path":"guide/rosman-actions.md","label":"动作组实验讲义","description":"原理、单位、边界、排查和验收变体"},
+    {"path":"lab.py","label":"桌面角度检查","description":"定位越界的帧与关节名"},
+    {"path":"action_preview.py","label":"只读 D6A 动作预览","description":"验证 ActionGroup 表、时长、舵机刻度和台账限值"},
+    {"path":"preflight.py","label":"主机与容器预检","description":"记录实际主控、Linux、ROS 版本和厂商脚本摘要"},
+    {"path":"fixtures/rosman-actions.json","label":"角度样例输入","description":"含一个越界帧的教学角度"},
+    {"path":"fixtures/expected.json","label":"教学预期结果","description":"角度样例的完整输出"},
+    {"path":"fixtures/action-rows.example.json","label":"动作行演练输入","description":"模拟三帧的时长和舵机刻度"},
+    {"path":"fixtures/action-limits.example.json","label":"离线刻度样例","description":"用于独立桌面练习的两路示意边界"},
+    {"path":"fixtures/ros-container.example.json","label":"环境演练输入","description":"用于生成永久标记为演练的预检样例"},
+    {"path":"test_lab.py","label":"自动化测试","description":"检查边界、只读 SQLite 预览、镜像分支和摘要"},
+    {"path":"requirements.lock","label":"运行环境","description":"使用 Python 标准库"},
+    {"path":"hardware/README.md","label":"ROSMan 工位手册","description":"主控、环境、动作组、停机和实测记录", "hardwareOnly":true},
+    {"path":"hardware/servo-limits.example.json","label":"现场舵机限值模板","description":"由指导人员填入当前资产批准的刻度区间", "hardwareOnly":true},
+    {"path":"hardware/observations.csv","label":"现场观测记录表","description":"填写时间、动作阶段、姿态和异常", "hardwareOnly":true}
+  ],
+  "lessons": {
+    "rosman-actions": {
+      "entry":"lab.py",
+      "mode":"hardware",
+      "description":"用台架登记的角度边界和实际动作组的舵机刻度范围分别检查每个动作帧。",
+      "commands":[
+        "py -3 -B lab.py rosman-actions",
+        "py -3 -B action_preview.py --fixture fixtures/action-rows.example.json --limits fixtures/action-limits.example.json",
+        "py -3 -B preflight.py --scope ros-container --fixture fixtures/ros-container.example.json",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected":"{\"ready\":false,\"unsafe\":[{\"frame\":2,\"joint\":\"knee\"}]}",
+      "inputs":["按顺序保存的角度帧", "逐关节角度区间", "真实动作组副本或教学动作行", "舵机刻度限值"],
+      "outputs":["越界帧号和关节", "动作组时长和舵机数量", "格式与刻度问题", "只读主机与 ROS 版本报告"],
+      "parameters":[
+        {"name":"frames","meaning":"每帧含关节名与该关节的示例角度。"},
+        {"name":"limits","meaning":"每个关节独立的样例角度范围，包含端点。"},
+        {"name":"--action","meaning":"选择真实 D6A 导出副本，按厂商读取的 ActionGroup 列含义检查。"},
+        {"name":"--scope","meaning":"树莓派主机检查板名与系统，ROS 容器检查实际发行版及教程摘要。"}
+      ],
+      "files":["guide/rosman-actions.md","lab.py","action_preview.py","preflight.py","fixtures/rosman-actions.json","fixtures/action-rows.example.json","fixtures/action-limits.example.json","fixtures/ros-container.example.json","fixtures/expected.json","test_lab.py"],
+      "hardware": {
+        "models":["ROSMan"],
+        "entry":"hardware/README.md",
+        "environment":"本候选包对应 ROSMan 树莓派 5 与 ROS 1 厂商容器分支。按读数登记实际系统、ROS、控制板固件与上位机。",
+        "station":"预约工位。由指导人员提前核对机身姿态、动作范围、稳定支撑、人员站位和停止入口。",
+        "preflight":["分别保存主机和厂商容器的 JSON 检查记录，明确当前版本和工作区。","从上位机检查已批准的低幅动作组，用只读工具核对文件摘要、时长、帧和逐舵机限值。"],
+        "procedure":["指导人员核对起始、中间与结束帧，确认现场支持并在上位机单次播放批准的短动作。"],
+        "observation":["记录三处关键姿态和实际时长，观察动作是否稳定并记录停止与异常。"],
+        "shutdown":["操作员用已确认的停止入口，目视确认已停稳，按当前工位复位和下电。"],
+        "evidence":["上传主机日志、ROS 容器日志、动作组检查 JSON、观测表和连续视频。包摘要、资产号、版本、条件、判据、记录人及日期与本次试验一致。"]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "whu-robotics-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.mjs",
+    "dev": "node --watch --env-file-if-exists=.env server/index.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build:grader:wasm": "node scripts/build-python-wasm.mjs",
+    "verify:grader:wasm": "node --env-file-if-exists=.env scripts/verify-python-wasm.mjs",
+    "verify:curriculum": "node scripts/verify-curriculum.mjs --execute --report",
+    "inventory": "node scripts/inventory.mjs"
+  },
+  "dependencies": { "nodemailer": "^7.0.12" }
+}

@@ -1,0 +1,200 @@
+{
+  "id": "devices",
+  "version": "1.0.4",
+  "title": "TonyPi Pro 动作、图像与实训证据",
+  "summary": "以树莓派 5 厂商镜像分支为入口，检查动作组、完成 LAB 阈值对照并关联原始工位证据。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "工程入口",
+      "description": "解包、运行与测试"
+    },
+    {
+      "path": "guide/tonypi-actions.md",
+      "label": "讲义",
+      "description": "单变量对照、动作单位及 LAB 实验"
+    },
+    {
+      "path": "lab.py",
+      "label": "对照检查源码",
+      "description": "识别单变量比较并量化检测差"
+    },
+    {
+      "path": "action_preview.py",
+      "label": "动作组预检源码",
+      "description": "读取 SQLite 动作表、核对时长和舵机刻度"
+    },
+    {
+      "path": "vision_preview.py",
+      "label": "图像检查源码",
+      "description": "按边界分割 LAB 并计算连通区"
+    },
+    {
+      "path": "preflight.py",
+      "label": "设备环境预检源码",
+      "description": "读取树莓派板卡、实际系统和厂商源码摘要"
+    },
+    {
+      "path": "fixtures/tonypi-actions.json",
+      "label": "单变量输入",
+      "description": "课内两组照明条件"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "关卡预期输出",
+      "description": "与网页验收相同的离线检验格式"
+    },
+    {
+      "path": "fixtures/action-rows.example.json",
+      "label": "合成动作行",
+      "description": "三个示意帧与 18 路刻度"
+    },
+    {
+      "path": "fixtures/action-limits.example.json",
+      "label": "合成限值",
+      "description": "演练用刻度和时长"
+    },
+    {
+      "path": "fixtures/lab-pixels.example.json",
+      "label": "合成 LAB 图",
+      "description": "3×3 高、低照度样例"
+    },
+    {
+      "path": "fixtures/station.example.json",
+      "label": "合成环境记录",
+      "description": "夹具执行必须保留待实测标识"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "独立测试",
+      "description": "边界、D6A、图片工况、设备和证据清单测试"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "依赖版本",
+      "description": "Python 3.11+，离线使用标准库"
+    },
+    {
+      "path": "hardware/README.md",
+      "label": "工位手册",
+      "description": "Pi 5 工位、操作顺序和停止复位",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/capture.py",
+      "label": "证据清单生成器",
+      "description": "绑定环境、包 SHA-256 与原件摘要",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/station-profile.template.json",
+      "label": "台账环境模板",
+      "description": "现机机型、镜像、固件及系统信息",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/servo-limits.template.json",
+      "label": "18 路舵机模板",
+      "description": "按当前台账填入批准限值",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/paired-photos.template.json",
+      "label": "照片对照模板",
+      "description": "确认 LAB、两个照度与原图文件",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/station-record.template.json",
+      "label": "记录清单模板",
+      "description": "填写实际工位、版本、通过判据和结果",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/observations.csv",
+      "label": "工位观测表",
+      "description": "现场停止、复位、动作和光照记录",
+      "hardwareOnly": true
+    }
+  ],
+  "lessons": {
+    "tonypi-actions": {
+      "entry": "lab.py",
+      "mode": "hardware",
+      "description": "复现单变量图像对照，逐帧检查 TonyPi Pro 动作组并记录相机阈值。",
+      "commands": [
+        "py -3 -B lab.py tonypi-actions",
+        "py -3 -B action_preview.py --fixture fixtures/action-rows.example.json --limits fixtures/action-limits.example.json",
+        "py -3 -B vision_preview.py --fixture fixtures/lab-pixels.example.json",
+        "py -3 -B preflight.py --fixture fixtures/station.example.json",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "单变量样例 changed=[light]，检测差 -2。动作行演练总时长 1000 ms。合成图最大连通区域为 3 和 1 像素。",
+      "inputs": [
+        "两组设置与检测计数",
+        "18 路动作组刻度及教师批准区间",
+        "相同构图在两种受控照明下的 8 位 LAB 像素"
+      ],
+      "outputs": [
+        "改动字段与检测数差",
+        "首末帧、时长、失配定位",
+        "最大连通区域与是否检测到目标",
+        "设备分支及原件 SHA-256"
+      ],
+      "parameters": [
+        {
+          "name": "Time",
+          "meaning": "动作表逐帧毫秒时长。"
+        },
+        {
+          "name": "Servo1…Servo18",
+          "meaning": "上位机负责的 18 路舵机位置刻度。按当前设备批准范围检查。"
+        },
+        {
+          "name": "LAB min/max",
+          "meaning": "OpenCV 8 位 Lab 三通道的含边界区间。"
+        },
+        {
+          "name": "min_component_px",
+          "meaning": "判为目标前，四连通区域所需像素数。"
+        }
+      ],
+      "files": [
+        "guide/tonypi-actions.md",
+        "lab.py",
+        "action_preview.py",
+        "vision_preview.py",
+        "preflight.py",
+        "fixtures/action-rows.example.json",
+        "fixtures/lab-pixels.example.json",
+        "test_lab.py"
+      ],
+      "hardware": {
+        "models": [
+          "TonyPi Pro"
+        ],
+        "entry": "hardware/README.md",
+        "environment": "TonyPi Pro 2025 版树莓派 5 与厂商 Python 上位机分支。通过现场台账和实际读数核对固件、镜像与系统版本，按实填写 ROS 状态。",
+        "station": "按已预约工位检查上电与工作区域，由指导人员核对初始姿态、单次动作、停止方式和相机固定条件。",
+        "preflight": [
+          "确认机型、固件、OS、镜像与板卡，保存只读报告。",
+          "按本工位舵机范围检查已批准动作组副本，记录其 SHA-256。"
+        ],
+        "procedure": [
+          "指导人员单次播放批准的短时低幅动作组，观察停止与结束姿态。",
+          "固定图像采集与处理参数，只改变照度，保留两张相机原件和分析报告。"
+        ],
+        "observation": [
+          "核对首末姿态、实际时长和停止响应，记录异常。",
+          "按记录的 LAB 参数对比两个照度的最大连通区域与人工标注。"
+        ],
+        "shutdown": [
+          "由操作人员使用上位机停止与工位应急流程。确认停稳后按规程复位和下电。"
+        ],
+        "evidence": [
+          "提交与实际 ZIP 摘要对应的预检、D6A 检查、相机报告、原照、工位观测和现场视频。可以登记通过、失败或中止。"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "scope": "classroom_planar_support",
+  "case": "hidden_foot",
+  "feet_mm": {
+    "LF": [
+      -45,
+      52
+    ],
+    "LM": [
+      -56,
+      0
+    ],
+    "LR": [
+      -45,
+      -52
+    ],
+    "RF": [
+      45,
+      52
+    ],
+    "RM": [
+      56,
+      0
+    ],
+    "RR": [
+      45,
+      -52
+    ]
+  },
+  "observation_error_mm": 4,
+  "frames": [
+    {
+      "time_ms": 0,
+      "projection_mm": [
+        0,
+        0
+      ],
+      "contacts": {
+        "LF": "contact",
+        "LM": "swing",
+        "LR": "contact",
+        "RF": "swing",
+        "RM": "contact",
+        "RR": "swing"
+      }
+    },
+    {
+      "time_ms": 100,
+      "projection_mm": [
+        0,
+        0
+      ],
+      "contacts": {
+        "LF": "contact",
+        "LM": "swing",
+        "LR": "contact",
+        "RF": "swing",
+        "RM": "unknown",
+        "RR": "swing"
+      }
+    }
+  ]
+}

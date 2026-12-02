@@ -1,0 +1,16 @@
+{
+  "scope": "station_first_boot",
+  "model": "",
+  "controller": "",
+  "asset_id": "",
+  "storage_type": "",
+  "target_id": "",
+  "original_id": "",
+  "image_sha256": "",
+  "image_version": "",
+  "os": "",
+  "ros": "",
+  "writer_verified": null,
+  "cold_boot_ok": null,
+  "original_retained": null
+}

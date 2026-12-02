@@ -1,0 +1,9 @@
+{
+  "changed": [
+    "README.md",
+    "config/demo.json"
+  ],
+  "staged": [
+    "README.md"
+  ]
+}

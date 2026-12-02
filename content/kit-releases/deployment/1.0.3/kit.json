@@ -1,0 +1,46 @@
+{
+  "id": "deployment",
+  "title": "小派 GitHub 项目复现实验",
+  "version": "1.0.3",
+  "summary": "检出小派课程的固定提交，核对入口摘要，采集 0.8 秒与 1.0 秒的原始输出，由队友独立复跑。",
+  "files": [
+    {"path": "README.md", "label": "解包与运行", "description": "从普通电脑开始，区分离线记录检查和实际 GitHub 复跑"},
+    {"path": "guide/project-repro.md", "label": "固定版本实操讲义", "description": "检出、计算、采集、独立复跑和验收步骤"},
+    {"path": "figures/reproduction.png", "label": "项目复现原理图", "description": "同一提交的两次运行和队友独立复跑"},
+    {"path": "lab.py", "label": "完整采集与校验程序", "description": "核对 Git 版本和文件摘要，执行固定入口并保留原始输出"},
+    {"path": "source-lock.json", "label": "固定仓库来源", "description": "仓库、完整提交、入口和源文件 SHA-256"},
+    {"path": "requirements.lock", "label": "Python 和 Git 版本", "description": "执行与复跑环境使用的实际版本"},
+    {"path": "fixtures/reference/baseline.txt", "label": "0.8 秒基线输出", "description": "普通电脑的实际参考标准输出"},
+    {"path": "fixtures/reference/variant.txt", "label": "1.0 秒变体输出", "description": "只改变时长后的实际参考标准输出"},
+    {"path": "fixtures/reference/record.json", "label": "随包参考记录", "description": "保存参数、环境、来源与两份文件摘要"},
+    {"path": "fixtures/expected.json", "label": "离线检查预期", "description": "命令验证返回的动作行及数值"},
+    {"path": "test_lab.py", "label": "复现与错误验证", "description": "覆盖基线、文件改动、错误提交和换行差异"},
+    {"path": "starter/README.md", "label": "独立练习单", "description": "自己预测、记录与互换后的复核"}
+  ],
+  "lessons": {
+    "project-repro": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "按讲义检出完整提交并复跑固定入口。从参考样例中读懂过程，再生成并复核自己的两份运行输出。",
+      "commands": [
+        "py -3 -B lab.py project-repro",
+        "py -3 -B lab.py project-repro --verify fixtures/reference",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": [
+        "前向理想位移 0.040 m → 0.050 m，左转角度 0.120 rad → 0.150 rad，停止行均为 0",
+        "只检查参考目录时 source_rechecked 为 false，使用实际检出进行独立复跑才为 true"
+      ],
+      "inputs": ["固定 Git 提交与入口摘要", "0.8 秒／1.0 秒、左转方向和相同版本"],
+      "outputs": ["基线与变体的原始标准输出", "带 SHA-256 的记录 JSON、独立复跑结论"],
+      "parameters": [
+        {"name": "--checkout", "meaning": "已检出相同完整提交的仓库根目录"},
+        {"name": "--output", "meaning": "保存两份原始输出与记录 JSON 的新目录"},
+        {"name": "--verify", "meaning": "核对记录；同时提供检出目录时执行独立复跑"}
+      ],
+      "files": ["guide/project-repro.md", "figures/reproduction.png", "lab.py", "source-lock.json",
+        "requirements.lock", "fixtures/reference/baseline.txt", "fixtures/reference/variant.txt",
+        "fixtures/reference/record.json", "fixtures/expected.json", "test_lab.py", "starter/README.md"]
+    }
+  }
+}

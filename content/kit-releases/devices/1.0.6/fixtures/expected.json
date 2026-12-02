@@ -1,0 +1,74 @@
+{
+  "rookie-physical": {
+    "scope": "classroom_annotation",
+    "complete_runs": 2,
+    "comparable": true,
+    "comparison_issues": [],
+    "range": 0.5,
+    "unit": "cm",
+    "runs": [
+      {
+        "id": "A",
+        "context": {
+          "model": "ROSMan",
+          "asset_id": "classroom-marker-sample",
+          "firmware": "teaching-example",
+          "os": "teaching-example",
+          "ros": "teaching-example",
+          "controller": "teaching-example",
+          "station": "screenside replay",
+          "setup": "fixed position scale",
+          "reference": "marker origin",
+          "unit": "cm"
+        },
+        "thresholds": {
+          "max_gap_ms": 120,
+          "rest_window_ms": 200,
+          "tolerance": 0.2,
+          "minimum_movement": 1
+        },
+        "video_name": null,
+        "preflight_ms": 0,
+        "cleanup_ms": 1000,
+        "stop_request_ms": 400,
+        "control_ack_ms": 450,
+        "rest_from_ms": 600,
+        "rest_confirmed_ms": 800,
+        "displacement": 11,
+        "issues": [],
+        "complete": true
+      },
+      {
+        "id": "B",
+        "context": {
+          "model": "ROSMan",
+          "asset_id": "classroom-marker-sample",
+          "firmware": "teaching-example",
+          "os": "teaching-example",
+          "ros": "teaching-example",
+          "controller": "teaching-example",
+          "station": "screenside replay",
+          "setup": "fixed position scale",
+          "reference": "marker origin",
+          "unit": "cm"
+        },
+        "thresholds": {
+          "max_gap_ms": 120,
+          "rest_window_ms": 200,
+          "tolerance": 0.2,
+          "minimum_movement": 1
+        },
+        "video_name": null,
+        "preflight_ms": 0,
+        "cleanup_ms": 1000,
+        "stop_request_ms": 400,
+        "control_ack_ms": 450,
+        "rest_from_ms": 700,
+        "rest_confirmed_ms": 900,
+        "displacement": 11.5,
+        "issues": [],
+        "complete": true
+      }
+    ]
+  }
+}

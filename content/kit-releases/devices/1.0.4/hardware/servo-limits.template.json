@@ -1,0 +1,80 @@
+{
+  "source": "teacher-approved-station",
+  "asset_id": "",
+  "max_frame_ms": null,
+  "max_total_ms": null,
+  "servo_ticks": {
+    "Servo1": [
+      null,
+      null
+    ],
+    "Servo2": [
+      null,
+      null
+    ],
+    "Servo3": [
+      null,
+      null
+    ],
+    "Servo4": [
+      null,
+      null
+    ],
+    "Servo5": [
+      null,
+      null
+    ],
+    "Servo6": [
+      null,
+      null
+    ],
+    "Servo7": [
+      null,
+      null
+    ],
+    "Servo8": [
+      null,
+      null
+    ],
+    "Servo9": [
+      null,
+      null
+    ],
+    "Servo10": [
+      null,
+      null
+    ],
+    "Servo11": [
+      null,
+      null
+    ],
+    "Servo12": [
+      null,
+      null
+    ],
+    "Servo13": [
+      null,
+      null
+    ],
+    "Servo14": [
+      null,
+      null
+    ],
+    "Servo15": [
+      null,
+      null
+    ],
+    "Servo16": [
+      null,
+      null
+    ],
+    "Servo17": [
+      null,
+      null
+    ],
+    "Servo18": [
+      null,
+      null
+    ]
+  }
+}

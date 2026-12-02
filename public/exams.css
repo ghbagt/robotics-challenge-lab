@@ -1,0 +1,21 @@
+.exam-page { max-width: 960px; }
+.exam-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.exam-list { display: grid; gap: 12px; padding: 0; list-style: none; }
+.exam-list li, .exam-question { padding: 16px; min-width: 0; }
+.exam-list li p { margin-bottom: 0; }
+.exam-questions, .exam-options { display: grid; gap: 14px; }
+.exam-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.exam-question .field { margin-block: 9px; }
+.exam-page [hidden] { display: none; }
+.exam-page pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.exam-bank-question { align-items: flex-start; margin-block: 9px; }
+.exam-bank-prompt { display: block; }
+.exam-bank-prompt, .exam-prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.exam-study { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; }
+[data-exam-origin] { overflow-wrap: anywhere; }
+[data-bank-lesson] { margin-block: 8px; padding-block: 6px; border-bottom: 1px solid var(--line); }
+[data-bank-entries] { max-height: 65vh; overflow: auto; }
+.exam-timer { position: sticky; top: 0; z-index: 1; padding: 10px 14px; border-radius: 8px; background: #102b43; color: #fff; font-variant-numeric: tabular-nums; }
+.exam-table { overflow-x: auto; }
+.exam-table table { width: 100%; border-collapse: collapse; }
+.exam-table th, .exam-table td { padding: 8px; text-align: left; border-bottom: 1px solid var(--line); }

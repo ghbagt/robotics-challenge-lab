@@ -1,0 +1,1 @@
+course sensor ready=0

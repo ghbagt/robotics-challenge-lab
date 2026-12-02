@@ -1,0 +1,18 @@
+{
+  "passages": [
+    19,
+    16,
+    20,
+    17,
+    18
+  ],
+  "required_cm": 18,
+  "trigger_ms": [
+    110,
+    130,
+    125,
+    92,
+    104
+  ],
+  "trigger_limit_ms": 120
+}

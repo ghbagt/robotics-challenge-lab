@@ -1,0 +1,308 @@
+{
+  "id": "competition",
+  "version": "1.0.8",
+  "title": "仿人短跑 · 从原始帧到赛道计时",
+  "summary": "保留白线识别与恒定帧率验收。增加可重建的真实 APNG 及逐帧呈现时间分析，将方法迁移到指导员审核的原片。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "课程入口",
+      "description": "离线计时、图像复算和实验目录"
+    },
+    {
+      "path": "lab.py",
+      "label": "恒定帧率与时序复盘源码",
+      "description": "计算帧差、检查连续候选和录像标注"
+    },
+    {
+      "path": "lane.py",
+      "label": "OpenCV 观测源码",
+      "description": "从单张图片计算双边界、横条、偏差和反光"
+    },
+    {
+      "path": "build_fixture.py",
+      "label": "图样生成与 CPU 诊断",
+      "description": "重建合成图样和实际算法输出"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "可运行的测试",
+      "description": "验证帧率边界、反光、断帧、重复输入与证据摘要"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "回放依赖",
+      "description": "Python 3.11 及以上标准库"
+    },
+    {
+      "path": "requirements-vision.lock",
+      "label": "图像锁定依赖",
+      "description": "NumPy 2.2.6 和 OpenCV CPU 4.11.0.86"
+    },
+    {
+      "path": "guide/sprint-prepare.md",
+      "label": "短跑准备讲义",
+      "description": "标出图像方向，练习白线检测与恒定帧率计算"
+    },
+    {
+      "path": "guide/sources.md",
+      "label": "原始资料和使用范围",
+      "description": "Mini Pi+ 与 ROSMan 归档参数和竞赛规则入口"
+    },
+    {
+      "path": "fixtures/provenance.json",
+      "label": "来源文件摘要",
+      "description": "本地历史源文件及 SHA‑256"
+    },
+    {
+      "path": "fixtures/timing.json",
+      "label": "帧率计时输入",
+      "description": "75 帧、3.0 秒"
+    },
+    {
+      "path": "fixtures/clean-trace.json",
+      "label": "连贯候选时间轴",
+      "description": "使用九张合成样本的准备、起跑、越线与停止"
+    },
+    {
+      "path": "fixtures/interrupted-trace.json",
+      "label": "中断候选时间轴",
+      "description": "只替换第十六帧，检验稳定窗口和标注的独立性"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "标准输出",
+      "description": "两关可复核的基线 JSON"
+    },
+    {
+      "path": "fixtures/vision/observations.json",
+      "label": "图像检测记录",
+      "description": "每张样本的摘要、像素值和视觉状态"
+    },
+    {
+      "path": "hardware/README.md",
+      "label": "两机型工位教程",
+      "description": "独立设备发现、静态标定、现场录像和停机复位",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/capture.py",
+      "label": "证据摘要生成器",
+      "description": "将本关现场 ZIP 摘要绑定到工位、视频和记录",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/station.example.json",
+      "label": "工位信息模板",
+      "description": "记录现场环境、判据和复测结果",
+      "hardwareOnly": true
+    },
+    {
+      "path": "hardware/observations.template.csv",
+      "label": "逐帧观察表模板",
+      "description": "记录准备、起跑、越线、停止、异常和时间戳",
+      "hardwareOnly": true
+    },
+    {
+      "path": "fixtures/vision/frames/blank.png",
+      "label": "blank.png",
+      "description": "320×180 程序生成图样。视野丢线，无可用偏差。"
+    },
+    {
+      "path": "fixtures/vision/frames/bright.png",
+      "label": "bright.png",
+      "description": "320×180 程序生成图样。白场过曝，应标为反光风险。"
+    },
+    {
+      "path": "fixtures/vision/frames/center.png",
+      "label": "center.png",
+      "description": "320×180 程序生成图样。双边居中，偏差 0 px。"
+    },
+    {
+      "path": "fixtures/vision/frames/left.png",
+      "label": "left.png",
+      "description": "320×180 程序生成图样。双边向左，偏差 −22 px。"
+    },
+    {
+      "path": "fixtures/vision/frames/one-edge.png",
+      "label": "one-edge.png",
+      "description": "320×180 程序生成图样。只有左侧边界，使用固定宽度估计。"
+    },
+    {
+      "path": "fixtures/vision/frames/reacquired.png",
+      "label": "reacquired.png",
+      "description": "320×180 程序生成图样。再次发现双边界。"
+    },
+    {
+      "path": "fixtures/vision/frames/reflection.png",
+      "label": "reflection.png",
+      "description": "320×180 程序生成图样。孤立白横条是可能的误检。"
+    },
+    {
+      "path": "fixtures/vision/frames/right.png",
+      "label": "right.png",
+      "description": "320×180 程序生成图样。双边向右，偏差 +22 px。"
+    },
+    {
+      "path": "fixtures/vision/frames/stopped.png",
+      "label": "stopped.png",
+      "description": "320×180 程序生成图样。课堂停止标注对应的图样。"
+    },
+    {
+      "path": "fixtures/vision/frames/stripe-a.png",
+      "label": "stripe-a.png",
+      "description": "320×180 程序生成图样。三帧白横条窗口的起始。"
+    },
+    {
+      "path": "fixtures/vision/frames/stripe-b.png",
+      "label": "stripe-b.png",
+      "description": "320×180 程序生成图样。三帧白横条窗口的第二帧。"
+    },
+    {
+      "path": "fixtures/vision/frames/stripe-c.png",
+      "label": "stripe-c.png",
+      "description": "320×180 程序生成图样。三帧白横条窗口的第三帧。"
+    },
+    {
+      "path": "fixtures/vision/frames/yellow-distractor.png",
+      "label": "yellow-distractor.png",
+      "description": "320×180 程序生成图样。高饱和彩色干扰。"
+    },
+    {
+      "path": "frame_clock.py",
+      "label": "真实帧时间分析源码",
+      "description": "读取 APNG 显示时长或受控的 ffprobe JSON。"
+    },
+    {
+      "path": "build_timing_fixture.py",
+      "label": "课堂动画完整生成程序",
+      "description": "固定赛道场景与可变帧间隔。"
+    },
+    {
+      "path": "fixtures/sprint-variable.png",
+      "label": "课堂 APNG 原件",
+      "description": "八帧实编码数据，显示间隔不同。"
+    },
+    {
+      "path": "fixtures/expected-timing.json",
+      "label": "非恒定间隔计时结果",
+      "description": "从实际帧段读出 0.58 秒。"
+    },
+    {
+      "path": "fixtures/probe-example.json",
+      "label": "帧时间戳 JSON 格式",
+      "description": "教学构造的导出格式，可演练原片标注。"
+    },
+    {
+      "path": "figures/sprint-start.png",
+      "label": "课堂起线画面",
+      "description": "第 1 帧，开始显示 0.08 秒。"
+    },
+    {
+      "path": "figures/sprint-finish.png",
+      "label": "课堂终线画面",
+      "description": "第 5 帧，开始显示 0.66 秒。"
+    },
+    {
+      "path": "figures/sprint-stop.png",
+      "label": "课堂停止画面",
+      "description": "第 7 帧，另行标记停止。"
+    },
+    {
+      "path": "figures/sprint-timing.png",
+      "label": "时间线原理图",
+      "description": "比较从起线到终线的实际帧时刻。"
+    },
+    {
+      "path": "test_frame_clock.py",
+      "label": "帧时间回归测试",
+      "description": "覆盖区间内外的时长变化、原件完整与帧选择。"
+    }
+  ],
+  "lessons": {
+    "sprint-prepare": {
+      "entry": "lab.py",
+      "mode": "simulation",
+      "description": "保留恒帧率和双边界练习。从 APNG 真实帧间隔算时间，学会在监督场地转向原片时间戳。",
+      "commands": [
+        "py -3 -B lab.py sprint-prepare",
+        "py -3 -B lab.py sprint-prepare --input fixtures/timing.json",
+        "py -3 -B frame_clock.py --start 1 --finish 5",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "左、居中、右的偏差为 −22、0、+22 px。帧 12 到 87 以 25 fps 运行，输出 75 帧和 3 秒。 课堂 APNG 第 1 帧到第 5 帧的实际呈现间隔为 0.58 秒，强行按全片平均帧间隔估算仅 0.515 秒。",
+      "inputs": [
+        "图片或已提取的观测 JSON",
+        "固定帧率和人工标注的起止帧号",
+        "不等间隔 APNG 文件或按实际原片导出的帧时间"
+      ],
+      "outputs": [
+        "白线状态、像素偏差和过曝提示",
+        "帧差与用时秒数",
+        "选定的起止显示时间、真实时间差和平均间隔估算"
+      ],
+      "parameters": [
+        {
+          "name": "offset_px",
+          "meaning": "赛道中线横坐标减去图像中心。负数偏左，正数偏右。"
+        },
+        {
+          "name": "paired_rows",
+          "meaning": "形成双边界的扫描行数。单边估计另外标注。"
+        },
+        {
+          "name": "fps",
+          "meaning": "仅当原始录像帧率恒定时使用。"
+        },
+        {
+          "name": "--start / --finish",
+          "meaning": "帧编号从 0 开始。由画面和规则确认，停车单独标注。"
+        }
+      ],
+      "files": [
+        "guide/sprint-prepare.md",
+        "frame_clock.py",
+        "figures/sprint-timing.png",
+        "fixtures/sprint-variable.png",
+        "build_timing_fixture.py",
+        "lane.py",
+        "lab.py",
+        "fixtures/timing.json",
+        "fixtures/vision/observations.json",
+        "test_lab.py"
+      ],
+      "hardware": {
+        "models": [
+          "Mini Pi+",
+          "ROSMan"
+        ],
+        "entry": "hardware/capture.py",
+        "environment": "填写实际资产、相机、固件、系统、ROS 与控制器版本，两机型的工位分支各自核对。",
+        "station": "已预约且有助教监督的短跑工位，按现场规则确认起止线、全景机位和停机权限。",
+        "preflight": [
+          "完成设备安全课，确认工位预约、签到、场地与停机链。",
+          "读出系统、ROS、相机话题和控制器实际版本，由助教对照登记。",
+          "Mini Pi+ 校核双边边界，ROSMan 校核单线和偏置，分别保存只读图像记录。"
+        ],
+        "procedure": [
+          "在本机授权查看器保存静态原图，确认镜头、坐标方向、单线或双线模型。",
+          "由现场助教使用本机型已经批准的控制器完成操作并持有停机权限，学生从区域外录像与记录。"
+        ],
+        "observation": [
+          "保存原片和关键帧标注，记录实际照明、曝光、边界、起跑、越线、停止和异常。",
+          "标注真实呈现时间戳并注明判定部位、录像遮挡与设备状态。",
+          "非恒定帧率原片使用可复查的实际呈现时间戳，登记起线、终线和单独停稳。"
+        ],
+        "shutdown": [
+          "异常触发时执行本工位停机流程，助教确认断开运动后按机型规程复位。",
+          "按预约完成用后检查、归位和签退，保留失败或中止的原件。"
+        ],
+        "evidence": [
+          "保留本关原始现场 ZIP，核对包 SHA‑256、资产、实际版本、场地、判据、录像和记录人。",
+          "用 capture.py 生成原件绑定描述并随录像、逐帧表和判据上传，由教师逐项复核。",
+          "保留机型对应的静态标定、边界偏差与起止标注，按题面完成学生验收。"
+        ]
+      }
+    }
+  }
+}

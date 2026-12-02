@@ -1,0 +1,12 @@
+{
+  "confidence_threshold": 0.6,
+  "false_negative": 3,
+  "false_positive": 1,
+  "images": 48,
+  "median_iou": 0.8431,
+  "model_sha256": "4fccfb7ccf7e24c1dafd0e50d946918633b1675b0f116431e3844a44f6a8cccb",
+  "precision": 0.9848,
+  "recall": 0.9559,
+  "seed": 18011,
+  "true_positive": 65
+}

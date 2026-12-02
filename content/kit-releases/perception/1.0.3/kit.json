@@ -1,0 +1,149 @@
+{
+  "id": "perception",
+  "version": "1.0.3",
+  "title": "ROS · 从 Twist 发布到停止回执",
+  "summary": "在普通电脑运行真实的本机双进程收发，逐帧查话题、类型和看门狗，核验到底有没有收到全零。附原生 ROS 2 Humble 扩展。",
+  "files": [
+    {
+      "path": "README.md",
+      "label": "课程入口",
+      "description": "本地回环、依赖与文件树"
+    },
+    {
+      "path": "guide/ros.md",
+      "label": "逐步实验讲义",
+      "description": "两个终端、观测与故障排查"
+    },
+    {
+      "path": "figures/twist-flow.svg",
+      "label": "收发与停机原理图",
+      "description": "课程自绘的双进程线路和两个判断结果"
+    },
+    {
+      "path": "lab.py",
+      "label": "实验与证据入口",
+      "description": "两个进程、原始捕获、重放和 SHA‑256"
+    },
+    {
+      "path": "transport.py",
+      "label": "本地收发完整源码",
+      "description": "回环监听、课堂会合、发送和超时"
+    },
+    {
+      "path": "twist.py",
+      "label": "Twist 规则与接收判据",
+      "description": "六分量、顺序、逻辑时钟、超时停止"
+    },
+    {
+      "path": "fixtures/baseline.json",
+      "label": "基线三帧输入",
+      "description": "两个速度样本与一帧全零"
+    },
+    {
+      "path": "fixtures/missing-stop.json",
+      "label": "缺少全零输入",
+      "description": "发送方正常关闭，末帧缺失"
+    },
+    {
+      "path": "fixtures/wrong-topic.json",
+      "label": "话题错误输入",
+      "description": "连接观察三帧，目标订阅没有接受"
+    },
+    {
+      "path": "fixtures/late-stop.json",
+      "label": "逻辑超时输入",
+      "description": "最后两帧相差 251 ms"
+    },
+    {
+      "path": "fixtures/expected.json",
+      "label": "正常收包结果",
+      "description": "从两个进程复算的摘要"
+    },
+    {
+      "path": "starter/README.md",
+      "label": "独立操作验收",
+      "description": "只改两个参数，记录两次失败和一次有效清零"
+    },
+    {
+      "path": "starter/controller.json",
+      "label": "学生起步输入",
+      "description": "保留两帧速度并修复主题与逻辑时钟"
+    },
+    {
+      "path": "guide/native-ros2.md",
+      "label": "原生 ROS 2 Humble 扩展",
+      "description": "两节点原生收发、端点、类型、QoS 和故障排查"
+    },
+    {
+      "path": "ros2_nodes.py",
+      "label": "原生双节点源码",
+      "description": "固定本机课堂域、可靠 QoS 及接收端观察"
+    },
+    {
+      "path": "test_lab.py",
+      "label": "可执行测试",
+      "description": "传输、边界、回执重放和 Humble 配置"
+    },
+    {
+      "path": "requirements.lock",
+      "label": "依赖版本",
+      "description": "Python 3.10 及以上标准库"
+    }
+  ],
+  "lessons": {
+    "ros": {
+      "entry": "lab.py",
+      "mode": "local",
+      "description": "真正运行两个本机进程，记录发送、接受、全零和故障时的模拟停止，按源文件复查结果。",
+      "commands": [
+        "py -3 -B lab.py ros --export baseline-receipt --require-pass",
+        "py -3 -B lab.py ros --input fixtures/wrong-topic.json --export wrong-topic-receipt",
+        "py -3 -B lab.py ros --verify baseline-receipt --require-pass",
+        "py -3 -B -m unittest -v"
+      ],
+      "expected": "基线接收 3 帧并确认收到全零。对照可观察到缺停止帧、话题不匹配和逻辑时钟超时，模拟器都会停止并保留原因。",
+      "inputs": [
+        "线速度 linear.x（m/s）与偏航速度 angular.z（rad/s）",
+        "课堂话题、顺序及样例逻辑时刻"
+      ],
+      "outputs": [
+        "实际到达的报文、被接受和被拒绝的事件",
+        "收到全零和模拟器本地清零的独立结果",
+        "可复现回执、源码摘要和文件摘要"
+      ],
+      "parameters": [
+        {
+          "name": "topic",
+          "meaning": "订阅只接受 /course_lab/twist_preview。"
+        },
+        {
+          "name": "t_ms",
+          "meaning": "逻辑相邻帧可间隔至多 250 ms。另有本机收包时限。"
+        },
+        {
+          "name": "linear.x / angular.z",
+          "meaning": "课程取值分别为 ±0.20 m/s 与 ±0.80 rad/s；其他轴固定零。"
+        }
+      ],
+      "files": [
+        "README.md",
+        "guide/ros.md",
+        "figures/twist-flow.svg",
+        "lab.py",
+        "transport.py",
+        "twist.py",
+        "fixtures/baseline.json",
+        "fixtures/missing-stop.json",
+        "fixtures/wrong-topic.json",
+        "fixtures/late-stop.json",
+        "fixtures/expected.json",
+        "starter/README.md",
+        "starter/controller.json",
+        "guide/native-ros2.md",
+        "ros2_nodes.py",
+        "test_lab.py",
+        "requirements.lock"
+      ]
+    }
+  }
+}
