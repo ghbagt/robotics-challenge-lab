@@ -20,6 +20,7 @@ import { handleExams, initExams } from './exams.mjs';
 import { handleReviewInbox } from './review-inbox.mjs';
 import { initMaterialReleases } from './material-releases.mjs';
 import { protectedLessonImagePath } from './lesson-authoring.mjs';
+import { isCourseFigurePath } from '../public/course-figure-path.js';
 import { smtpConfigured } from './access-mailbox.mjs';
 import { parseOperationKeys } from './operation-receipts.mjs';
 import { inspectPublishedFieldEvidence, readOperationsReadiness } from './operations-readiness.mjs';
@@ -417,7 +418,7 @@ const server = createServer(async (req, res) => {
     }
     if (path === '/') path = '/index.html';
     if (path === '/booking/') path = '/booking/index.html';
-    const lessonAsset = protectedLessonImagePath.test(path);
+    const lessonAsset = isCourseFigurePath(path);
     if ((!lessonAsset && !/^\/(?:assets\/|booking\/)?[a-z0-9][a-z0-9._-]*$/i.test(path)) || path.includes('..')) fail(404, '页面不存在');
     if (lessonAsset && !activeSession(req).user) fail(401, '请进入平台后查看课程图示');
     const type = mime[extname(path)];

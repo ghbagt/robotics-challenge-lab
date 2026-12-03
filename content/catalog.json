@@ -11,6 +11,7 @@
       "model": "",
       "teamEligible": false,
       "lessons": [
+        "vmware-setup",
         "safety",
         "linux",
         "ssh",
@@ -55,6 +56,7 @@
       "model": "ROSMan",
       "teamEligible": false,
       "lessons": [
+        "vmware-setup",
         "safety",
         "linux",
         "device-motion",
@@ -85,6 +87,7 @@
       "model": "TonyPi / TonyPi Pro",
       "teamEligible": false,
       "lessons": [
+        "vmware-setup",
         "safety",
         "device-motion",
         "image-setup",
@@ -115,6 +118,7 @@
       "model": "SpiderPi / ROSpider",
       "teamEligible": false,
       "lessons": [
+        "vmware-setup",
         "safety",
         "device-motion",
         "image-setup",
@@ -142,6 +146,7 @@
       "model": "Mini Pi+",
       "teamEligible": false,
       "lessons": [
+        "vmware-setup",
         "safety",
         "ssh",
         "python",
@@ -384,6 +389,36 @@
     }
   ],
   "lessons": [
+    {
+      "id": "vmware-setup",
+      "title": "课前准备 · VMware 17.6 安装",
+      "kind": "read",
+      "minutes": 25,
+      "description": "在 Windows 电脑上安装 Workstation Pro，区分 VMware 程序、课堂虚拟机和 Ubuntu 系统，启动后核对环境。",
+      "body": ["需要在 Windows 上复现 Ubuntu 课程环境的同学先完成本关。已经有课程要求的 Ubuntu 环境，可直接进入下一关。"],
+      "objectives": ["从官方入口取得 Windows 64 位 Workstation Pro 安装程序。", "打开 VMware 工作台，辨认课堂 .vmx 和 Ubuntu .iso 两类文件。", "进入 Ubuntu 后用终端核对系统版本。"],
+      "diagram": {
+        "src": "/assets/lessons/vmware-setup.png",
+        "title": "Windows 主机与课堂虚拟机",
+        "alt": "Windows 主机上运行 VMware Workstation，VMware 打开课堂虚拟机，学生在 Ubuntu 终端核对系统版本。",
+        "nodes": [
+          {"title":"检查 Windows 电脑","detail":"确认系统位数、可用内存和硬件虚拟化。"},
+          {"title":"安装 Workstation Pro","detail":"安装完成后在工作台确认 17.6.x。"},
+          {"title":"打开课堂 Ubuntu","detail":"有 .vmx 时打开它，有 .iso 时新建虚拟机。"}
+        ]
+      },
+      "steps": [
+        {"title":"检查主机与下载","action":"核对 Windows 为 64 位、硬件虚拟化已启用。在 Broadcom Support Portal 下载 VMware Workstation Pro 17.6.x for Windows。"},
+        {"title":"运行 Windows 安装向导","action":"确认数字签名有效，再运行安装程序。接受许可，选择路径，完成安装并打开 VMware。"},
+        {"title":"验证课堂 Ubuntu","action":"根据课件打开 .vmx 或使用 Ubuntu ISO 创建虚拟机。启动后在 Ubuntu 终端运行 cat /etc/os-release。"}
+      ],
+      "deliverable": "能在 VMware 中启动正确的课堂虚拟机，并从 Ubuntu 终端读到系统名称和版本。",
+      "sources": [
+        {"title":"Broadcom · 官方下载与许可证","url":"https://knowledge.broadcom.com/external/article/368667/download-and-license-information-for-vmw.html"},
+        {"title":"Broadcom · Workstation 17 主机要求","url":"https://knowledge.broadcom.com/external/article?legacyId=90112"},
+        {"title":"Broadcom · Windows 安装方法","url":"https://knowledge.broadcom.com/external/article/387947"}
+      ]
+    },
     {
       "id": "safety",
       "title": "认识机器人硬件、镜像烧录与电池安全",

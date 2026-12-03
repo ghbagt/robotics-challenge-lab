@@ -15,6 +15,7 @@ import { bindDanceMotionPractice, danceMotionPractice, dancePolicyPlaybacks } fr
 import { bindDevicePractice, devicePracticeExtension, devicePracticeField } from './device-lesson-assessment.js';
 import { assessmentDraftKey, assessmentDrafts, bindAssessmentDraft } from './assessment-drafts.js';
 import { renderKitMarkdown } from './kit-markdown.js';
+import { isCourseFigurePath } from './course-figure-path.js';
 import { sshExplanation } from './ssh-workshop.js';
 import { gradeRobotRoute } from './robot-route.js';
 import { bindScreenRecording, screenRecordingMarkup } from './screen-recording.js';
@@ -106,7 +107,7 @@ function lessonWorksheet(lesson, esc) {
 }
 
 function protectedFigure(item, esc, zoom) {
-  if (!item || !/^\/assets\/lessons\/[a-z0-9][a-z0-9._-]+\.(?:png|jpe?g|webp)$/i.test(item.src || '')) return '';
+  if (!item || !isCourseFigurePath(item.src)) return '';
   const alt = item.alt || item.title || '课程原理图';
   const image = `<img src="${esc(item.src)}" alt="${esc(alt)}" loading="lazy">`;
   const visual = zoom ? `<button type="button" data-learning-enlarge="${esc(item.src)}"
@@ -387,6 +388,8 @@ function renderTrack(ctx, track) {
   const handoff = competitionHandoff(ctx, track, summary);
   const filters = routeFilterContext(ctx);
   const task = competitionFirstTasks[track.id];
+  const setup = ordered.some(lesson => lesson.id === 'vmware-setup')
+    ? navButton('VMware 安装教程', 'training', {track:track.id, lesson:'vmware-setup', section:'materials', ...filters}, 'btn learning-setup-link') : '';
   const firstTask = track.category === competitionCategory && task && ordered.some(lesson => lesson.id === task.lesson)
     ? `<section class="card learning-panel" data-competition-first-task><h2>第一个开发任务</h2>
         <h3>${esc(task.title)}</h3><ol>${task.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>
@@ -395,6 +398,7 @@ function renderTrack(ctx, track) {
     <nav class="learning-breadcrumb" aria-label="课程路径">${navButton('学习通关', 'training', filters, 'learning-crumb')}<span>／</span><span>${esc(type.label)}</span></nav>
     <header class="learning-head learning-track-head"><div><div class="learning-kicker">${esc(type.label)}</div><h1>${esc(track.title)}</h1><p>${esc(track.description || '')}</p></div>
     ${next ? navButton(handoff && passed === summary.total ? '查看选修关卡' : user ? (passed ? '继续学习 →' : '进入第一关 →') : '查看第一关 →', 'training', {track: track.id, lesson: next.id, ...filters}, 'btn btn-primary') : ''}</header>
+    ${setup}
     ${handoff}
     ${firstTask}
     <div class="training-track-layout learning-track-overview">
@@ -563,7 +567,8 @@ function detailedTutorial(lesson, section, title, esc, inserts = {}) {
   const figures = [lesson.diagram, ...(lesson.figures || [])].filter(item => item?.inline && item.src).map(figure =>
     ({path:figure.src.split('/').at(-1), image:true, figure}));
   const render = markdown => markdown.trim() ? `<div class="kit-guide rookie-tutorial">${renderKitMarkdown(markdown, '', figures, {
-    renderImage:file => protectedFigure(file.figure, esc, true)
+    renderImage:file => protectedFigure(file.figure, esc, true),
+    renderCourseImage:(src, alt) => protectedFigure({src, alt, title:alt, inline:true}, esc, true)
   })}</div>` : '';
   const blocks = lesson.id === 'safety' && section === 'materials' ? {
     'servo-replacement-video': `<figure class="learning-figure learning-figure-inline">
@@ -664,7 +669,8 @@ function renderLesson(ctx, track, lesson) {
   const ordered = orderedLessons(track);
   const index = ordered.indexOf(lesson.id);
   const requested = ctx.params.get('section');
-  const sections = lesson.id === 'ssh' ? lessonSections.filter(item => item.id !== 'source') : lessonSections;
+  const showSource = lesson.id !== 'ssh' && lesson.kind !== 'read';
+  const sections = showSource ? lessonSections : lessonSections.filter(item => item.id !== 'source');
   const selected = requested || lessonPanels.get(panelKey(track, lesson));
   const panel = sections.some(item => item.id === selected) ? selected : 'materials';
   const filters = routeFilterContext(ctx);
@@ -709,11 +715,11 @@ function renderLesson(ctx, track, lesson) {
           ${detailedTutorial(lesson, 'materials', '基础知识讲解', esc)}
           ${lessonList(lesson.objectives, '本关目标', esc)}
           ${lessonSources(lesson, esc)}
-          ${lesson.id === 'ssh' || hasGuidedPractice
+          ${!showSource || hasGuidedPractice
             ? '<div class="learning-next"><button type="button" class="btn btn-primary" data-learning-open="practice">前往动手实操 →</button></div>'
             : lessonResources(lesson, track, esc) + '<div class="learning-next"><button type="button" class="btn btn-primary" data-learning-open="source">阅读完整源码 →</button></div>'}
         </article>`)}
-        ${lesson.id === 'ssh' ? '' : section('source', `<article class="card learning-panel"><h2>完整源码</h2>${kitPanel(lesson.hasKit)}
+        ${!showSource ? '' : section('source', `<article class="card learning-panel"><h2>完整源码</h2>${kitPanel(lesson.hasKit)}
           <div class="learning-next"><button type="button" class="btn btn-primary" data-learning-open="practice">前往动手实操 →</button></div></article>`)}
         ${section('practice', `<article class="card learning-panel"><h2>动手实操</h2>
           ${relatedLessonLink(lesson, data, esc)}

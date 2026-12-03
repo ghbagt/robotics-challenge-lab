@@ -69,7 +69,7 @@ function cells(line) {
     .map(cell => cell.trim().replaceAll('\\|', '|'));
 }
 
-export function renderKitMarkdown(markdown, currentPath, files, { renderImage } = {}) {
+export function renderKitMarkdown(markdown, currentPath, files, { renderImage, renderCourseImage } = {}) {
   const pathToFile = new Map(files.filter(file => file.preview || file.image).map(file => [file.path, file]));
   const makeLink = (label, url, isImage) => {
     const target = linkTarget(url, currentPath, pathToFile);
@@ -112,7 +112,7 @@ export function renderKitMarkdown(markdown, currentPath, files, { renderImage } 
     if (image) {
       const file = linkTarget(image.path, currentPath, pathToFile)?.file;
       if (file?.image && renderImage) blocks.push(renderImage(file, image.alt));
-      else if (image.alt) blocks.push('<p>' + makeLink(image.alt, image.path, true) + '</p>');
+      else if (image.alt) blocks.push(renderCourseImage?.(image.path, image.alt) || '<p>' + makeLink(image.alt, image.path, true) + '</p>');
       index++;
       continue;
     }

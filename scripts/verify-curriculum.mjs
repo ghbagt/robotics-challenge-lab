@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { isCourseFigurePath } from '../public/course-figure-path.js';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
@@ -562,11 +563,23 @@ function verifyHardwareTools(root, version, bundle, vision) {
 
 if (execute) mkdirSync(runtime, { recursive: true });
 const temporary = execute ? mkdtempSync(join(runtime, 'course-audit-')) : null;
+const readingFigures = new Map();
 try {
   const vision = temporary ? installedVision(temporary) : null;
   for (const lesson of lessons) {
     const kit = registry.get(lesson.id);
     const visual = visuals[lesson.id];
+    if (lesson.kind === 'read' && !kit) {
+      const markdown = readFileSync(join(root, 'content/rookie-tutorials', lesson.id + '.md'), 'utf8');
+      const sections = markdown.replaceAll('\r\n', '\n').split(/^<!-- (materials|practice|review) -->\s*$/m);
+      assert.deepEqual([sections[1], sections[3], sections[5]], ['materials', 'practice', 'review'], lesson.id + ' invalid reading sections');
+      assert([2, 4, 6].every(index => sections[index]?.trim()), lesson.id + ' missing reading text');
+      const figures = [...markdown.matchAll(/^!\[[^\]]+\]\(([^)\s]+)\)/gm)].map(match => match[1]);
+      assert(figures.length && figures.every(src => isCourseFigurePath(src) && existsSync(join(root, 'public', src))),
+        lesson.id + ' missing or invalid reading figure');
+      readingFigures.set(lesson.id, figures.length);
+      continue;
+    }
     assert(kit && visual, lesson.id + ' missing material');
     const steps = getSteps(lesson, visual);
     assert(steps.length && steps.every(step => step.title && step.action && step.expected) && visual.checklist.length, lesson.id + ' missing practical steps or expected results');
@@ -648,6 +661,10 @@ try {
     const kit = registry.get(lesson.id);
     const visual = visuals[lesson.id];
     const task = assessments[lesson.id]?.type || lesson.assessment?.type || lesson.kind;
+    if (readingFigures.has(lesson.id)) {
+      return '| ' + lesson.id + ' | ' + lesson.title.replaceAll('|','／') + ' | ' + readingFigures.get(lesson.id) +
+        ' | ' + (lesson.sources || []).length + ' | 教程图文 | — | 阅读确认 | 图文引用通过 | — |';
+    }
     return '| ' + lesson.id + ' | ' + lesson.title.replaceAll('|','／') + ' | 1＋' + (visual.figures || []).length +
       ' | ' + sourceCount(lesson, visual) + ' | ' + getSteps(lesson, visual).length + ' | ' + kit.local.id + ' ' + kit.local.version + ' | ' + (taskLabels[task] || task) +
       ' | ' + localResult(lesson.id, kit.local) + ' | ' + (kit.hardware ? '需现场复核' : '本机或仿真实验') + ' |';

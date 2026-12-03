@@ -11,6 +11,7 @@
     ],
     "requirement": "完成自动验收与四项视频验收后，再按实际机型选专项路线、参加组队并用当届规则做评分对照。",
     "lessons": [
+      "vmware-setup",
       "rookie-first",
       "safety",
       "rookie-route",
